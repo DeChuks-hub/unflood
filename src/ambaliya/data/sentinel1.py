@@ -52,15 +52,20 @@ def _token() -> str:
 
 def search(day: str, lon: float, lat: float) -> dict:
     """The GRD item covering (lon, lat) acquired on ``day`` (YYYY-MM-DD)."""
-    body = json.dumps({
-        "collections": ["sentinel-1-grd"],
-        "intersects": {"type": "Point", "coordinates": [lon, lat]},
-        "datetime": f"{day}T00:00:00Z/{day}T23:59:59Z",
-        "limit": 10,
-    }).encode()
-    req = urllib.request.Request(f"{STAC}/search", data=body, method="POST",
-                                 headers={"Content-Type": "application/json",
-                                          "User-Agent": USER_AGENT})
+    body = json.dumps(
+        {
+            "collections": ["sentinel-1-grd"],
+            "intersects": {"type": "Point", "coordinates": [lon, lat]},
+            "datetime": f"{day}T00:00:00Z/{day}T23:59:59Z",
+            "limit": 10,
+        }
+    ).encode()
+    req = urllib.request.Request(
+        f"{STAC}/search",
+        data=body,
+        method="POST",
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+    )
     with urllib.request.urlopen(req, timeout=120) as resp:
         feats = json.loads(resp.read())["features"]
     if len(feats) != 1:
@@ -84,10 +89,18 @@ class GeoGrid:
 def parse_geolocation(annotation_xml: str) -> GeoGrid:
     root = ET.fromstring(annotation_xml)
     pts = root.findall(".//geolocationGridPoint")
-    cols = {k: np.array([float(p.find(k).text) for p in pts])
-            for k in ("line", "pixel", "longitude", "latitude", "height", "incidenceAngle")}
-    return GeoGrid(cols["line"], cols["pixel"], cols["longitude"], cols["latitude"],
-                   cols["height"], cols["incidenceAngle"])
+    cols = {
+        k: np.array([float(p.find(k).text) for p in pts])
+        for k in ("line", "pixel", "longitude", "latitude", "height", "incidenceAngle")
+    }
+    return GeoGrid(
+        cols["line"],
+        cols["pixel"],
+        cols["longitude"],
+        cols["latitude"],
+        cols["height"],
+        cols["incidenceAngle"],
+    )
 
 
 def parse_calibration(calibration_xml: str):
@@ -108,8 +121,9 @@ def scene_dir(item_id: str) -> Path:
     return raw_dir() / "s1" / item_id
 
 
-def download_window(item: dict, lonlat_box, overview_level: int | None = 0,
-                    margin_px: int = 400) -> Path:
+def download_window(
+    item: dict, lonlat_box, overview_level: int | None = 0, margin_px: int = 400
+) -> Path:
     """Save the VV window covering ``lonlat_box`` (W, S, E, N) and the scene's XML files.
 
     ``overview_level=0`` reads the file's first overview (2 x 2 averages, 20 m pixels);
@@ -164,10 +178,19 @@ def download_window(item: dict, lonlat_box, overview_level: int | None = 0,
         c1 = min(int((rc[:, 1].max() + margin_px) / sc) + 1, src.width)
         dn = src.read(1, window=Window(c0, r0, c1 - c0, r1 - r0))
     np.savez_compressed(out / "vv_window.npz", dn=dn)
-    meta = {"overview_level": overview_level, "row_off": r0, "col_off": c0,
-            "height": int(dn.shape[0]), "width": int(dn.shape[1]), "scale_row": sr,
-            "scale_col": sc, "full_height": full_h, "full_width": full_w,
-            "bytes_uncompressed": int(dn.nbytes), "lonlat_box": list(lonlat_box)}
+    meta = {
+        "overview_level": overview_level,
+        "row_off": r0,
+        "col_off": c0,
+        "height": int(dn.shape[0]),
+        "width": int(dn.shape[1]),
+        "scale_row": sr,
+        "scale_col": sc,
+        "full_height": full_h,
+        "full_width": full_w,
+        "bytes_uncompressed": int(dn.nbytes),
+        "lonlat_box": list(lonlat_box),
+    }
     (out / "window.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return out
 
@@ -184,15 +207,17 @@ def load_window(item_id: str):
 
 
 # -------------------------------------------------------------------------- processing
-def calibrate(dn: np.ndarray, calibration_xml: str, lines: np.ndarray,
-              pixels: np.ndarray) -> np.ndarray:
+def calibrate(
+    dn: np.ndarray, calibration_xml: str, lines: np.ndarray, pixels: np.ndarray
+) -> np.ndarray:
     """Radar backscatter sigma0 (linear) = DN^2 / A^2, for a window whose rows and columns sit
     at full-resolution image coordinates ``lines`` and ``pixels``."""
     from scipy.interpolate import RegularGridInterpolator
 
     cal_lines, cal_pixels, table = parse_calibration(calibration_xml)
-    interp = RegularGridInterpolator((cal_lines, cal_pixels), table, bounds_error=False,
-                                     fill_value=None)
+    interp = RegularGridInterpolator(
+        (cal_lines, cal_pixels), table, bounds_error=False, fill_value=None
+    )
     # The table is smooth: evaluate every 25th row, then interpolate linearly along rows.
     coarse = lines[::25] if lines.size > 25 else lines
     if coarse[-1] != lines[-1]:
@@ -218,12 +243,22 @@ def multilook(intensity: np.ndarray, looks: int, lines: np.ndarray, pixels: np.n
     blocks = intensity[:ny, :nx].reshape(ny // looks, looks, nx // looks, looks)
     with np.errstate(invalid="ignore"):
         image = np.nanmean(blocks, axis=(1, 3))
-    return (image, lines[:ny].reshape(-1, looks).mean(axis=1),
-            pixels[:nx].reshape(-1, looks).mean(axis=1))
+    return (
+        image,
+        lines[:ny].reshape(-1, looks).mean(axis=1),
+        pixels[:nx].reshape(-1, looks).mean(axis=1),
+    )
 
 
-def geocode(image: np.ndarray, lines: np.ndarray, pixels: np.ndarray, geo: GeoGrid, grid,
-            dem: np.ndarray, terrain_correction: bool = True) -> np.ndarray:
+def geocode(
+    image: np.ndarray,
+    lines: np.ndarray,
+    pixels: np.ndarray,
+    geo: GeoGrid,
+    grid,
+    dem: np.ndarray,
+    terrain_correction: bool = True,
+) -> np.ndarray:
     """Sample an image onto ``grid`` (a geo.Grid), correcting terrain displacement.
 
     ``lines``/``pixels`` give the full-resolution image coordinates of the image's rows and
@@ -247,7 +282,12 @@ def geocode(image: np.ndarray, lines: np.ndarray, pixels: np.ndarray, geo: GeoGr
     r = np.interp(line, lines, np.arange(lines.size), left=np.nan, right=np.nan)
     c = np.interp(pixel, pixels, np.arange(pixels.size), left=np.nan, right=np.nan)
     bad = np.isnan(r) | np.isnan(c)
-    out = map_coordinates(image, [np.where(bad, 0, r).ravel(), np.where(bad, 0, c).ravel()],
-                          order=1, mode="constant", cval=np.nan).reshape(grid.shape)
+    out = map_coordinates(
+        image,
+        [np.where(bad, 0, r).ravel(), np.where(bad, 0, c).ravel()],
+        order=1,
+        mode="constant",
+        cval=np.nan,
+    ).reshape(grid.shape)
     out[bad] = np.nan
     return out

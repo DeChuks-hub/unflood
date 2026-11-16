@@ -1,7 +1,7 @@
 """Grid-search calibration: discharge multiplier x floodplain roughness multiplier.
 
 Calibrate on the 13 Oct 2022 image (CSI); validate on 25 Oct and 6 Nov, which the choice never
-sees. Runs four full-season simulations at a time (3 threads each) and resumes finished ones.
+sees. Runs four full-season simulations at a time (sharing the logical cores) and resumes finished ones.
 
     .venv/Scripts/python scripts/lokoja_calibrate_grid.py --dx 360
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ambaliya import plotting
+from ambaliya import lokoja, plotting
 from ambaliya.paths import runs_dir
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,9 @@ def main(argv=None) -> int:
     p.add_argument("--parallel", type=int, default=4)
     a = p.parse_args(argv)
     combos = list(itertools.product(Q_MULTS, FP_MULTS))
-    threads = max(1, 12 // a.parallel)
+    threads = max(1, (os.cpu_count() or a.parallel) // a.parallel)
+    runs_dir().mkdir(parents=True, exist_ok=True)  # the logs go there before any run starts
+    lokoja.observations_30m()  # build the shared 30 m caches once, before the parallel runs
     with ThreadPoolExecutor(a.parallel) as pool:
         names = list(pool.map(lambda c: launch(a.dx, c[0], c[1], threads), combos))
 

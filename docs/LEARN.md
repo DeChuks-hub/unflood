@@ -331,7 +331,7 @@ water; sand and tarmac can look dark. **Check:** questions 23-27.
 
 ## Part 14. The Lokoja case
 
-The domain (55 x 78 km) has each river crossing exactly one edge: the Niger enters from the north, the Benue from the
+The domain (56 x 78 km) has each river crossing exactly one edge: the Niger enters from the north, the Benue from the
 east, the joined river leaves to the south. Inputs: FABDEM terrain, Manning's n from ESA WorldCover land cover, JRC
 water occurrence for the channel, GEOGloWS daily discharge. Two data stories worth telling:
 
@@ -361,7 +361,16 @@ This is the part to tell as a story: it shows scientific method, not just coding
 5. **Not resolution:** 360, 180 and 90 m gave the same levels; a controlled experiment showed channels carry the
    right flow at any orientation once their discretised width is accounted for.
 6. **Not roughness or discharge alone:** halving n or cutting the flow by 30% lowered levels by only ~2 m.
-7. **The cause:** the unknown river bed. A DEM measures the water surface; the depth below it was a single guess.
+7. **Two geometry defects, found and fixed:** the satellite's low-water channel was in 51-95 pieces, each gap a weir
+   (Part 14), and where it thinned to one cell a diagonal river became a staircase (a one-cell 45-degree channel
+   needed 32 % more depth than an aligned one). The fix is a connected channel at least 1 km wide. With it, the
+   model as set up still sits 4.2-4.5 m above the observed levels upstream of the confluence at the peak.
+8. **The unknown river bed.** A DEM measures the water surface; the depth below it was a single guess, so the bed
+   became the unknown of an inverse problem (below).
+9. **An implausible answer is a finding:** the fitted beds lie a median 24 m (up to 31 m) below the low-water
+   surface. A deeper channel and less water lower the levels alike, so the converse test: with a plausible channel
+   the observed levels need only 46-70 % of the GEOGloWS discharge. The prime suspect is the inflow; GloFAS, an
+   independent reanalysis, will test it.
 
 **The inverse problem.** Unknown: the bed elevation of each ~5 km reach. Data: the water level observed on 19 Sep.
 Forward model: the solver at constant flow. Update (a fixed-point iteration):
@@ -380,8 +389,9 @@ calibration target is the level, and extent is the better validation.
 
 **Where the model is wrong, honestly.** It floods too much at every setting (bias above 1), and it fails on the
 recession: by 6 Nov the satellite shows the floodplains emptying, but the model keeps them wet. Likely causes: no
-infiltration or evaporation, drainage creeks too small for the grid, and river levels held too high at the contraction
-below Lokoja. **Check:** questions 30-32, 34-35.
+infiltration or evaporation, drainage creeks too small for the grid, river levels held too high at the contraction
+below Lokoja, and water under vegetation that the radar cannot see (which would make some "false alarms" real). The
+model is also tested on one flood only. **Check:** questions 30-32, 34-35.
 
 ---
 

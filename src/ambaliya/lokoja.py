@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import glob
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -81,6 +82,17 @@ def cache_dir() -> Path:
     return d
 
 
+def _save_atomic(path: Path, write) -> None:
+    """Write ``path`` through a temporary file and a rename, so that runs started in parallel
+    never read a half-written cache. If another run got there first, its copy is kept."""
+    tmp = path.with_name(f"{path.stem}.{os.getpid()}.tmp{path.suffix}")
+    write(tmp)
+    try:
+        os.replace(tmp, path)
+    except PermissionError:  # Windows: the other run's copy is open for reading
+        tmp.unlink(missing_ok=True)
+
+
 # --------------------------------------------------------------------- raw data on 30 m
 def _glo30_tiles() -> list[str]:
     return sorted(glob.glob(str(raw_dir() / "glo30" / "*.tif")))
@@ -116,7 +128,7 @@ def static_30m() -> dict[str, np.ndarray]:
         ),
     }
     out["occurrence"] = np.where(out["occurrence"] > 100, 0, out["occurrence"])
-    np.savez_compressed(path, **out)
+    _save_atomic(path, lambda p: np.savez_compressed(p, **out))
     return out
 
 
@@ -172,8 +184,8 @@ def observations_30m() -> dict:
     for day in S1_FLOOD_DATES:
         key = day.replace("-", "")
         arrays[f"flood_{key}"] = arrays[f"water_{key}"] & ~permanent
-    np.savez_compressed(path, **arrays)
-    meta_path.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    _save_atomic(path, lambda p: np.savez_compressed(p, **arrays))
+    _save_atomic(meta_path, lambda p: p.write_text(json.dumps(meta, indent=1), encoding="utf-8"))
     return {"arrays": arrays, "meta": meta}
 
 

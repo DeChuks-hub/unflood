@@ -38,12 +38,27 @@ class Reach:
 # main-stem reaches were found on 15 Nov 2026 by scanning transects across each valley and
 # keeping the reach with the largest flow (scripts/find_reaches.py). Flows quoted for 1 Oct 2022.
 REACHES = [
-    Reach("niger_upstream", 140651997, 8.15, 6.73,
-          "Niger above Lokoja (18,072 m3/s on 1 Oct 2022); enters the domain's north edge"),
-    Reach("benue_upstream", 140745190, 8.00, 7.50,
-          "Benue 50 km above the domain's east edge (13,990 m3/s); the nearest main-stem reach"),
-    Reach("niger_downstream", 140686987, 7.55, 6.73,
-          "Niger below the confluence (33,187 m3/s); a mass-balance check on the two inflows"),
+    Reach(
+        "niger_upstream",
+        140651997,
+        8.15,
+        6.73,
+        "Niger above Lokoja (18,072 m3/s on 1 Oct 2022); enters the domain's north edge",
+    ),
+    Reach(
+        "benue_upstream",
+        140745190,
+        8.00,
+        7.50,
+        "Benue 50 km above the domain's east edge (13,990 m3/s); the nearest main-stem reach",
+    ),
+    Reach(
+        "niger_downstream",
+        140686987,
+        7.55,
+        6.73,
+        "Niger below the confluence (33,187 m3/s); a mass-balance check on the two inflows",
+    ),
 ]
 
 
@@ -87,7 +102,9 @@ def read_csv(path: Path):
 def find_csv(reach: Reach) -> Path:
     matches = sorted((raw_dir() / "geoglows").glob(f"{reach.name}_{reach.river_id}_*.csv"))
     if not matches:
-        raise FileNotFoundError(f"no GEOGLOWS file for {reach.name}; run scripts/fetch_discharge.py")
+        raise FileNotFoundError(
+            f"no GEOGLOWS file for {reach.name}; run scripts/fetch_discharge.py"
+        )
     return matches[-1]
 
 

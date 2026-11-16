@@ -122,6 +122,14 @@ from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
 
 ## 8. Known limitations
 
+- The recession fails: by 6 Nov the model keeps the floodplains wet (calibrated CSI 0.10, bias 9.3; 180 m: 0.15,
+  6.3). Likely causes in section 7, item 12.
+- Equifinality: the 15 calibration settings span only 0.47-0.52 CSI at the peak, and a deeper bed or less water
+  explain the same levels. The calibrated values are one plausible combination, not measurements; gauged discharge
+  or a surveyed bed would separate them.
+- One event: a single flood at one confluence, four images; each calibration used one of them, so 25 Oct and 6 Nov
+  are the only held-out tests. Skill in other years or on other rivers is unknown.
+- No rain falls on the domain; the floods enter only through the two inflow boundaries.
 - First order: fronts and shocks are smeared; dry-front tips lag.
 - No losses (infiltration, evaporation): ponded floodplain water drains only through the surface.
 - Channel bathymetry unknown; a uniform burn depth or an inverted bed stands in for it.
