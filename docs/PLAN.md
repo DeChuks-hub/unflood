@@ -43,7 +43,7 @@ surrogate in January 2027. Items finished before the first commit (16 Nov) say "
 | 4.1 | Figures from scripts only | Every figure regenerates from raw data with one command | done (first commit): scripts/make_all.py regenerates everything from the downloaded data |
 | 4.2 | README | What, why, results, how to reproduce, limitations | done: first full version 15 Nov; 16 Nov every number tied to figures/results.json (tests/test_claims.py) and the limitations written plainly; the user rewrites it in stage 3 |
 | 4.3 | Report (~4 pages, PDF) | Problem, method, verification, validation, performance, limitations, next steps; references | draft: report/report.html -> report/ambaliya_report.pdf (4 pages); references verified 16 Nov (docs/references.md); every number tested 16 Nov; the user rewrites it section by section in stage 3 |
-| 4.4 | Clean-clone check | A fresh clone reproduces the tests and the headline numbers | todo |
+| 4.4 | Clean-clone check | A fresh clone reproduces the tests and the headline numbers | done 16 Nov: found and fixed three faults (src/ambaliya/data was never committed; the grid's logs needed runs/ to exist; parallel runs raced to build the input caches). Then a fresh clone with fresh outputs passed the tests and ran make_all.py in 76 min: every score and figure identical, only timings differ. The core was built with CMake, as pip would have fetched its build tools; CI tests the pip install. Repeat before release |
 | 4.5 | Public repo (only with the user's yes) | Actions pinned to commit SHAs (done 15 Nov); no secrets or data in history | todo |
 | 4.6 | The author writes the three key kernels | `pytest --kernels=mine` passes, then the user's versions replace the reference | todo (author) |
 
