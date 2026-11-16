@@ -25,9 +25,9 @@ CMakeCache.txt
 _skbuild/
 
 # Data and outputs live in D:\ambaliya-data, never in git
-data/
-runs/
-outputs/
+/data/
+/runs/
+/outputs/
 *.tif
 *.tiff
 *.nc
