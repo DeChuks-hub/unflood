@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# C++ / CMake / extension builds
+*.obj
+*.o
+*.pyd
+*.so
+*.dll
+*.lib
+*.exp
+*.pdb
+CMakeFiles/
+CMakeCache.txt
+_skbuild/
+
+# Data and outputs live in D:\ambaliya-data, never in git
+data/
+runs/
+outputs/
+*.tif
+*.tiff
+*.nc
+*.zip
+*.SAFE/
+# Small test fixtures are allowed
+!tests/fixtures/
+!tests/fixtures/**
+
+# Credentials are written by the user and never committed
+.cdsapirc
+.netrc
+.env
+*.key
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Private notes and answers (never commit)
+docs/private/

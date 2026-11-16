@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ambaliya: technical report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; --rule: #e1e0d9; --accent: #2a78d6; }
+  body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; font-size: 9.3pt; line-height: 1.34;
+         color: var(--ink); background: #fff; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 2pt; line-height: 1.2; }
+  .sub { color: var(--ink2); font-size: 9.6pt; margin-bottom: 8pt; }
+  h2 { font-size: 11pt; margin: 10pt 0 3pt; border-bottom: 1px solid var(--rule); padding-bottom: 1pt; }
+  h3 { font-size: 9.8pt; margin: 6pt 0 2pt; }
+  p { margin: 0 0 5pt; text-align: justify; hyphens: auto; }
+  .abstract { border-left: 3px solid var(--accent); padding: 2pt 0 2pt 8pt; margin: 6pt 0 8pt;
+              background: #f6f9fd; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 3pt 0 6pt; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 2pt 4pt; text-align: left; vertical-align: top; }
+  th { color: var(--ink2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: 4pt 0 7pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 8.2pt; color: var(--ink2); margin-top: 2pt; }
+  .eq { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f7f7f5;
+        padding: 3pt 6pt; margin: 3pt 0 5pt; white-space: pre; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .refs { font-size: 8.0pt; columns: 2; column-gap: 12pt; }
+  h2, h3 { break-after: avoid-page; }
+  .refs p { margin: 0 0 2pt; text-align: left; }
+  .small { font-size: 8.4pt; color: var(--ink2); }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Ambaliya: an open, verified 2D flood model for the Niger-Benue confluence, tested on the 2022 Lokoja flood</h1>
+<div class="sub">Chukwu Nzubechi Micheal &middot; technical report, draft of 15 November 2026 &middot;
+code: <i>github link to be added when the repository is public</i></div>
+
+<div class="abstract"><p><b>Summary.</b> I built a two-dimensional shallow-water flood model (first-order finite
+volumes: HLL fluxes, hydrostatic reconstruction, semi-implicit Manning friction) with a Python reference
+implementation and a C++17/OpenMP core that reproduces it bit for bit on the verification cases, on any
+number of threads. The solver passes a
+suite of exact-solution tests (lake at rest to 10<sup>-15</sup> m/s, mass to 10<sup>-13</sup>, dam breaks and a moving
+wet/dry front converging at the expected orders). I then simulated the 2022 flood at Lokoja with public data only:
+FABDEM terrain, ESA WorldCover roughness, GEOGloWS discharge, and four Sentinel-1 radar flood maps that I processed
+from raw scenes, including a terrain correction of the radar geometry. At the flood peak (13 Oct 2022) the model finds 88 % of the observed flood (Critical Success Index 0.52) but floods too much, and it does not reproduce the recession. A step-by-step diagnosis traced the over-prediction to river levels 5-7 m above those observed; fixing two model-geometry defects and estimating the unknown river bed from satellite water levels as an inverse problem improved the held-out scores, and pointed to the global discharge reanalysis as the main remaining error. Calibration also exposed equifinality: flood extent barely constrains roughness and inflow, while water levels do.</p></div>
+
+<h2>1. Problem</h2>
+<p>In 2022 Nigeria's floods killed 662 people and displaced 2.43 million (NEMA). Lokoja sits where the Niger and the
+Benue, the country's two largest rivers, meet. Flood models are routine elsewhere but rarely open, tested and applied
+to Nigerian rivers with public data. The aims: (i) a solver whose numerics are demonstrably correct; (ii) a fast,
+parallel implementation; (iii) an honest validation against satellite observations of a real flood, including where
+the model fails and why.</p>
+
+<h2>2. Model</h2>
+<p>The depth-averaged shallow-water equations for <i>U</i> = (<i>h</i>, <i>hu</i>, <i>hv</i>):</p>
+<div class="eq">dU/dt + dF/dx + dG/dy = S,   F = (hu, hu² + gh²/2, huv),   G = (hv, huv, hv² + gh²/2)
+S = (0, -gh dz/dx - g n² u|V|/h^(1/3), -gh dz/dy - g n² v|V|/h^(1/3))</div>
+<p><b>Discretisation.</b> Cell-centred finite volumes on a raster grid. Face fluxes come from the HLL approximate
+Riemann solver with Toro's wave-speed estimates, including the exact speed <i>u</i> + 2&radic;(<i>gh</i>) of a front
+running onto a dry bed. The bed slope enters through the hydrostatic reconstruction of Audusse et al. (2004): each
+face sits at the higher of its two beds, each side keeps its own water level, and the difference in hydrostatic
+pressure is returned to each side. This makes the scheme <i>well-balanced</i> (a lake at rest stays exactly at rest)
+and keeps depths non-negative. Friction is applied point-implicitly, <i>(hu)</i><sup>n+1</sup> =
+<i>(hu)</i>*/(1 + &Delta;t g n<sup>2</sup>|V|/h<sup>4/3</sup>), which can only slow the flow, at any time step.</p>
+<p><b>Time step.</b> &Delta;t = CFL &middot; &Delta;x / max<sub>faces</sub>|S|, using the HLL wave speeds at faces
+rather than |u| + &radic;(gh) at cells. A single wet cell next to four dry ones shows why: with cell speeds and
+CFL 0.45 it would lose 1.2 times its water in one step, because dry-bed fronts travel at twice the cell speed. With
+face speeds the loss is bounded at 0.6. CFL is 0.9 in 1D and 0.45 per direction in 2D, since the unsplit 2D update
+is a convex combination of two 1D updates with twice the step.</p>
+<p><b>Boundaries.</b> Inflows are imposed as exact face fluxes, shared among boundary cells in proportion to their
+conveyance <i>h</i><sup>5/3</sup>, so inflow volume is known to round-off. Outflows use a normal-depth rating
+<i>q</i> = <i>h</i><sup>5/3</sup><i>S</i><sup>1/2</sup>/<i>n</i>. A zero-gradient outflow failed a uniform-flow test
+(33 % depth error spreading over a backwater length <i>h/S</i>).</p>
+
+<h2>3. Verification</h2>
+<div class="two">
+<div>
+<table>
+<tr><th>Test</th><th>Result</th></tr>
+<tr><td>Lake at rest, bumpy bed with dry islands (1D, 2D)</td><td>|u| ~ 10<sup>-15</sup> m/s</td></tr>
+<tr><td>Closed box, wet/dry, friction (1D, 2D)</td><td>relative mass change &lt; 10<sup>-13</sup></td></tr>
+<tr><td>Stoker and Ritter dam breaks</td><td>L1 order &asymp; 0.8</td></tr>
+<tr><td>Steady flow over a bump (smooth)</td><td>order &asymp; 1.0</td></tr>
+<tr><td>Uniform flow, Manning normal depth</td><td>within 1 % (&Delta;x = 20 m)</td></tr>
+<tr><td>Thacker's planar bowl (2D, moving fronts)</td><td>order &asymp; 0.9, mass exact</td></tr>
+<tr><td>Radial dam break symmetry</td><td>transpose bitwise; mirror 10<sup>-14</sup></td></tr>
+<tr><td>C++ vs Python; 1-8 OpenMP threads</td><td>bitwise (with friction: to 10<sup>-11</sup> across platforms)</td></tr>
+</table>
+<p class="small">Orders below 1 are expected where the solution has a shock or a dry front; the tip of a dry front
+lags (1.2 m on 1600 cells at the 1 cm contour), a known property of first-order schemes.</p>
+</div>
+<figure><img src="../figures/convergence.png" alt="Convergence plot">
+<figcaption>Figure 1. L1 depth error against grid size for the four exact-solution tests.</figcaption></figure>
+</div>
+
+<h2>4. Implementation and performance</h2>
+<p>The C++ core performs each step in two parallel passes: every face computes its flux from the two cells beside
+it, then every cell updates from its four faces. No two threads write the same memory, so no locks are needed. The
+time step's maximum wave speed is reduced by hand: each row's maximum is written by the thread that computed the row,
+then combined serially (MSVC's OpenMP 2.0 has no max-reduction); cells that are dry and stay dry are skipped. Because floating-point operations are performed in the same order as in
+the Python reference (no fused multiply-add; numpy's pairwise summation replicated), the tests demand bitwise equality wherever IEEE 754 guarantees it (cube roots and powers, used by friction, may differ in the last bit between maths libraries)
+between the two implementations, across thread counts and across a checkpoint and restart. On a 512 &times; 512 test grid, Python reaches 1.5 million cell-updates per second and the C++ core 15.7 on one thread and 54 on twelve (35&times;). Strong scaling levels off near 3&times; on this laptop (2 performance and 8 efficient cores, a 15 W chip that lowers its clock when all cores are busy); dynamic scheduling beats static scheduling by up to 26 %. Skipping dry land, which is exact (tested bitwise), makes the real case 3.6&times; faster at 180 m.</p>
+<figure style="width:82%;margin-left:auto;margin-right:auto"><img src="../figures/scaling.png" alt="Scaling plot">
+<figcaption>Figure 2. Throughput and strong scaling of the C++ core on a laptop with 2 performance and 8 efficient
+cores; dynamic scheduling balances the uneven cores.</figcaption></figure>
+
+<h2>5. The Lokoja 2022 case</h2>
+<p><b>Set-up.</b> A 55 &times; 78 km domain (UTM 32N) in which each river crosses one edge: the Niger enters from the
+north, the Benue from the east, the joined river leaves to the south. Terrain: FABDEM v1-2 (bare earth). Roughness:
+Manning's <i>n</i> by ESA WorldCover class (Chow 1959), 0.03 in the channel. Inflows: GEOGloWS v2 daily discharge
+(the reaches had to be found by scanning transects across each valley: the API's point lookup returned side streams).
+The river channel combines the JRC low-water channel with a least-cost path along each river (Dijkstra) so that it is
+connected, at least 1 km wide, and falls monotonically downstream; it is burned below the DEM's water surface, which
+is all a DEM can see.</p>
+<p><b>Observations.</b> Sentinel-1A imaged the domain on 19 Sep, 13 Oct, 25 Oct and 6 Nov 2022 (the inflows peaked on
+3 Sep for the Benue and 7 Oct for the Niger). I calibrated the radar backscatter, geocoded it with a terrain
+correction (the GRD geometry assumes reference heights known only every 12-19 km; correcting with the DEM raised the
+overlap of dark pixels with the JRC water map from 0.871 to 0.910) and classified water with Otsu's threshold inside
+the floodable zone. Flood is water minus normal water (JRC occurrence &ge; 50 % or water on both dry-season dates).</p>
+<figure style="width:88%;margin-left:auto;margin-right:auto"><img src="../figures/lokoja_observation.png" alt="Sentinel-1 observation">
+<figcaption>Figure 3. Sentinel-1 VV backscatter in the dry season and near the peak, and the observed flood.</figcaption></figure>
+
+<h2>6. Validation, diagnosis and calibration</h2>
+<p><b>First results and diagnosis.</b> The first runs flooded the whole valley floor (CSI 0.47 on 13 Oct, bias 2-15
+across dates). Comparing the DEM height along the edge of the observed water (the waterline method) showed simulated
+water levels 5-7 m too high in every reach. The observation proved robust: the waterline is the same with FABDEM and
+GLO-30 and at open and wooded edges. A sequence of controlled tests then ruled out resolution (360, 180 and 90 m behave
+alike; a straight channel carries Manning's discharge at any orientation) and showed two model-geometry defects,
+both fixed: the satellite channel was broken into 51-95 pieces, each acting as a weir, and where it thinned to a
+single cell a diagonal river became a staircase whose 90&deg; turns cost energy (a one-cell 45&deg; channel needed 32 %
+more depth than an aligned one).</p>
+<p><b>The river bed as an inverse problem.</b> The bed below the water surface is unknown, so I estimated it from the
+19 Sep waterline: for each 5 km reach, bed &larr; bed &minus; relax &times; (model level &minus; observed level), each
+iteration running the model to steady state. Level errors fell from RMSE 5.9 m to 3.2 m and CSI improved on the
+held-out dates (13 Oct 0.47 &rarr; 0.52; 25 Oct 0.38 &rarr; 0.48), but only with beds about 20 m below the low-water
+surface. Since levels cannot distinguish a deeper channel from less water (equifinality), I asked the converse: with a
+plausible channel, the observed levels are matched by 50-70 % of the GEOGloWS discharge.</p>
+<p><b>Calibration.</b> A grid search over a discharge multiplier (0.5-1.0) and a floodplain-roughness multiplier (0.5-2), chosen on the 13 Oct image, finds almost the same CSI everywhere (0.47-0.52): in a wide, flat valley the edge of the water barely moves when the level changes, so extent constrains these parameters weakly (equifinality), whereas water levels constrain them strongly. The selected setting (discharge &times;0.6, roughness &times;0.5) scores 0.47 on 25 Oct and 0.10 on 6 Nov (validation). Two independent calibrations, the bed from 19 Sep levels and the multipliers from 13 Oct extent, give the same peak score and similar held-out scores. At every setting the model floods the broad backswamp between the rivers too readily and fails on the recession; likely causes are missing infiltration and evaporation, drainage creeks finer than the grid, river levels held up at the contraction below Lokoja, and flooding under vegetation that the radar cannot see.</p>
+<figure style="width:78%;margin-left:auto;margin-right:auto"><img src="../figures/lokoja_validation.png" alt="Validation map">
+<figcaption>Figure 4. Hits, misses and false alarms of the calibrated model; normal water is not scored.</figcaption></figure>
+<table>
+<tr><th>Configuration (360 m unless stated)</th><th class="num">19 Sep</th><th class="num">13 Oct (cal.)</th><th class="num">25 Oct (val.)</th><th class="num">6 Nov (val.)</th></tr>
+<tr><td>As set up (GEOGloWS, land-cover roughness)</td><td class="num">0.22 / 4.5</td><td class="num">0.48 / 2.0</td><td class="num">0.40 / 2.5</td><td class="num">0.07 / 13.7</td></tr>
+<tr><td>Bed inverted from 19 Sep water levels</td><td class="num">0.26 / 3.8</td><td class="num">0.52 / 1.6</td><td class="num">0.48 / 1.5</td><td class="num">0.12 / 6.5</td></tr>
+<tr><td>Calibrated on 13 Oct (discharge &times;0.6, roughness &times;0.5)</td><td class="num">0.26 / 3.6</td><td class="num">0.52 / 1.6</td><td class="num">0.47 / 1.8</td><td class="num">0.10 / 9.3</td></tr>
+<tr><td>As set up, GLO-30 DEM</td><td class="num">0.22 / 4.5</td><td class="num">0.49 / 2.0</td><td class="num">0.40 / 2.4</td><td class="num">0.07 / 13.6</td></tr>
+<tr><td>Calibrated settings, 180 m grid</td><td class="num">0.32 / 3.0</td><td class="num">0.52 / 1.4</td><td class="num">0.48 / 1.6</td><td class="num">0.15 / 6.3</td></tr>
+</table>
+<p class="small">Cells: CSI / bias (bias above 1: too much flooding). Normal river water is not scored. The bed inversion used only the 19 Sep water levels; the grid calibration only the 13 Oct extent.</p>
+
+<h2>7. Limitations and next steps</h2>
+<p>The largest uncertainty is the discharge: GEOGloWS is a global model, not a gauge, and the evidence points to an
+overestimate in 2022. GloFAS, an independent reanalysis, is the next test (it needs an account). The model is first
+order; it has no infiltration or evaporation, so ponded floodplain water drains only over land; the channel bathymetry
+is inferred, not measured; the radar misses flooding under trees and among buildings; and a 360-90 m grid cannot
+resolve levees and roads. The remaining model weakness is excess head loss where the river leaves the 20 km-wide
+confluence basin for the 4 km valley below Lokoja; a sub-grid channel (Neal et al. 2012) is the natural remedy. Next:
+GloFAS inflows, a 90 m calibrated run, and a neural surrogate trained on simulated floods driven by the 1990-2023
+discharge record, tested out of sample on 2022.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>Audusse, E., Bouchut, F., Bristeau, M.-O., Klein, R., Perthame, B. (2004). A fast and stable well-balanced scheme with hydrostatic reconstruction for shallow water flows. <i>SIAM J. Sci. Comput.</i> 25(6), 2050-2065.</p>
+<p>Chow, V. T. (1959). <i>Open-Channel Hydraulics</i>. McGraw-Hill.</p>
+<p>Delestre, O., et al. (2013). SWASHES: a compilation of shallow water analytic solutions for hydraulic and environmental studies. <i>Int. J. Numer. Methods Fluids</i> 72(3), 269-300.</p>
+<p>Harten, A., Lax, P. D., van Leer, B. (1983). On upstream differencing and Godunov-type schemes for hyperbolic conservation laws. <i>SIAM Review</i> 25(1), 35-61.</p>
+<p>Hawker, L., et al. (2022). A 30 m global map of elevation with forests and buildings removed. <i>Environ. Res. Lett.</i> 17, 024016.</p>
+<p>Neal, J., Schumann, G., Bates, P. (2012). A subgrid channel model for simulating river hydraulics and floodplain inundation over large and data sparse areas. <i>Water Resour. Res.</i> 48, W11506.</p>
+<p>Otsu, N. (1979). A threshold selection method from gray-level histograms. <i>IEEE Trans. Syst. Man Cybern.</i> 9(1), 62-66.</p>
+<p>Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. (2016). High-resolution mapping of global surface water and its long-term changes. <i>Nature</i> 540, 418-422.</p>
+<p>Thacker, W. C. (1981). Some exact solutions to the nonlinear shallow-water wave equations. <i>J. Fluid Mech.</i> 107, 499-508.</p>
+<p>Toro, E. F. (2001). <i>Shock-Capturing Methods for Free-Surface Shallow Flows</i>. Wiley.</p>
+<p>Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo.</p>
+<p class="small">Every reference must be checked against the original before submission (bibliographic details were
+written from memory).</p>
+</div>
+</body>
+</html>

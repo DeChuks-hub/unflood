@@ -1,0 +1,37 @@
+[build-system]
+# scikit-build-core drives CMake to build the C++/OpenMP core (cpp/) as ambaliya._core.
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "ambaliya"
+version = "0.0.1"
+description = "An open 2D flood model for Nigerian rivers, validated on the 2022 Lokoja flood (working name)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Chukwu Nzubechi Micheal" }]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "scipy>=1.14", "matplotlib>=3.9", "ruff>=0.6"]
+geo = ["rasterio>=1.4", "netCDF4>=1.7"]
+
+[project.scripts]
+ambaliya = "ambaliya.cli:main"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["src/ambaliya"]
+cmake.build-type = "Release"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: takes more than a few seconds (run with -m slow; skipped with -m 'not slow')"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

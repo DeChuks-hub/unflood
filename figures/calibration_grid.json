@@ -1,0 +1,826 @@
+{
+ "dx": 360.0,
+ "calibration_date": "2022-10-13",
+ "validation_dates": [
+  "2022-10-25",
+  "2022-11-06"
+ ],
+ "best": {
+  "q_mult": 0.6,
+  "fp_mult": 0.5,
+  "run": "grid_360m_q0.60_fp0.50",
+  "scores": {
+   "2022-09-19": {
+    "hits": 1092,
+    "misses": 38,
+    "false_alarms": 3024,
+    "correct_negatives": 1755,
+    "csi": 0.2628791526239769,
+    "hit_rate": 0.9663716814159292,
+    "false_alarm_ratio": 0.7346938775510204,
+    "bias": 3.6424778761061947,
+    "accuracy": 0.4818074124217296
+   },
+   "2022-10-13": {
+    "hits": 2147,
+    "misses": 306,
+    "false_alarms": 1674,
+    "correct_negatives": 1782,
+    "csi": 0.5202326144899443,
+    "hit_rate": 0.8752547900529963,
+    "false_alarm_ratio": 0.43810520806071707,
+    "bias": 1.5576844679983692,
+    "accuracy": 0.6649179218141817
+   },
+   "2022-10-25": {
+    "hits": 1747,
+    "misses": 216,
+    "false_alarms": 1777,
+    "correct_negatives": 2169,
+    "csi": 0.46711229946524063,
+    "hit_rate": 0.8899643402954661,
+    "false_alarm_ratio": 0.5042565266742338,
+    "bias": 1.795211411105451,
+    "accuracy": 0.6627178879675072
+   },
+   "2022-11-06": {
+    "hits": 326,
+    "misses": 9,
+    "false_alarms": 2782,
+    "correct_negatives": 2792,
+    "csi": 0.10458774462624318,
+    "hit_rate": 0.9731343283582089,
+    "false_alarm_ratio": 0.8951093951093951,
+    "bias": 9.277611940298508,
+    "accuracy": 0.5276696564562532
+   }
+  }
+ },
+ "table": [
+  {
+   "q_mult": 0.5,
+   "fp_mult": 0.5,
+   "run": "grid_360m_q0.50_fp0.50",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1040,
+     "misses": 90,
+     "false_alarms": 2479,
+     "correct_negatives": 2300,
+     "csi": 0.2881684677195899,
+     "hit_rate": 0.9203539823008849,
+     "false_alarm_ratio": 0.7044614947428247,
+     "bias": 3.1141592920353984,
+     "accuracy": 0.5652394652225419
+    },
+    "2022-10-13": {
+     "hits": 1928,
+     "misses": 525,
+     "false_alarms": 1325,
+     "correct_negatives": 2131,
+     "csi": 0.5103229221810481,
+     "hit_rate": 0.785976355483082,
+     "false_alarm_ratio": 0.40731632339379037,
+     "bias": 1.3261312678353037,
+     "accuracy": 0.6869182602809274
+    },
+    "2022-10-25": {
+     "hits": 1553,
+     "misses": 410,
+     "false_alarms": 1345,
+     "correct_negatives": 2601,
+     "csi": 0.46946795646916567,
+     "hit_rate": 0.7911360163015793,
+     "false_alarm_ratio": 0.4641131815044858,
+     "bias": 1.4763117677024962,
+     "accuracy": 0.7029954306989338
+    },
+    "2022-11-06": {
+     "hits": 318,
+     "misses": 17,
+     "false_alarms": 2330,
+     "correct_negatives": 3244,
+     "csi": 0.11932457786116323,
+     "hit_rate": 0.9492537313432836,
+     "false_alarm_ratio": 0.8799093655589124,
+     "bias": 7.904477611940298,
+     "accuracy": 0.6028092739888306
+    }
+   }
+  },
+  {
+   "q_mult": 0.5,
+   "fp_mult": 1.0,
+   "run": "grid_360m_q0.50_fp1.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1070,
+     "misses": 60,
+     "false_alarms": 2896,
+     "correct_negatives": 1883,
+     "csi": 0.265772478887233,
+     "hit_rate": 0.9469026548672567,
+     "false_alarm_ratio": 0.7302067574382249,
+     "bias": 3.5097345132743363,
+     "accuracy": 0.4997461499407683
+    },
+    "2022-10-13": {
+     "hits": 2119,
+     "misses": 334,
+     "false_alarms": 1626,
+     "correct_negatives": 1830,
+     "csi": 0.5194900710958569,
+     "hit_rate": 0.8638401956787607,
+     "false_alarm_ratio": 0.4341789052069426,
+     "bias": 1.5267019975540155,
+     "accuracy": 0.6683025892706042
+    },
+    "2022-10-25": {
+     "hits": 1700,
+     "misses": 263,
+     "false_alarms": 1669,
+     "correct_negatives": 2277,
+     "csi": 0.46806167400881055,
+     "hit_rate": 0.8660213958227203,
+     "false_alarm_ratio": 0.4953992282576432,
+     "bias": 1.7162506367804382,
+     "accuracy": 0.6730411237095956
+    },
+    "2022-11-06": {
+     "hits": 322,
+     "misses": 13,
+     "false_alarms": 2646,
+     "correct_negatives": 2928,
+     "csi": 0.10801744381080175,
+     "hit_rate": 0.9611940298507463,
+     "false_alarm_ratio": 0.8915094339622641,
+     "bias": 8.859701492537313,
+     "accuracy": 0.550008461668641
+    }
+   }
+  },
+  {
+   "q_mult": 0.5,
+   "fp_mult": 2.0,
+   "run": "grid_360m_q0.50_fp2.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1093,
+     "misses": 37,
+     "false_alarms": 3277,
+     "correct_negatives": 1502,
+     "csi": 0.24801452235080554,
+     "hit_rate": 0.9672566371681416,
+     "false_alarm_ratio": 0.7498855835240275,
+     "bias": 3.8672566371681416,
+     "accuracy": 0.43916060247080724
+    },
+    "2022-10-13": {
+     "hits": 2270,
+     "misses": 183,
+     "false_alarms": 2001,
+     "correct_negatives": 1455,
+     "csi": 0.50965424337674,
+     "hit_rate": 0.9253974724826742,
+     "false_alarm_ratio": 0.46850854600796066,
+     "bias": 1.7411333061557277,
+     "accuracy": 0.6303943137586732
+    },
+    "2022-10-25": {
+     "hits": 1815,
+     "misses": 148,
+     "false_alarms": 2134,
+     "correct_negatives": 1812,
+     "csi": 0.4430070783500122,
+     "hit_rate": 0.9246051961283749,
+     "false_alarm_ratio": 0.5403899721448467,
+     "bias": 2.0117167600611308,
+     "accuracy": 0.6138094432222034
+    },
+    "2022-11-06": {
+     "hits": 328,
+     "misses": 7,
+     "false_alarms": 3033,
+     "correct_negatives": 2541,
+     "csi": 0.09738717339667459,
+     "hit_rate": 0.9791044776119403,
+     "false_alarm_ratio": 0.902409997024695,
+     "bias": 10.032835820895523,
+     "accuracy": 0.4855305466237942
+    }
+   }
+  },
+  {
+   "q_mult": 0.6,
+   "fp_mult": 0.5,
+   "run": "grid_360m_q0.60_fp0.50",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1092,
+     "misses": 38,
+     "false_alarms": 3024,
+     "correct_negatives": 1755,
+     "csi": 0.2628791526239769,
+     "hit_rate": 0.9663716814159292,
+     "false_alarm_ratio": 0.7346938775510204,
+     "bias": 3.6424778761061947,
+     "accuracy": 0.4818074124217296
+    },
+    "2022-10-13": {
+     "hits": 2147,
+     "misses": 306,
+     "false_alarms": 1674,
+     "correct_negatives": 1782,
+     "csi": 0.5202326144899443,
+     "hit_rate": 0.8752547900529963,
+     "false_alarm_ratio": 0.43810520806071707,
+     "bias": 1.5576844679983692,
+     "accuracy": 0.6649179218141817
+    },
+    "2022-10-25": {
+     "hits": 1747,
+     "misses": 216,
+     "false_alarms": 1777,
+     "correct_negatives": 2169,
+     "csi": 0.46711229946524063,
+     "hit_rate": 0.8899643402954661,
+     "false_alarm_ratio": 0.5042565266742338,
+     "bias": 1.795211411105451,
+     "accuracy": 0.6627178879675072
+    },
+    "2022-11-06": {
+     "hits": 326,
+     "misses": 9,
+     "false_alarms": 2782,
+     "correct_negatives": 2792,
+     "csi": 0.10458774462624318,
+     "hit_rate": 0.9731343283582089,
+     "false_alarm_ratio": 0.8951093951093951,
+     "bias": 9.277611940298508,
+     "accuracy": 0.5276696564562532
+    }
+   }
+  },
+  {
+   "q_mult": 0.6,
+   "fp_mult": 1.0,
+   "run": "grid_360m_q0.60_fp1.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1098,
+     "misses": 32,
+     "false_alarms": 3283,
+     "correct_negatives": 1496,
+     "csi": 0.24881033310673012,
+     "hit_rate": 0.9716814159292035,
+     "false_alarm_ratio": 0.7493722894316366,
+     "bias": 3.876991150442478,
+     "accuracy": 0.43899136909798614
+    },
+    "2022-10-13": {
+     "hits": 2277,
+     "misses": 176,
+     "false_alarms": 1978,
+     "correct_negatives": 1478,
+     "csi": 0.5138794854434665,
+     "hit_rate": 0.9282511210762332,
+     "false_alarm_ratio": 0.4648648648648649,
+     "bias": 1.7346106807990216,
+     "accuracy": 0.6354713149433068
+    },
+    "2022-10-25": {
+     "hits": 1828,
+     "misses": 135,
+     "false_alarms": 2134,
+     "correct_negatives": 1812,
+     "csi": 0.4461801318037589,
+     "hit_rate": 0.9312277126846663,
+     "false_alarm_ratio": 0.5386168601716305,
+     "bias": 2.0183392766174224,
+     "accuracy": 0.616009477068878
+    },
+    "2022-11-06": {
+     "hits": 331,
+     "misses": 4,
+     "false_alarms": 3090,
+     "correct_negatives": 2484,
+     "csi": 0.09664233576642335,
+     "hit_rate": 0.9880597014925373,
+     "false_alarm_ratio": 0.9032446653025431,
+     "bias": 10.211940298507463,
+     "accuracy": 0.4763919444914537
+    }
+   }
+  },
+  {
+   "q_mult": 0.6,
+   "fp_mult": 2.0,
+   "run": "grid_360m_q0.60_fp2.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1103,
+     "misses": 27,
+     "false_alarms": 3515,
+     "correct_negatives": 1264,
+     "csi": 0.23745963401506998,
+     "hit_rate": 0.9761061946902655,
+     "false_alarm_ratio": 0.7611520138588134,
+     "bias": 4.086725663716814,
+     "accuracy": 0.4005753934675918
+    },
+    "2022-10-13": {
+     "hits": 2314,
+     "misses": 139,
+     "false_alarms": 2244,
+     "correct_negatives": 1212,
+     "csi": 0.49265488609750907,
+     "hit_rate": 0.943334692213616,
+     "false_alarm_ratio": 0.4923211935059236,
+     "bias": 1.858132898491643,
+     "accuracy": 0.5967168725672702
+    },
+    "2022-10-25": {
+     "hits": 1872,
+     "misses": 91,
+     "false_alarms": 2527,
+     "correct_negatives": 1419,
+     "csi": 0.41692650334075726,
+     "hit_rate": 0.9536423841059603,
+     "false_alarm_ratio": 0.574448738349625,
+     "bias": 2.24095771777891,
+     "accuracy": 0.556947029954307
+    },
+    "2022-11-06": {
+     "hits": 332,
+     "misses": 3,
+     "false_alarms": 3494,
+     "correct_negatives": 2080,
+     "csi": 0.08670671193523113,
+     "hit_rate": 0.991044776119403,
+     "false_alarm_ratio": 0.913225300575013,
+     "bias": 11.42089552238806,
+     "accuracy": 0.4081908952445422
+    }
+   }
+  },
+  {
+   "q_mult": 0.7,
+   "fp_mult": 0.5,
+   "run": "grid_360m_q0.70_fp0.50",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1111,
+     "misses": 19,
+     "false_alarms": 3310,
+     "correct_negatives": 1469,
+     "csi": 0.2502252252252252,
+     "hit_rate": 0.9831858407079646,
+     "false_alarm_ratio": 0.7486993892784438,
+     "bias": 3.9123893805309735,
+     "accuracy": 0.43662210187849043
+    },
+    "2022-10-13": {
+     "hits": 2281,
+     "misses": 172,
+     "false_alarms": 1977,
+     "correct_negatives": 1479,
+     "csi": 0.5148984198645599,
+     "hit_rate": 0.9298817774154097,
+     "false_alarm_ratio": 0.4643024894316581,
+     "bias": 1.735833673053404,
+     "accuracy": 0.6363174818074124
+    },
+    "2022-10-25": {
+     "hits": 1840,
+     "misses": 123,
+     "false_alarms": 2137,
+     "correct_negatives": 1809,
+     "csi": 0.44878048780487806,
+     "hit_rate": 0.9373408048904738,
+     "false_alarm_ratio": 0.5373397032939402,
+     "bias": 2.0259806418746815,
+     "accuracy": 0.617532577424268
+    },
+    "2022-11-06": {
+     "hits": 332,
+     "misses": 3,
+     "false_alarms": 3120,
+     "correct_negatives": 2454,
+     "csi": 0.09609261939218523,
+     "hit_rate": 0.991044776119403,
+     "false_alarm_ratio": 0.9038238702201622,
+     "bias": 10.304477611940298,
+     "accuracy": 0.4714841766796412
+    }
+   }
+  },
+  {
+   "q_mult": 0.7,
+   "fp_mult": 1.0,
+   "run": "grid_360m_q0.70_fp1.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1116,
+     "misses": 14,
+     "false_alarms": 3482,
+     "correct_negatives": 1297,
+     "csi": 0.2419774501300954,
+     "hit_rate": 0.9876106194690265,
+     "false_alarm_ratio": 0.7572857764245324,
+     "bias": 4.069026548672566,
+     "accuracy": 0.40836012861736337
+    },
+    "2022-10-13": {
+     "hits": 2321,
+     "misses": 132,
+     "false_alarms": 2168,
+     "correct_negatives": 1288,
+     "csi": 0.5022722354468729,
+     "hit_rate": 0.9461883408071748,
+     "false_alarm_ratio": 0.4829583426152818,
+     "bias": 1.8300040766408479,
+     "accuracy": 0.6107632425114232
+    },
+    "2022-10-25": {
+     "hits": 1874,
+     "misses": 89,
+     "false_alarms": 2458,
+     "correct_negatives": 1488,
+     "csi": 0.423885998642841,
+     "hit_rate": 0.9546612328069282,
+     "false_alarm_ratio": 0.5674053554939982,
+     "bias": 2.206826286296485,
+     "accuracy": 0.5689625994246066
+    },
+    "2022-11-06": {
+     "hits": 332,
+     "misses": 3,
+     "false_alarms": 3421,
+     "correct_negatives": 2153,
+     "csi": 0.08839190628328009,
+     "hit_rate": 0.991044776119403,
+     "false_alarm_ratio": 0.9115374367172928,
+     "bias": 11.202985074626866,
+     "accuracy": 0.420544931460484
+    }
+   }
+  },
+  {
+   "q_mult": 0.7,
+   "fp_mult": 2.0,
+   "run": "grid_360m_q0.70_fp2.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1118,
+     "misses": 12,
+     "false_alarms": 3701,
+     "correct_negatives": 1078,
+     "csi": 0.23142206582488098,
+     "hit_rate": 0.9893805309734514,
+     "false_alarm_ratio": 0.7680016600954555,
+     "bias": 4.264601769911504,
+     "accuracy": 0.37163648671518024
+    },
+    "2022-10-13": {
+     "hits": 2352,
+     "misses": 101,
+     "false_alarms": 2410,
+     "correct_negatives": 1046,
+     "csi": 0.4836520666255398,
+     "hit_rate": 0.9588259274357929,
+     "false_alarm_ratio": 0.506089878202436,
+     "bias": 1.9412963717896454,
+     "accuracy": 0.5750550008461669
+    },
+    "2022-10-25": {
+     "hits": 1890,
+     "misses": 73,
+     "false_alarms": 2718,
+     "correct_negatives": 1228,
+     "csi": 0.40375988036744287,
+     "hit_rate": 0.9628120224146715,
+     "false_alarm_ratio": 0.58984375,
+     "bias": 2.347427407030056,
+     "accuracy": 0.5276696564562532
+    },
+    "2022-11-06": {
+     "hits": 332,
+     "misses": 3,
+     "false_alarms": 3951,
+     "correct_negatives": 1623,
+     "csi": 0.07746150256649556,
+     "hit_rate": 0.991044776119403,
+     "false_alarm_ratio": 0.9224842400186785,
+     "bias": 12.785074626865672,
+     "accuracy": 0.33085124386529025
+    }
+   }
+  },
+  {
+   "q_mult": 0.85,
+   "fp_mult": 0.5,
+   "run": "grid_360m_q0.85_fp0.50",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1121,
+     "misses": 9,
+     "false_alarms": 3547,
+     "correct_negatives": 1232,
+     "csi": 0.2396835578362198,
+     "hit_rate": 0.9920353982300885,
+     "false_alarm_ratio": 0.7598543273350471,
+     "bias": 4.130973451327433,
+     "accuracy": 0.39820612624809615
+    },
+    "2022-10-13": {
+     "hits": 2374,
+     "misses": 79,
+     "false_alarms": 2191,
+     "correct_negatives": 1265,
+     "csi": 0.5111972437553833,
+     "hit_rate": 0.9677945373012637,
+     "false_alarm_ratio": 0.4799561883899233,
+     "bias": 1.8609865470852018,
+     "accuracy": 0.6158402436960568
+    },
+    "2022-10-25": {
+     "hits": 1907,
+     "misses": 56,
+     "false_alarms": 2524,
+     "correct_negatives": 1422,
+     "csi": 0.4250055716514375,
+     "hit_rate": 0.9714722363728986,
+     "false_alarm_ratio": 0.5696231099074701,
+     "bias": 2.2572592969943965,
+     "accuracy": 0.5633778981215095
+    },
+    "2022-11-06": {
+     "hits": 332,
+     "misses": 3,
+     "false_alarms": 3541,
+     "correct_negatives": 2033,
+     "csi": 0.08565531475748193,
+     "hit_rate": 0.991044776119403,
+     "false_alarm_ratio": 0.9142783372063,
+     "bias": 11.561194029850746,
+     "accuracy": 0.40023692672194955
+    }
+   }
+  },
+  {
+   "q_mult": 0.85,
+   "fp_mult": 1.0,
+   "run": "grid_360m_q0.85_fp1.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1126,
+     "misses": 4,
+     "false_alarms": 3732,
+     "correct_negatives": 1047,
+     "csi": 0.2315919374742904,
+     "hit_rate": 0.9964601769911504,
+     "false_alarm_ratio": 0.7682173734046933,
+     "bias": 4.299115044247787,
+     "accuracy": 0.3677441191402945
+    },
+    "2022-10-13": {
+     "hits": 2387,
+     "misses": 66,
+     "false_alarms": 2376,
+     "correct_negatives": 1080,
+     "csi": 0.49430523917995445,
+     "hit_rate": 0.9730941704035875,
+     "false_alarm_ratio": 0.49884526558891457,
+     "bias": 1.9417040358744395,
+     "accuracy": 0.5867321035708242
+    },
+    "2022-10-25": {
+     "hits": 1923,
+     "misses": 40,
+     "false_alarms": 2692,
+     "correct_negatives": 1254,
+     "csi": 0.41310418904403867,
+     "hit_rate": 0.9796230259806419,
+     "false_alarm_ratio": 0.5833152762730227,
+     "bias": 2.3509933774834435,
+     "accuracy": 0.5376544254526993
+    },
+    "2022-11-06": {
+     "hits": 333,
+     "misses": 2,
+     "false_alarms": 3947,
+     "correct_negatives": 1627,
+     "csi": 0.07776739841195703,
+     "hit_rate": 0.9940298507462687,
+     "false_alarm_ratio": 0.922196261682243,
+     "bias": 12.776119402985074,
+     "accuracy": 0.33169741072939585
+    }
+   }
+  },
+  {
+   "q_mult": 0.85,
+   "fp_mult": 2.0,
+   "run": "grid_360m_q0.85_fp2.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1128,
+     "misses": 2,
+     "false_alarms": 3947,
+     "correct_negatives": 832,
+     "csi": 0.22217845184163876,
+     "hit_rate": 0.9982300884955753,
+     "false_alarm_ratio": 0.7777339901477832,
+     "bias": 4.491150442477876,
+     "accuracy": 0.33169741072939585
+    },
+    "2022-10-13": {
+     "hits": 2415,
+     "misses": 38,
+     "false_alarms": 2607,
+     "correct_negatives": 849,
+     "csi": 0.4772727272727273,
+     "hit_rate": 0.9845087647778231,
+     "false_alarm_ratio": 0.519115890083632,
+     "bias": 2.047289033836119,
+     "accuracy": 0.5523777288881367
+    },
+    "2022-10-25": {
+     "hits": 1933,
+     "misses": 30,
+     "false_alarms": 2948,
+     "correct_negatives": 998,
+     "csi": 0.3936061901852983,
+     "hit_rate": 0.9847172694854814,
+     "false_alarm_ratio": 0.6039745953698012,
+     "bias": 2.4865002547121753,
+     "accuracy": 0.49602301573870367
+    },
+    "2022-11-06": {
+     "hits": 334,
+     "misses": 1,
+     "false_alarms": 4313,
+     "correct_negatives": 1261,
+     "csi": 0.07185886402753873,
+     "hit_rate": 0.9970149253731343,
+     "false_alarm_ratio": 0.9281256724768668,
+     "bias": 13.871641791044777,
+     "accuracy": 0.2699272296496869
+    }
+   }
+  },
+  {
+   "q_mult": 1.0,
+   "fp_mult": 0.5,
+   "run": "grid_360m_q1.00_fp0.50",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1129,
+     "misses": 1,
+     "false_alarms": 3778,
+     "correct_negatives": 1001,
+     "csi": 0.2300325998370008,
+     "hit_rate": 0.9991150442477876,
+     "false_alarm_ratio": 0.7699205217036886,
+     "bias": 4.342477876106194,
+     "accuracy": 0.3604670841089863
+    },
+    "2022-10-13": {
+     "hits": 2411,
+     "misses": 42,
+     "false_alarms": 2395,
+     "correct_negatives": 1061,
+     "csi": 0.49731848184818483,
+     "hit_rate": 0.9828781084386465,
+     "false_alarm_ratio": 0.49833541406575116,
+     "bias": 1.959233591520587,
+     "accuracy": 0.5875782704349297
+    },
+    "2022-10-25": {
+     "hits": 1934,
+     "misses": 29,
+     "false_alarms": 2695,
+     "correct_negatives": 1251,
+     "csi": 0.41519965650493773,
+     "hit_rate": 0.9852266938359654,
+     "false_alarm_ratio": 0.5821991790883561,
+     "bias": 2.358125318390219,
+     "accuracy": 0.5390082924352683
+    },
+    "2022-11-06": {
+     "hits": 333,
+     "misses": 2,
+     "false_alarms": 3965,
+     "correct_negatives": 1609,
+     "csi": 0.07744186046511628,
+     "hit_rate": 0.9940298507462687,
+     "false_alarm_ratio": 0.9225221033038623,
+     "bias": 12.829850746268656,
+     "accuracy": 0.3286512100186157
+    }
+   }
+  },
+  {
+   "q_mult": 1.0,
+   "fp_mult": 1.0,
+   "run": "grid_360m_q1.00_fp1.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1130,
+     "misses": 0,
+     "false_alarms": 3955,
+     "correct_negatives": 824,
+     "csi": 0.2222222222222222,
+     "hit_rate": 1.0,
+     "false_alarm_ratio": 0.7777777777777778,
+     "bias": 4.5,
+     "accuracy": 0.3306820104924691
+    },
+    "2022-10-13": {
+     "hits": 2428,
+     "misses": 25,
+     "false_alarms": 2554,
+     "correct_negatives": 902,
+     "csi": 0.48492111044537645,
+     "hit_rate": 0.9898083978801467,
+     "false_alarm_ratio": 0.5126455238859896,
+     "bias": 2.030982470444354,
+     "accuracy": 0.5635471314943307
+    },
+    "2022-10-25": {
+     "hits": 1943,
+     "misses": 20,
+     "false_alarms": 2881,
+     "correct_negatives": 1065,
+     "csi": 0.40111478117258464,
+     "hit_rate": 0.9898115129903209,
+     "false_alarm_ratio": 0.5972222222222222,
+     "bias": 2.45746306673459,
+     "accuracy": 0.50905398544593
+    },
+    "2022-11-06": {
+     "hits": 334,
+     "misses": 1,
+     "false_alarms": 4256,
+     "correct_negatives": 1318,
+     "csi": 0.07275103463297757,
+     "hit_rate": 0.9970149253731343,
+     "false_alarm_ratio": 0.9272331154684096,
+     "bias": 13.701492537313433,
+     "accuracy": 0.2795735319004908
+    }
+   }
+  },
+  {
+   "q_mult": 1.0,
+   "fp_mult": 2.0,
+   "run": "grid_360m_q1.00_fp2.00",
+   "scores": {
+    "2022-09-19": {
+     "hits": 1130,
+     "misses": 0,
+     "false_alarms": 4141,
+     "correct_negatives": 638,
+     "csi": 0.21438057294631,
+     "hit_rate": 1.0,
+     "false_alarm_ratio": 0.78561942705369,
+     "bias": 4.6646017699115045,
+     "accuracy": 0.2992046031477407
+    },
+    "2022-10-13": {
+     "hits": 2442,
+     "misses": 11,
+     "false_alarms": 2776,
+     "correct_negatives": 680,
+     "csi": 0.4670109007458405,
+     "hit_rate": 0.9955156950672646,
+     "false_alarm_ratio": 0.532004599463396,
+     "bias": 2.1271911944557687,
+     "accuracy": 0.5283465899475377
+    },
+    "2022-10-25": {
+     "hits": 1953,
+     "misses": 10,
+     "false_alarms": 3117,
+     "correct_negatives": 829,
+     "csi": 0.3844488188976378,
+     "hit_rate": 0.9949057564951604,
+     "false_alarm_ratio": 0.6147928994082841,
+     "bias": 2.5827814569536423,
+     "accuracy": 0.47080724318835676
+    },
+    "2022-11-06": {
+     "hits": 335,
+     "misses": 0,
+     "false_alarms": 4527,
+     "correct_negatives": 1047,
+     "csi": 0.06890168654874537,
+     "hit_rate": 1.0,
+     "false_alarm_ratio": 0.9310983134512546,
+     "bias": 14.513432835820895,
+     "accuracy": 0.2338805212387883
+    }
+   }
+  }
+ ]
+}
