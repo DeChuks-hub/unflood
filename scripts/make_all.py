@@ -1,11 +1,14 @@
-"""Regenerate every figure, table and the report from the raw data, in order.
+"""Regenerate every figure, every quoted number and the report from the downloaded data.
 
-    .venv/Scripts/python scripts/make_all.py            # everything (about 2 hours)
-    .venv/Scripts/python scripts/make_all.py --skip-runs  # figures from existing runs only
+    .venv/Scripts/python scripts/make_all.py                  # everything except the benchmark
+    .venv/Scripts/python scripts/make_all.py --skip-runs      # reuse the model runs already on disk
+    .venv/Scripts/python scripts/make_all.py --with-benchmark # also the timings (quiet laptop!)
+    .venv/Scripts/python scripts/make_all.py --with-90m       # also the 90 m season (~2 hours)
 
-Steps: verification figures; the Lokoja observation maps; the calibration grid (15 seasons at
-360 m); the bed inversion; the Lokoja figures; the benchmark; the PDF report. Downloads are
-not repeated here (see docs/SETUP.md, step 3).
+Order: verification; channel experiments; the Lokoja runs (calibration grid, bed inversion and
+its season, GLO-30, 180 m); the diagnosis; the Lokoja figures; (benchmark); results.json; the
+PDF report. Runs that already finished are reused, so an interrupted call can simply be
+repeated. Downloads are not repeated here (docs/SETUP.md, step 3).
 """
 
 from __future__ import annotations
@@ -28,15 +31,68 @@ def step(*args: str) -> None:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--skip-runs", action="store_true", help="reuse existing model runs")
+    p.add_argument("--with-benchmark", action="store_true", help="rerun the timings")
+    p.add_argument("--with-90m", action="store_true", help="also run the 90 m season")
     a = p.parse_args(argv)
     step("scripts/verify.py")
+    step("scripts/channel_orientation.py")
     if not a.skip_runs:
         step("scripts/lokoja_calibrate_grid.py", "--dx", "360")
         step("scripts/lokoja_calibrate.py", "--dx", "360", "--iterations", "6")
-        step("scripts/lokoja_run.py", "--dx", "360", "--bed", "bed_360m_2022-09-19.npz")
+        step("scripts/lokoja_run.py", "--dx", "360", "--bed", "bed_360m_2022-09-19.npz", "--quiet")
+        step(
+            "scripts/lokoja_run.py",
+            "--dx",
+            "360",
+            "--dem",
+            "glo30",
+            "--quiet",
+            "--name",
+            "dem_glo30_360m_q1.00_fp1.00",
+        )
     best = json.loads((ROOT / "figures" / "calibration_grid.json").read_text(encoding="utf-8"))
-    step("scripts/lokoja_figures.py", "--run", best["best"]["run"], "--dx", "360")
-    step("scripts/benchmark.py")
+    q, fp = best["best"]["q_mult"], best["best"]["fp_mult"]
+    if not a.skip_runs:
+        step(
+            "scripts/lokoja_run.py",
+            "--dx",
+            "180",
+            "--q-mult",
+            str(q),
+            "--n-mult",
+            str(fp),
+            "--quiet",
+            "--name",
+            f"calibrated_180m_q{q:.2f}_fp{fp:.2f}",
+        )
+        if a.with_90m:
+            step(
+                "scripts/lokoja_run.py",
+                "--dx",
+                "90",
+                "--q-mult",
+                str(q),
+                "--n-mult",
+                str(fp),
+                "--quiet",
+                "--name",
+                f"calibrated_90m_q{q:.2f}_fp{fp:.2f}",
+            )
+    step("scripts/lokoja_diagnosis.py")
+    step(
+        "scripts/lokoja_figures.py",
+        "--run",
+        best["best"]["run"],
+        "--dx",
+        "360",
+        "--compare",
+        "uncalibrated=grid_360m_q1.00_fp1.00",
+        "bed from 19 Sep waterline=lokoja_360m_fabdem_nc0.030_fp1.00_bedcal",
+        f"calibrated (q {q:g}, floodplain n {fp:g})={best['best']['run']}",
+    )
+    if a.with_benchmark:
+        step("scripts/benchmark.py")
+    step("scripts/collect_results.py")
     step("scripts/build_report.py")
     return 0
 

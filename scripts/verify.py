@@ -65,6 +65,85 @@ def order(errors: dict[int, float]) -> list[float]:
     return [math.log2(errors[a] / errors[b]) for a, b in itertools.pairwise(ns)]
 
 
+def bumpy_1d(x):
+    return 0.6 * np.exp(-((x - 3.0) ** 2) / 0.3) + 0.25 * np.sin(2.0 * x) + 0.3
+
+
+def bumpy_2d(x, y):
+    return 0.6 * np.exp(-((x - 3) ** 2 + (y - 3) ** 2) / 0.5) + 0.3 * np.sin(x) * np.cos(y) + 0.2
+
+
+def scalar_checks() -> dict:
+    """The single numbers quoted in the README and the report (same set-ups as the tests)."""
+    from ambaliya.boundaries import NormalDepth
+
+    out = {}
+    # Lake at rest over a bumpy bed with dry islands.
+    x, dx = centres(200, 10.0)
+    z = bumpy_1d(x)
+    s = Solver1D(z, analytic.lake_at_rest(z, 0.6), dx=dx)
+    for _ in range(2000):
+        s.step(dt_max=0.01)
+    out["lake_at_rest_1d_max_speed"] = float(np.abs(s.u).max())
+    y2, x2 = (np.mgrid[0:60, 0:80] + 0.5) * 0.1
+    z2 = bumpy_2d(x2, y2)
+    s2 = Solver2D(z2, analytic.lake_at_rest(z2, 0.5), dx=0.1)
+    for _ in range(500):
+        s2.step(dt_max=0.01)
+    out["lake_at_rest_2d_max_speed"] = float(max(np.abs(s2.u).max(), np.abs(s2.v).max()))
+    # Mass in a closed box with wet/dry fronts and friction.
+    h = np.where(x < 4.0, np.maximum(0.0, 1.4 - z), 0.0)
+    s = Solver1D(z, h, dx=dx, n=0.02)
+    v0 = s.volume()
+    s.run(20.0)
+    out["closed_box_1d_relative_mass_change"] = abs(s.volume() - v0) / v0
+    y2, x2 = (np.mgrid[0:40, 0:50] + 0.5) * 0.1
+    z2 = bumpy_2d(x2, y2)
+    s2 = Solver2D(z2, np.where(x2 < 2.0, np.maximum(0.0, 1.0 - z2), 0.0), dx=0.1, n=0.02)
+    v0 = s2.volume()
+    s2.run(3.0)
+    out["closed_box_2d_relative_mass_change"] = abs(s2.volume() - v0) / v0
+    # Uniform flow on a slope: the normal-depth outflow vs a zero-gradient one.
+    slope, n_man, q = 1e-3, 0.03, 2.0
+    h_n = (n_man * q / math.sqrt(slope)) ** 0.6
+    x, dx = centres(100, 2000.0)
+    s = Solver1D(
+        (2000.0 - x) * slope,
+        np.full(100, 0.5 * h_n),
+        dx=dx,
+        n=n_man,
+        left=Discharge(q),
+        right=NormalDepth(slope),
+    )
+    s.run(12000.0)
+    out["normal_depth_relative_error"] = float(np.abs(s.h - h_n).max() / h_n)
+    out["normal_depth_dx_m"] = dx
+    x, dx = centres(200, 2000.0)
+    s = Solver1D(
+        (2000.0 - x) * slope,
+        np.full(200, h_n),
+        np.full(200, q),
+        dx=dx,
+        n=n_man,
+        left=Discharge(q),
+        right="open",
+    )
+    s.run(3000.0)
+    mid = slice(50, 150)
+    out["open_outflow_relative_error"] = float(np.abs(s.h[mid] - h_n).max() / h_n)
+    out["backwater_length_m"] = h_n / slope
+    # The Ritter dry front: how far the 1 cm contour trails the exact one.
+    for n in (800, 1600):
+        x, dx = centres(n, 100.0, -50.0)
+        s = Solver1D(np.zeros(n), np.where(x < 0, 2.0, 0.0), dx=dx)
+        s.run(5.0)
+        exact, _ = analytic.ritter(x, 5.0, 2.0)
+        out[f"ritter_front_lag_1cm_{n}_cells_m"] = float(
+            x[exact > 1e-2].max() - x[s.h > 1e-2].max()
+        )
+    return out
+
+
 def main() -> int:
     plotting.setup()
     import matplotlib.pyplot as plt
@@ -191,6 +270,8 @@ def main() -> int:
 
     # --- summary ------------------------------------------------------------------------------
     (FIG / "verification.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    checks = scalar_checks()
+    (FIG / "verification_checks.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
     lines = [
         "# Verification results",
         "",

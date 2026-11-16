@@ -160,5 +160,13 @@
     ]
    }
   }
+ },
+ "lokoja_skip_dry": {
+  "dx": 180.0,
+  "steps_per_s_all_cells": 502.4,
+  "steps_per_s_skip_dry": 1785.2,
+  "speedup": 3.5533439490445864,
+  "identical": true,
+  "note": "measured on 15 Nov 2026 (busy laptop); replaced by the quiet rerun"
  }
 }

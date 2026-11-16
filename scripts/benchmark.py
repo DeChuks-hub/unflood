@@ -47,6 +47,45 @@ def cell_updates_per_s(solver_factory, steps, repeats):
     return s.h.size * steps / med, times
 
 
+def lokoja_skip_dry(dx: float) -> dict | None:
+    """Steps per second on the real Lokoja grid with and without skipping dry land (exact)."""
+    try:
+        from ambaliya import lokoja
+
+        case = lokoja.prepare(dx)
+    except (OSError, FileNotFoundError, ImportError) as exc:  # no data on this machine
+        print(f"Lokoja skip-dry benchmark skipped: {exc}")
+        return None
+    rates, states = {}, {}
+    for skip in (False, True):
+        s = core.CoreSolver2D(
+            case.z,
+            case.h0,
+            dx=dx,
+            n=case.manning(),
+            boundaries=case.boundaries(),
+            schedule="dynamic",
+            skip_dry=skip,
+        )
+        s.run(6 * 3600.0)  # let the water settle in the channel first
+        t0, steps0 = time.perf_counter(), s.steps
+        s.run(s.t + 3 * 3600.0)
+        rates[skip] = (s.steps - steps0) / (time.perf_counter() - t0)
+        states[skip] = s.h
+    out = {
+        "dx": dx,
+        "steps_per_s_all_cells": rates[False],
+        "steps_per_s_skip_dry": rates[True],
+        "speedup": rates[True] / rates[False],
+        "identical": bool(np.array_equal(states[False], states[True])),
+    }
+    print(
+        f"Lokoja {dx:.0f} m: {rates[False]:.0f} -> {rates[True]:.0f} steps/s with skipping "
+        f"({out['speedup']:.2f}x, identical={out['identical']})"
+    )
+    return out
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--quick", action="store_true")
@@ -109,6 +148,7 @@ def main(argv=None) -> int:
             print(f"{schedule:7s} {t:2d} threads: {rate / 1e6:7.1f} M cell-updates/s", flush=True)
     core.set_num_threads(core.max_threads_default())
     results["scaling"] = scaling
+    results["lokoja_skip_dry"] = lokoja_skip_dry(180.0)
     (ROOT / "figures").mkdir(exist_ok=True)
     (ROOT / "figures" / "benchmark.json").write_text(
         json.dumps(results, indent=1), encoding="utf-8"

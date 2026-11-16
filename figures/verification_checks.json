@@ -1,0 +1,12 @@
+{
+ "lake_at_rest_1d_max_speed": 5.632063057251343e-15,
+ "lake_at_rest_2d_max_speed": 1.975304157548891e-15,
+ "closed_box_1d_relative_mass_change": 0.0,
+ "closed_box_2d_relative_mass_change": 0.0,
+ "normal_depth_relative_error": 0.010042029871713742,
+ "normal_depth_dx_m": 20.0,
+ "open_outflow_relative_error": 0.3344893579428709,
+ "backwater_length_m": 1468.5568055893561,
+ "ritter_front_lag_1cm_800_cells_m": 2.125,
+ "ritter_front_lag_1cm_1600_cells_m": 1.1875
+}

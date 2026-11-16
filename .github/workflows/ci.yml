@@ -1,12 +1,16 @@
 name: ci
 
-# Lean on purpose (about 5 minutes a push): one Linux job, superseded runs cancelled, docs-only
-# changes skipped. Actions are pinned to full commit SHAs (looked up on 15 Nov 2026) so a moved
-# tag cannot change what runs.
+# Lean on purpose (about 5 minutes a push): one Linux job, superseded runs cancelled, pip
+# downloads cached, and pushes that only touch docs/ or images skipped. README.md and the report
+# still run CI, because tests/test_claims.py checks their numbers. Actions are pinned to full
+# commit SHAs (looked up on 15 Nov 2026) so a moved tag cannot change what runs.
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "**/*.png", "**/*.pdf", "LICENSE", ".gitattributes"]
   pull_request:
+    paths-ignore: ["docs/**", "**/*.png", "**/*.pdf", "LICENSE", ".gitattributes"]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -18,18 +22,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       # Builds the C++/OpenMP core with GCC through scikit-build-core.
       - run: python -m pip install -e ".[dev]"
       - run: python -c "from ambaliya import core; assert core.available(), core.import_error(); print('OpenMP', core.openmp_version())"
       - run: python -m ruff check .
       - run: python -m ruff format --check .
-      - run: python -m pytest
+      - run: python -m pytest -q
       # The C++ unit tests, without Python.
       - run: |
           cmake -S . -B build/cpp-tests -DAMBALIYA_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release

@@ -71,6 +71,63 @@ def run_case(dx: float, diagonal: bool, hours: float = 36.0) -> dict:
     }
 
 
+def one_cell_case(diagonal: bool, dx: float = 360.0, q: float = 5000.0, hours: float = 48.0):
+    """A channel exactly one cell wide: straight along the grid, or a 45-degree staircase.
+
+    The staircase's bed falls with straight-line distance, so its path is sqrt(2) longer and its
+    slope along the path S/sqrt(2): part of the extra depth is real geometry. The rest is the
+    energy lost turning 90 degrees at every step.
+    """
+    h_n = (N_CH * q / (dx * math.sqrt(S))) ** 0.6
+    if not diagonal:
+        nx, ny = int(LENGTH / dx), 5
+        z = np.full((ny, nx), 200.0)
+        z[2] = 100.0 - S * (np.arange(nx) + 0.5) * dx
+        channel = np.zeros_like(z, dtype=bool)
+        channel[2] = True
+        segments = [Segment("west", 2, 3, Discharge(q)), Segment("east", 2, 3, NormalDepth(S))]
+    else:
+        m = int(LENGTH / dx / math.sqrt(2)) + 3
+        z = np.full((m, m), 200.0)
+        channel = np.zeros_like(z, dtype=bool)
+        r = c = 0
+        cells = []
+        while r < m and c < m:  # right, down, right, down, ...
+            cells.append((r, c))
+            if len(cells) % 2:
+                c += 1
+            else:
+                r += 1
+        for rr, cc in cells:
+            z[rr, cc] = 100.0 - S * (rr + cc) * dx / math.sqrt(2)
+            channel[rr, cc] = True
+        last = cells[-1]
+        side, index = ("south", last[1]) if last[0] == m - 1 else ("east", last[0])
+        segments = [
+            Segment("north", 0, 1, Discharge(q)),
+            Segment(side, index, index + 1, NormalDepth(S)),
+        ]
+    s = core.CoreSolver2D(
+        z,
+        np.where(channel, h_n, 0.0),
+        dx=dx,
+        n=N_CH,
+        boundaries=Boundaries2D(segments=segments),
+        schedule="dynamic",
+    )
+    s.run(hours * 3600.0)
+    depths = s.h[channel]
+    depth = float(np.median(depths[len(depths) // 3 : 2 * len(depths) // 3]))
+    return {
+        "dx": dx,
+        "diagonal": diagonal,
+        "normal_depth": h_n,
+        "model_depth": depth,
+        "extra_depth_fraction": depth / h_n - 1.0,
+        "longer_path_depth": h_n * math.sqrt(2) ** 0.3 if diagonal else h_n,
+    }
+
+
 def main() -> int:
     results = []
     for dx in (360.0, 180.0, 90.0):
@@ -84,9 +141,16 @@ def main() -> int:
                 f"exact conveyance at that depth)",
                 flush=True,
             )
+    one_cell = {("diagonal" if d else "aligned"): one_cell_case(d) for d in (False, True)}
+    for name, r in one_cell.items():
+        print(
+            f"one-cell channel, {name}: depth {r['model_depth']:.2f} m vs normal "
+            f"{r['normal_depth']:.2f} m ({r['extra_depth_fraction']:+.0%})",
+            flush=True,
+        )
     out = Path(__file__).resolve().parents[1] / "figures" / "channel_orientation.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(results, indent=1), encoding="utf-8")
+    out.write_text(json.dumps({"wide": results, "one_cell": one_cell}, indent=1), encoding="utf-8")
     return 0
 
 

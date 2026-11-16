@@ -64,9 +64,9 @@ from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
 
 | Item | Choice |
 |---|---|
-| Domain | 6.55-7.05 E, 7.50-8.20 N; UTM 32N; 55 x 78 km; grids of 360, 180 and 90 m nest exactly |
+| Domain | 6.55-7.05 E, 7.50-8.20 N; UTM 32N; 56 x 78 km; grids of 360, 180 and 90 m nest exactly |
 | Terrain | FABDEM v1-2 (bare earth), cell averages; GLO-30 for comparison and for geocoding the radar |
-| Channel | JRC occurrence >= 75 %, joined by the least-cost path along each river (Dijkstra), at least 1 km wide, water surface falling downstream, burned below the DEM's water surface to the depth that carries the mean flow (Manning, ~6 m) |
+| Channel | JRC occurrence >= 75 %, joined by the least-cost path along each river (Dijkstra), at least 1 km wide, water surface falling downstream, burned below the DEM's water surface to the depth that carries the mean flow (Manning, about 4 m) |
 | Roughness | ESA WorldCover classes (Chow 1959 ranges, e.g. trees 0.10, crops 0.04, grass 0.035); channel 0.03 |
 | Inflows | GEOGloWS v2 daily discharge: Niger (north edge) and Benue (east edge), placed at noon; exact flux boundaries |
 | Outflow | normal depth, slope 1.5e-4 (from the DEM's water surface) |
@@ -77,7 +77,7 @@ from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
 
 ## 7. Lokoja: what we found (diagnosis, in order)
 
-1. **First runs flooded too much:** CSI 0.47 at the peak (13 Oct), bias 2-15 across dates; the simulated extent
+1. **First runs flooded too much** (first, fragmented channel; superseded by item 7): CSI 0.47 at the peak (13 Oct), bias 2-15 across dates; the simulated extent
    barely receded.
 2. **Not trapped water:** nearly all wet cells were connected to the river.
 3. **Water levels too high:** the waterline method (median DEM height of the observed water's edge) put the
@@ -91,10 +91,11 @@ from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
    where it thinned to the one-cell path a diagonal river became a staircase with turning losses. Fixed by the
    connected, minimum-width channel network.
 8. **The river bed as an inverse problem** (`src/ambaliya/calibrate.py`): adjusting each 5 km reach's bed to the
-   19 Sep waterline reduced level errors from RMSE 5.9 m to 3.2 m (6 iterations) and improved CSI on the held-out
-   dates (13 Oct 0.47 -> 0.52, 25 Oct 0.38 -> 0.48), but needed beds ~20 m below the low-water surface: implausible.
-9. **Discharge is the prime suspect:** with a plausible channel, the observed levels are matched by 50-70 % of the
-   GEOGloWS discharge. GloFAS, an independent reanalysis, will test this. The remaining model weakness is excess
+   19 Sep waterline reduced level errors from RMSE 5.9 m to 3.2 m in 6 iterations (still a 2.9 m bias) and improved CSI on the
+   held-out dates against the run as set up (13 Oct 0.48 -> 0.52, 25 Oct 0.40 -> 0.48), but needed beds a median
+   24 m (up to 31 m) below the low-water surface: implausible.
+9. **Discharge is the prime suspect:** with a plausible channel, the observed levels are matched by 46-70 % of the
+   GEOGloWS discharge (channel burned 6 m and 10 m deep). GloFAS, an independent reanalysis, will test this. The remaining model weakness is excess
    head loss where the river leaves the 20 km-wide confluence basin for the 4 km valley below Lokoja.
 
 10. **Grid-search calibration** (`scripts/lokoja_calibrate_grid.py`): discharge multiplier {0.5, 0.6, 0.7, 0.85, 1}

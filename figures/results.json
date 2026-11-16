@@ -1,0 +1,910 @@
+{
+ "bed.bias_last_m": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json",
+  "value": 2.891535203139578
+ },
+ "bed.depth_below_surface_max_m": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json and the bed-inverted run's manifest",
+  "value": 30.571496596741397
+ },
+ "bed.depth_below_surface_median_m": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json and the bed-inverted run's manifest",
+  "value": 23.621496596741395
+ },
+ "bed.iterations": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json",
+  "value": 6
+ },
+ "bed.reach_km": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json",
+  "value": 5.0
+ },
+ "bed.rmse_first_m": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json",
+  "value": 5.896107467184593
+ },
+ "bed.rmse_last_m": {
+  "source": "processed/lokoja/bed_360m_2022-09-19.json",
+  "value": 3.165693098126015
+ },
+ "calibration.fp_mult": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.5
+ },
+ "calibration.fp_mult_max": {
+  "source": "figures/calibration_grid.json",
+  "value": 2.0
+ },
+ "calibration.fp_mult_min": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.5
+ },
+ "calibration.peak_csi_max": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.5202326144899443
+ },
+ "calibration.peak_csi_min": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.4670109007458405
+ },
+ "calibration.q_mult": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.6
+ },
+ "calibration.q_mult_max": {
+  "source": "figures/calibration_grid.json",
+  "value": 1.0
+ },
+ "calibration.q_mult_min": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.5
+ },
+ "calibration.runs": {
+  "source": "figures/calibration_grid.json",
+  "value": 15
+ },
+ "cfl.cfl_1d": {
+  "source": "src/ambaliya/constants.py",
+  "value": 0.9
+ },
+ "cfl.cfl_2d": {
+  "source": "src/ambaliya/constants.py",
+  "value": 0.45
+ },
+ "cfl.isolated_cell_loss_cell_speeds": {
+  "source": "decisions.md, 15 Nov",
+  "value": 1.2
+ },
+ "cfl.isolated_cell_loss_face_speeds": {
+  "source": "decisions.md, 15 Nov",
+  "value": 0.6
+ },
+ "channel.one_cell_aligned_depth": {
+  "source": "figures/channel_orientation.json",
+  "value": 8.296089202634695
+ },
+ "channel.one_cell_normal_depth": {
+  "source": "figures/channel_orientation.json",
+  "value": 8.299384344982089
+ },
+ "channel.one_cell_staircase_depth": {
+  "source": "figures/channel_orientation.json",
+  "value": 10.943658171216208
+ },
+ "channel.one_cell_staircase_extra_pct": {
+  "source": "figures/channel_orientation.json",
+  "value": 31.861084103580282
+ },
+ "data.raw_gb": {
+  "source": "raw/ (every downloaded file, measured on disk)",
+  "value": 1.823629258
+ },
+ "diag.channel_pieces_180m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 70
+ },
+ "diag.channel_pieces_360m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 51
+ },
+ "diag.channel_pieces_90m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 95
+ },
+ "diag.level_error.as_set_up.benue.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 5.843321272519816
+ },
+ "diag.level_error.as_set_up.benue.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 4.169804398860588
+ },
+ "diag.level_error.as_set_up.benue.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 2.881235181796974
+ },
+ "diag.level_error.as_set_up.main.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 4.5361794740390025
+ },
+ "diag.level_error.as_set_up.main.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 2.366035622434797
+ },
+ "diag.level_error.as_set_up.main.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -2.0720929419673055
+ },
+ "diag.level_error.as_set_up.niger.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 5.6622103922175455
+ },
+ "diag.level_error.as_set_up.niger.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 4.503420219390108
+ },
+ "diag.level_error.as_set_up.niger.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 3.855777315634505
+ },
+ "diag.level_error.bed_inverted.benue.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 2.207145865627055
+ },
+ "diag.level_error.bed_inverted.benue.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.8686319509154004
+ },
+ "diag.level_error.bed_inverted.benue.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -0.11296373992308872
+ },
+ "diag.level_error.bed_inverted.main.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.8280766449430814
+ },
+ "diag.level_error.bed_inverted.main.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -0.9846699284886178
+ },
+ "diag.level_error.bed_inverted.main.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -5.456725298969388
+ },
+ "diag.level_error.bed_inverted.niger.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 2.5009801086455212
+ },
+ "diag.level_error.bed_inverted.niger.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 1.5011873604940078
+ },
+ "diag.level_error.bed_inverted.niger.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 1.1602711719259702
+ },
+ "diag.level_error.calibrated.benue.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 1.818416544584025
+ },
+ "diag.level_error.calibrated.benue.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.6477474568393298
+ },
+ "diag.level_error.calibrated.benue.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.23603683661264796
+ },
+ "diag.level_error.calibrated.main.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.45295899216644386
+ },
+ "diag.level_error.calibrated.main.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -1.9350395958629
+ },
+ "diag.level_error.calibrated.main.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": -4.890845707622823
+ },
+ "diag.level_error.calibrated.niger.max_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 2.2086754474300676
+ },
+ "diag.level_error.calibrated.niger.median_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 1.3764826614709023
+ },
+ "diag.level_error.calibrated.niger.min_m": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.831607325363187
+ },
+ "diag.matching_q_pct_burn10": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 69.94030652634376
+ },
+ "diag.matching_q_pct_burn6": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 46.4858454231036
+ },
+ "diag.observed_flood_km2.2022-09-19": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 187.4592
+ },
+ "diag.observed_flood_km2.2022-10-13": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 330.4818
+ },
+ "diag.observed_flood_km2.2022-10-25": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 276.3099
+ },
+ "diag.observed_flood_km2.2022-11-06": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 81.9216
+ },
+ "diag.overlap_corrected": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.9100482534672696
+ },
+ "diag.overlap_uncorrected": {
+  "source": "figures/lokoja_diagnosis.json",
+  "value": 0.8708536918454675
+ },
+ "domain.height_km": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 78.12
+ },
+ "domain.width_km": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 56.16
+ },
+ "grid.cells_180": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 135408
+ },
+ "grid.cells_360": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 33852
+ },
+ "grid.cells_90": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 541632
+ },
+ "grid.dx_180": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 180
+ },
+ "grid.dx_360": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 360
+ },
+ "grid.dx_90": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 90
+ },
+ "lokoja.as_set_up.2022-09-19.bias": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 4.5
+ },
+ "lokoja.as_set_up.2022-09-19.csi": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.2222222222222222
+ },
+ "lokoja.as_set_up.2022-09-19.false_alarm_ratio": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.7777777777777778
+ },
+ "lokoja.as_set_up.2022-09-19.hit_rate": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 1.0
+ },
+ "lokoja.as_set_up.2022-09-19.hit_rate_pct": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 100.0
+ },
+ "lokoja.as_set_up.2022-10-13.bias": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 2.030982470444354
+ },
+ "lokoja.as_set_up.2022-10-13.csi": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.48492111044537645
+ },
+ "lokoja.as_set_up.2022-10-13.false_alarm_ratio": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.5126455238859896
+ },
+ "lokoja.as_set_up.2022-10-13.hit_rate": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9898083978801467
+ },
+ "lokoja.as_set_up.2022-10-13.hit_rate_pct": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 98.98083978801468
+ },
+ "lokoja.as_set_up.2022-10-25.bias": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 2.45746306673459
+ },
+ "lokoja.as_set_up.2022-10-25.csi": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.40111478117258464
+ },
+ "lokoja.as_set_up.2022-10-25.false_alarm_ratio": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.5972222222222222
+ },
+ "lokoja.as_set_up.2022-10-25.hit_rate": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9898115129903209
+ },
+ "lokoja.as_set_up.2022-10-25.hit_rate_pct": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 98.98115129903209
+ },
+ "lokoja.as_set_up.2022-11-06.bias": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 13.701492537313433
+ },
+ "lokoja.as_set_up.2022-11-06.csi": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.07275103463297757
+ },
+ "lokoja.as_set_up.2022-11-06.false_alarm_ratio": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9272331154684096
+ },
+ "lokoja.as_set_up.2022-11-06.hit_rate": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9970149253731343
+ },
+ "lokoja.as_set_up.2022-11-06.hit_rate_pct": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 99.70149253731343
+ },
+ "lokoja.as_set_up.days": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 72.0
+ },
+ "lokoja.as_set_up.steps": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 532478
+ },
+ "lokoja.as_set_up.wall_minutes": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 6.914070936666879
+ },
+ "lokoja.bed_inverted.2022-09-19.bias": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 3.7893805309734514
+ },
+ "lokoja.bed_inverted.2022-09-19.csi": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.25597586446971454
+ },
+ "lokoja.bed_inverted.2022-09-19.false_alarm_ratio": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.7424100887435777
+ },
+ "lokoja.bed_inverted.2022-09-19.hit_rate": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.9761061946902655
+ },
+ "lokoja.bed_inverted.2022-09-19.hit_rate_pct": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 97.61061946902655
+ },
+ "lokoja.bed_inverted.2022-10-13.bias": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 1.6143497757847534
+ },
+ "lokoja.bed_inverted.2022-10-13.csi": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.5243641549797956
+ },
+ "lokoja.bed_inverted.2022-10-13.false_alarm_ratio": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.44292929292929295
+ },
+ "lokoja.bed_inverted.2022-10-13.hit_rate": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.89930697105585
+ },
+ "lokoja.bed_inverted.2022-10-13.hit_rate_pct": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 89.930697105585
+ },
+ "lokoja.bed_inverted.2022-10-25.bias": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 1.5430463576158941
+ },
+ "lokoja.bed_inverted.2022-10-25.csi": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.47954949614700654
+ },
+ "lokoja.bed_inverted.2022-10-25.false_alarm_ratio": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.46583030703202377
+ },
+ "lokoja.bed_inverted.2022-10-25.hit_rate": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.8242485990830362
+ },
+ "lokoja.bed_inverted.2022-10-25.hit_rate_pct": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 82.42485990830362
+ },
+ "lokoja.bed_inverted.2022-11-06.bias": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 6.486567164179104
+ },
+ "lokoja.bed_inverted.2022-11-06.csi": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.12264995523724262
+ },
+ "lokoja.bed_inverted.2022-11-06.false_alarm_ratio": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.8739070409572021
+ },
+ "lokoja.bed_inverted.2022-11-06.hit_rate": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 0.817910447761194
+ },
+ "lokoja.bed_inverted.2022-11-06.hit_rate_pct": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 81.7910447761194
+ },
+ "lokoja.bed_inverted.days": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 72.0
+ },
+ "lokoja.bed_inverted.steps": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 732078
+ },
+ "lokoja.bed_inverted.wall_minutes": {
+  "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
+  "value": 6.184115399999428
+ },
+ "lokoja.burn_depth_m": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 4.221496596741397
+ },
+ "lokoja.calibrated_180.2022-09-19.bias": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 2.969461305007587
+ },
+ "lokoja.calibrated_180.2022-09-19.csi": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.3180701643887384
+ },
+ "lokoja.calibrated_180.2022-09-19.false_alarm_ratio": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.6774193548387096
+ },
+ "lokoja.calibrated_180.2022-09-19.hit_rate": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.9578907435508346
+ },
+ "lokoja.calibrated_180.2022-09-19.hit_rate_pct": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 95.78907435508346
+ },
+ "lokoja.calibrated_180.2022-10-13.bias": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 1.4459071562902108
+ },
+ "lokoja.calibrated_180.2022-10-13.csi": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.519928650510518
+ },
+ "lokoja.calibrated_180.2022-10-13.false_alarm_ratio": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.4213444687842278
+ },
+ "lokoja.calibrated_180.2022-10-13.hit_rate": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.8366821736117985
+ },
+ "lokoja.calibrated_180.2022-10-13.hit_rate_pct": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 83.66821736117986
+ },
+ "lokoja.calibrated_180.2022-10-25.bias": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 1.6223835450695705
+ },
+ "lokoja.calibrated_180.2022-10-25.csi": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.48228696484749006
+ },
+ "lokoja.calibrated_180.2022-10-25.false_alarm_ratio": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.4740845700648818
+ },
+ "lokoja.calibrated_180.2022-10-25.hit_rate": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.8532365396249244
+ },
+ "lokoja.calibrated_180.2022-10-25.hit_rate_pct": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 85.32365396249244
+ },
+ "lokoja.calibrated_180.2022-11-06.bias": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 6.321006676938881
+ },
+ "lokoja.calibrated_180.2022-11-06.csi": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.1492380875594614
+ },
+ "lokoja.calibrated_180.2022-11-06.false_alarm_ratio": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.8495977898756805
+ },
+ "lokoja.calibrated_180.2022-11-06.hit_rate": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 0.9506933744221879
+ },
+ "lokoja.calibrated_180.2022-11-06.hit_rate_pct": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 95.0693374422188
+ },
+ "lokoja.calibrated_180.days": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 72.0
+ },
+ "lokoja.calibrated_180.steps": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 922080
+ },
+ "lokoja.calibrated_180.wall_minutes": {
+  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "value": 13.578887584999514
+ },
+ "lokoja.calibrated_360.2022-09-19.bias": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 3.6424778761061947
+ },
+ "lokoja.calibrated_360.2022-09-19.csi": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.2628791526239769
+ },
+ "lokoja.calibrated_360.2022-09-19.false_alarm_ratio": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.7346938775510204
+ },
+ "lokoja.calibrated_360.2022-09-19.hit_rate": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.9663716814159292
+ },
+ "lokoja.calibrated_360.2022-09-19.hit_rate_pct": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 96.63716814159292
+ },
+ "lokoja.calibrated_360.2022-10-13.bias": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 1.5576844679983692
+ },
+ "lokoja.calibrated_360.2022-10-13.csi": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.5202326144899443
+ },
+ "lokoja.calibrated_360.2022-10-13.false_alarm_ratio": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.43810520806071707
+ },
+ "lokoja.calibrated_360.2022-10-13.hit_rate": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.8752547900529963
+ },
+ "lokoja.calibrated_360.2022-10-13.hit_rate_pct": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 87.52547900529963
+ },
+ "lokoja.calibrated_360.2022-10-25.bias": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 1.795211411105451
+ },
+ "lokoja.calibrated_360.2022-10-25.csi": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.46711229946524063
+ },
+ "lokoja.calibrated_360.2022-10-25.false_alarm_ratio": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.5042565266742338
+ },
+ "lokoja.calibrated_360.2022-10-25.hit_rate": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.8899643402954661
+ },
+ "lokoja.calibrated_360.2022-10-25.hit_rate_pct": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 88.9964340295466
+ },
+ "lokoja.calibrated_360.2022-11-06.bias": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 9.277611940298508
+ },
+ "lokoja.calibrated_360.2022-11-06.csi": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.10458774462624318
+ },
+ "lokoja.calibrated_360.2022-11-06.false_alarm_ratio": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.8951093951093951
+ },
+ "lokoja.calibrated_360.2022-11-06.hit_rate": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 0.9731343283582089
+ },
+ "lokoja.calibrated_360.2022-11-06.hit_rate_pct": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 97.31343283582089
+ },
+ "lokoja.calibrated_360.days": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 72.0
+ },
+ "lokoja.calibrated_360.steps": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 456322
+ },
+ "lokoja.calibrated_360.wall_minutes": {
+  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "value": 17.89055975166654
+ },
+ "lokoja.channel_min_width_km": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 1.0
+ },
+ "lokoja.glo30.2022-09-19.bias": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 4.4663716814159296
+ },
+ "lokoja.glo30.2022-09-19.csi": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.22389538339607687
+ },
+ "lokoja.glo30.2022-09-19.false_alarm_ratio": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.7761046166039232
+ },
+ "lokoja.glo30.2022-09-19.hit_rate": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 1.0
+ },
+ "lokoja.glo30.2022-09-19.hit_rate_pct": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 100.0
+ },
+ "lokoja.glo30.2022-10-13.bias": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 2.0183448838157356
+ },
+ "lokoja.glo30.2022-10-13.csi": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.4873443149859381
+ },
+ "lokoja.glo30.2022-10-13.false_alarm_ratio": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.5099979802060189
+ },
+ "lokoja.glo30.2022-10-13.hit_rate": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9889930697105584
+ },
+ "lokoja.glo30.2022-10-13.hit_rate_pct": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 98.89930697105585
+ },
+ "lokoja.glo30.2022-10-25.bias": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 2.4365766683647476
+ },
+ "lokoja.glo30.2022-10-25.csi": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.4036620890553475
+ },
+ "lokoja.glo30.2022-10-25.false_alarm_ratio": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.5943968220781936
+ },
+ "lokoja.glo30.2022-10-25.hit_rate": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9882832399388691
+ },
+ "lokoja.glo30.2022-10-25.hit_rate_pct": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 98.82832399388691
+ },
+ "lokoja.glo30.2022-11-06.bias": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 13.552238805970148
+ },
+ "lokoja.glo30.2022-11-06.csi": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.07355208103941863
+ },
+ "lokoja.glo30.2022-11-06.false_alarm_ratio": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.926431718061674
+ },
+ "lokoja.glo30.2022-11-06.hit_rate": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.9970149253731343
+ },
+ "lokoja.glo30.2022-11-06.hit_rate_pct": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 99.70149253731343
+ },
+ "lokoja.glo30.days": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 72.0
+ },
+ "lokoja.glo30.steps": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 532822
+ },
+ "lokoja.glo30.wall_minutes": {
+  "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
+  "value": 15.930184258333368
+ },
+ "lokoja.n_channel": {
+  "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
+  "value": 0.03
+ },
+ "lokoja.normal_water_occurrence_pct": {
+  "source": "src/ambaliya/lokoja.py",
+  "value": 50
+ },
+ "nema.deaths": {
+  "source": "NEMA year-end figures for the 2022 floods (reported January 2023)",
+  "value": 662
+ },
+ "nema.displaced_million": {
+  "source": "NEMA: 2,430,445 people displaced (reported January 2023)",
+  "value": 2.43
+ },
+ "perf.compare_grid": {
+  "source": "figures/benchmark.json",
+  "value": 512
+ },
+ "perf.cpp_1_mcells": {
+  "source": "figures/benchmark.json",
+  "value": 15.664130411961903
+ },
+ "perf.cpp_n_mcells": {
+  "source": "figures/benchmark.json",
+  "value": 54.32563383598651
+ },
+ "perf.dynamic_over_static_max_pct": {
+  "source": "figures/benchmark.json",
+  "value": 26.232966933027903
+ },
+ "perf.logical_cpus": {
+  "source": "figures/benchmark.json",
+  "value": 12
+ },
+ "perf.python_mcells": {
+  "source": "figures/benchmark.json",
+  "value": 1.5352458703857108
+ },
+ "perf.scaling_grid": {
+  "source": "figures/benchmark.json",
+  "value": 1536
+ },
+ "perf.scaling_max_speedup": {
+  "source": "figures/benchmark.json",
+  "value": 3.027446407441837
+ },
+ "perf.skip_dry_grid_m": {
+  "source": "figures/benchmark.json",
+  "value": 180.0
+ },
+ "perf.skip_dry_speedup": {
+  "source": "figures/benchmark.json",
+  "value": 3.5533439490445864
+ },
+ "perf.speedup_1_thread": {
+  "source": "figures/benchmark.json",
+  "value": 10.203010940538464
+ },
+ "perf.speedup_n_threads": {
+  "source": "figures/benchmark.json",
+  "value": 35.385624468306105
+ },
+ "perf.threads": {
+  "source": "figures/benchmark.json",
+  "value": 12
+ },
+ "verify.backwater_length_km": {
+  "source": "figures/verification_checks.json",
+  "value": 1.468556805589356
+ },
+ "verify.backwater_length_m": {
+  "source": "figures/verification_checks.json",
+  "value": 1468.5568055893561
+ },
+ "verify.closed_box_1d_relative_mass_change": {
+  "source": "figures/verification_checks.json",
+  "value": 0.0
+ },
+ "verify.closed_box_2d_relative_mass_change": {
+  "source": "figures/verification_checks.json",
+  "value": 0.0
+ },
+ "verify.lake_at_rest_1d_max_speed": {
+  "source": "figures/verification_checks.json",
+  "value": 5.632063057251343e-15
+ },
+ "verify.lake_at_rest_2d_max_speed": {
+  "source": "figures/verification_checks.json",
+  "value": 1.975304157548891e-15
+ },
+ "verify.lake_max_speed": {
+  "source": "figures/verification_checks.json",
+  "value": 5.632063057251343e-15
+ },
+ "verify.mass_max_change": {
+  "source": "figures/verification_checks.json",
+  "value": 0.0
+ },
+ "verify.normal_depth_dx_m": {
+  "source": "figures/verification_checks.json",
+  "value": 20.0
+ },
+ "verify.normal_depth_error_pct": {
+  "source": "figures/verification_checks.json",
+  "value": 1.0042029871713742
+ },
+ "verify.normal_depth_relative_error": {
+  "source": "figures/verification_checks.json",
+  "value": 0.010042029871713742
+ },
+ "verify.open_outflow_error_pct": {
+  "source": "figures/verification_checks.json",
+  "value": 33.44893579428709
+ },
+ "verify.open_outflow_relative_error": {
+  "source": "figures/verification_checks.json",
+  "value": 0.3344893579428709
+ },
+ "verify.order.bump": {
+  "source": "figures/verification.json",
+  "value": 0.9949401509881879
+ },
+ "verify.order.dam_max": {
+  "source": "figures/verification.json",
+  "value": 0.8855933046228232
+ },
+ "verify.order.dam_min": {
+  "source": "figures/verification.json",
+  "value": 0.7622492810733094
+ },
+ "verify.order.ritter": {
+  "source": "figures/verification.json",
+  "value": 0.7963322865444478
+ },
+ "verify.order.stoker": {
+  "source": "figures/verification.json",
+  "value": 0.7718029351844137
+ },
+ "verify.order.thacker": {
+  "source": "figures/verification.json",
+  "value": 0.9153282551280002
+ },
+ "verify.ritter_front_lag_1cm_1600_cells_m": {
+  "source": "figures/verification_checks.json",
+  "value": 1.1875
+ },
+ "verify.ritter_front_lag_1cm_800_cells_m": {
+  "source": "figures/verification_checks.json",
+  "value": 2.125
+ },
+ "verify.thacker_mass_change": {
+  "source": "figures/verification.json",
+  "value": 0.0
+ }
+}
