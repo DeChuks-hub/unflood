@@ -51,3 +51,7 @@ Thumbs.db
 
 # Private notes and answers (never commit)
 docs/private/
+
+# Outputs of the demo and the example when run from the repository root
+/ambaliya_demo.png
+/quickstart.png

@@ -99,9 +99,13 @@ Windows 11 with Python 3.11+ and Visual Studio 2022 Build Tools (or Linux with G
 
     python -m venv .venv
     .venv\Scripts\python -m pip install -e ".[dev,geo]"     # builds the C++ core
+    .venv\Scripts\ambaliya demo                             # a flood in seconds, no data needed
     .venv\Scripts\python -m pytest                          # the verification suite
     .venv\Scripts\python scripts\verify.py                  # verification figures
     .venv\Scripts\python scripts\benchmark.py               # performance figures
+
+To flood your own terrain, start from [examples/quickstart.py](examples/quickstart.py): a few lines from a grid of
+bed elevations to a map of the deepest water, with a check that no water is lost.
 
 The real case downloads about 1.8<!--r:data.raw_gb--> GB of public data (no accounts) to `D:\ambaliya-data` (set `AMBALIYA_DATA` to
 change it):
