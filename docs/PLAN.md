@@ -30,7 +30,7 @@ surrogate in January 2027. Items finished before the first commit (16 Nov) say "
 |---|---|---|---|
 | 3.1 | Data | DEM, land cover, permanent water, discharge and observed extent stored under `D:\ambaliya-data`, with sources and licences in docs/DATA.md | done, 15 Nov (GEOGloWS instead of GloFAS for now; GloFAS waits for the user's EWDS account) |
 | 3.2 | Model set-up | Domain, grid, channel burn-in, Manning's n map, inflows, outflow | done (first commit); connected minimum-width channel network |
-| 3.3 | Run the 2022 event | Peak period simulated; outputs saved; run manifest | done at 360 m (6 min per season) and 180 m (14 min with dry-cell skipping); 90 m: run started 16 Nov (checkpointed) |
+| 3.3 | Run the 2022 event | Peak period simulated; outputs saved; run manifest | done at 360 m (6 min per season) and 180 m (14 min with dry-cell skipping); 90 m 219 min (done 18 Nov, resumed once from its checkpoint); 360 m stays the headline by the 16 Nov rule |
 | 3.4 | Compare with satellites | CSI, hit rate, FAR, bias; hit/miss/false-alarm map | done (first commit): first results and diagnosis in docs/METHOD.md section 7 |
 | 3.5 | Calibrate (inverse problem) | Roughness multiplier by grid search; equifinality; a held-out check | done (first commit): bed inversion (19 Sep levels) and grid search (13 Oct extent) agree: CSI 0.52 at the peak, 0.47-0.48 on 25 Oct, ~0.1 on 6 Nov; equifinality shown (figures/calibration_grid.png) |
 | 3.6 | Sensitivity | DEM, channel depth, grid size, discharge | done (first commit): burn depth, roughness, discharge, resolution (360/180 m), DEM (GLO-30 within 0.01 CSI) |

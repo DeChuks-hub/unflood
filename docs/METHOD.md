@@ -56,9 +56,11 @@ at least critical), stage (ghost level), normal depth (outflow `q = h^(5/3) S^(1
 Two parallel passes per step (faces, then cells): no shared writes, no locks. The time-step maximum is reduced through
 one slot per row, written by the thread that computed the row and combined serially (MSVC OpenMP 2.0 has no
 `reduction(max:)`). Cells that are dry and stay dry are skipped exactly: each row processes only its wet span plus a
-two-cell margin and its boundary-segment cells (bitwise equal to the full computation; tested). Python (NumPy) about
-1.5 M cell-updates/s; C++ about 20 M on one thread and ~60 M on 12 (busy laptop, 15 Nov). Numbers for the report come
-from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
+two-cell margin and its boundary-segment cells (bitwise equal to the full computation; tested). Quiet laptop on battery
+power, 19 Nov (medians of 5 runs): Python (NumPy) 1.1 M cell-updates/s; C++ 11.0 M on one thread and 50 M on 12;
+scaling levels off near 4x on 1536 x 1536; dry-cell skipping 3.1x on the Lokoja 180 m case. Battery power slows
+this chip: an earlier run on 15 Nov (busy laptop, power source not recorded) gave 1.5, 15.7 and 54 M. Quoted
+numbers come from `figures/results.json`; `scripts/benchmark.py` now records the power source.
 
 ## 6. The Lokoja 2022 case (`src/ambaliya/lokoja.py`)
 
@@ -118,7 +120,9 @@ from `scripts/benchmark.py` on a quiet laptop (medians of repeated runs).
     this savanna floodplain.
 14. **Resolution:** the calibrated settings on a 180 m grid keep the peak CSI (0.52) and improve the other dates
     (19 Sep 0.32, 25 Oct 0.48, 6 Nov 0.15, bias 6.3 instead of 9.3): finer grids drain the floodplain better.
-    A 90 m run is the next check (about 1.5 hours with dry-cell skipping).
+    At 90 m (219 min): 19 Sep 0.35, 13 Oct 0.51, 25 Oct 0.49, 6 Nov 0.19 (bias 4.7). The recession improves
+    steadily with resolution; the peak does not. By the rule fixed before the run (docs/decisions.md, 16 Nov), 360 m
+    stays the headline: neither finer grid scored at least as well on 13 Oct (180 m short by 0.0003, 90 m by 0.007).
 
 ## 8. Known limitations
 

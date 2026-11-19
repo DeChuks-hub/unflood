@@ -86,6 +86,29 @@ def lokoja_skip_dry(dx: float) -> dict | None:
     return out
 
 
+def power_source() -> str:
+    """ "mains", "battery" or "unknown": laptops run slower on battery, so record it."""
+    if os.name == "nt":
+        import ctypes
+
+        class Status(ctypes.Structure):
+            _fields_ = [
+                ("ac", ctypes.c_ubyte),
+                ("flag", ctypes.c_ubyte),
+                ("percent", ctypes.c_ubyte),
+                ("saver", ctypes.c_ubyte),
+                ("life", ctypes.c_ulong),
+                ("full_life", ctypes.c_ulong),
+            ]
+
+        s = Status()
+        if ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(s)):
+            return {0: "battery", 1: "mains"}.get(s.ac, "unknown")
+        return "unknown"
+    ac = [p for p in Path("/sys/class/power_supply").glob("A*/online")]
+    return ("mains" if ac[0].read_text().strip() == "1" else "battery") if ac else "unknown"
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--quick", action="store_true")
@@ -101,6 +124,7 @@ def main(argv=None) -> int:
             "processor": platform.processor(),
             "logical_cpus": os.cpu_count(),
             "openmp": core.openmp_version(),
+            "power": power_source(),
         },
         "grid": n_big,
         "steps": steps,
