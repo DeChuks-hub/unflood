@@ -116,7 +116,8 @@ def warp_to_grid(
     return out
 
 
-def write_geotiff(path, array: np.ndarray, grid: Grid, nodata=None) -> None:
+def write_geotiff(path, array: np.ndarray, grid: Grid, nodata=None, tags=None) -> None:
+    """Write one band; ``tags`` (dict of str) are stored as GeoTIFF metadata (credits, units)."""
     import rasterio
 
     path = Path(path)
@@ -135,6 +136,24 @@ def write_geotiff(path, array: np.ndarray, grid: Grid, nodata=None) -> None:
     }
     with rasterio.open(path, "w", **profile) as dst:
         dst.write(array, 1)
+        if tags:
+            dst.update_tags(**tags)
+
+
+def mask_to_lonlat_polygons(mask: np.ndarray, grid: Grid, precision: int = 6) -> list[dict]:
+    """GeoJSON polygons in WGS84 longitude/latitude covering the True cells of ``mask``.
+
+    Neighbouring cells merge into one polygon; holes are kept. Coordinates are rounded to
+    ``precision`` decimals (6 decimals is about 0.1 m).
+    """
+    from rasterio.features import shapes
+    from rasterio.warp import transform_geom
+
+    mask = np.asarray(mask, dtype=bool)
+    return [
+        transform_geom(grid.crs, "EPSG:4326", geom, precision=precision)
+        for geom, _ in shapes(mask.astype(np.uint8), mask=mask, transform=grid.transform)
+    ]
 
 
 def read_geotiff(path) -> tuple[np.ndarray, Grid]:

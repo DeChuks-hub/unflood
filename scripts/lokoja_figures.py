@@ -15,12 +15,18 @@ from pathlib import Path
 
 import numpy as np
 
-from ambaliya import calibrate, lokoja, metrics, plotting
+from ambaliya import calibrate, credits, lokoja, metrics, plotting
 from ambaliya.data import geoglows
 from ambaliya.paths import runs_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures"
+
+
+def credit(fig, text: str = credits.FIGURE_CREDIT, top: bool = False) -> None:
+    """The data credit the providers ask for, small, in a corner of the figure."""
+    y, va = (0.997, "top") if top else (0.004, "bottom")
+    fig.text(0.995, y, text, ha="right", va=va, fontsize=6, color=plotting.MUTED)
 
 
 def hydrographs(plt):
@@ -54,7 +60,8 @@ def hydrographs(plt):
     ax.set_title("Inflows, 2022 (GEOGloWS v2 retrospective)")
     ax.legend(loc="upper left", fontsize=8)
     fig.autofmt_xdate()
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    credit(fig, "Contains information from the GEOGloWS ECMWF Streamflow Service (CC BY 4.0)")
     fig.savefig(FIG / "lokoja_hydrographs.png")
     plt.close(fig)
 
@@ -81,7 +88,8 @@ def observation(plt):
     for ax in axes:
         ax.set_xlabel("easting (km, UTM 32N)")
     axes[0].set_ylabel("northing (km)")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.965))
+    credit(fig, top=True)
     fig.savefig(FIG / "lokoja_observation.png")
     plt.close(fig)
 
@@ -125,7 +133,8 @@ def validation(plt, run, dx, days=("2022-10-13", "2022-10-25")):
         Patch(color="#cde2fb", label="normal water (not scored)"),
     ]
     fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
+    credit(fig, top=True)
     fig.savefig(FIG / "lokoja_validation.png")
     plt.close(fig)
 
@@ -164,7 +173,8 @@ def levels(plt, dx, runs: dict[str, str], day="2022-10-13"):
     axes[0].set_ylabel("water level (m)")
     axes[0].legend(fontsize=8)
     fig.suptitle(f"River water level along the rivers, {day}", fontsize=11)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    credit(fig)
     fig.savefig(FIG / "lokoja_levels.png")
     plt.close(fig)
 

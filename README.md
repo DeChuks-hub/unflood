@@ -106,6 +106,18 @@ change it):
 
 `scripts\make_all.py --skip-runs` rebuilds the figures, `figures/results.json` and the report from existing runs.
 
+## Maps you can open
+
+`scripts/export_maps.py` turns a run into files that open in QGIS (free) or any other GIS: the simulated water
+depth (GeoTIFF), the simulated and the satellite-observed flood outlines on each image date (GeoJSON, longitude and
+latitude) and a map of hits, misses and false alarms. Each file carries the data credits and the licence, and a
+README lists the run's scores.
+
+    .venv\Scripts\python scripts\export_maps.py                                    # calibrated, 360 m grid
+    .venv\Scripts\python scripts\export_maps.py --run calibrated_90m_q0.60_fp0.50  # the 90 m run
+
+These are research outputs from a model with known errors (see Limitations), not flood warnings or official maps.
+
 ## Repository
 
 | Path | What |
@@ -115,7 +127,7 @@ change it):
 | `cpp/` | C++17/OpenMP core, pybind11 bindings, C++ unit tests |
 | `src/ambaliya/data/` | downloads: DEMs, land cover, surface water, GEOGloWS, Sentinel-1, GloFAS |
 | `src/ambaliya/lokoja.py`, `calibrate.py`, `floodmap.py`, `metrics.py` | the real case, inversion, radar flood mapping, scores |
-| `scripts/` | runs, figures, `collect_results.py` (every quoted number) and `make_all.py` (the whole pipeline) |
+| `scripts/` | runs, figures, `export_maps.py` (GIS files), `collect_results.py` (every quoted number) and `make_all.py` (the whole pipeline) |
 | `tests/` | verification and unit tests (`pytest`); `--kernels=mine` runs them on `exercises/my_kernels.py` |
 | `docs/` | [method](docs/METHOD.md), [decisions](docs/decisions.md), [data and licences](docs/DATA.md), [plan](docs/PLAN.md), [references](docs/references.md) |
 
@@ -141,6 +153,18 @@ More detail: [docs/METHOD.md](docs/METHOD.md#8-known-limitations).
 
 ## Data and licences
 
-Code: MIT. Data keep their own licences and are never stored in this repository: FABDEM (CC BY-NC-SA 4.0), Copernicus
-DEM GLO-30, ESA WorldCover (CC BY 4.0), JRC Global Surface Water, GEOGloWS (CC BY 4.0), Copernicus Sentinel-1 data
-(via Microsoft Planetary Computer). Sources, versions and hashes: [docs/DATA.md](docs/DATA.md).
+Code: MIT. The data keep their own licences and are never stored in this repository. **Figures and maps made from
+them are shared under CC BY-NC-SA 4.0** (non-commercial, with credit, under the same licence), because FABDEM's
+licence requires it. Credits, in the words each provider asks for:
+
+- Contains modified Copernicus Sentinel data 2022 (Sentinel-1, via Microsoft Planetary Computer).
+- Terrain: FABDEM v1-2 (Hawker et al. 2022), CC BY-NC-SA 4.0.
+- Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided
+  under COPERNICUS by the European Union and ESA; all rights reserved.
+- © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover
+  consortium.
+- Surface water: Source: EC JRC/Google (Pekel et al. 2016).
+- Contains information from the GEOGloWS ECMWF Streamflow Service which is made available under the CC BY 4.0
+  licence.
+
+Sources, versions, hashes, where each credit was checked and known data issues: [docs/DATA.md](docs/DATA.md).

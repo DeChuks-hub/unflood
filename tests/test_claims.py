@@ -39,6 +39,7 @@ ALLOWED_NAMES = [  # names with digits in them, and definitions
     "Sentinel-1A",
     "Sentinel-1",
     "GLO-30",
+    "WorldDEM-30",
     "C++17",
     "UTM 32N",
     "EPSG:32632",

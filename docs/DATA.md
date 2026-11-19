@@ -18,9 +18,9 @@ Rules:
 | Data | Use | Source | Access | Licence |
 |---|---|---|---|---|
 | FABDEM v1-2 (30 m bare-earth DEM; Hawker et al. 2022) | Terrain (main) | University of Bristol data repository | Download, no login | CC BY-NC-SA 4.0 (non-commercial) |
-| Copernicus DEM GLO-30 | Terrain comparison; geocoding the radar (it is a surface model, like what the radar sees) | AWS Open Data, `copernicus-dem-30m` | No login | Copernicus DEM licence (free, attribution) |
+| Copernicus DEM GLO-30 | Terrain comparison; geocoding the radar (it is a surface model, like what the radar sees) | AWS Open Data, `copernicus-dem-30m` | No login | Free licence (ESA-User licence for the use of CCM); credit required (below) |
 | ESA WorldCover 10 m 2021 v200 | Manning's n by land cover | AWS, `esa-worldcover` | No login | CC BY 4.0 |
-| JRC Global Surface Water v1.4 (1984-2021), occurrence | River channel and permanent water | Google Cloud, `global-surface-water` | No login | Free with attribution (Pekel et al. 2016; verify wording) |
+| JRC Global Surface Water v1.4 (1984-2021), occurrence | River channel and permanent water | Google Cloud, `global-surface-water` | No login | Free of charge, without restriction of use (Copernicus); credit and citation required (below). v1.4 is now deprecated: see Known data issues |
 | GEOGloWS ECMWF Streamflow v2, retrospective daily | Inflow discharge (Niger, Benue) and a check below the confluence | REST API, geoglows.ecmwf.int | No login | CC BY 4.0 |
 | Sentinel-1A GRD (IW, VV), 6 dates | Observed water and flood extent | Microsoft Planetary Computer, `sentinel-1-grd` | No login (anonymous SAS token) | Copernicus Sentinel data terms (free and open) |
 | GloFAS historical reanalysis | Second inflow estimate (planned) | Copernicus EWDS | Free account (user) | CEMS-FLOODS licence |
@@ -46,6 +46,29 @@ Sentinel-1 scenes (relative orbit 30, ascending, about 17:46 UTC):
 
 No scene exists for 1 Oct 2022 on this track in the catalogue. The Charter activation 777 maps (NASRDA, 10 Oct 2022) remain a
 possible visual cross-check.
+
+## Required credits and the licence of what we publish
+
+Figures, maps and model outputs made from these data are shared under **CC BY-NC-SA 4.0**
+(non-commercial, with credit, under the same licence), because FABDEM's licence requires it and
+it is the most restrictive of the inputs. The code is MIT. The credits below are the wording each
+provider asks for; `src/ambaliya/credits.py` holds them for the figures and the exported maps.
+
+| Data | Credit (verbatim) | Checked on 19 Nov 2026 against |
+|---|---|---|
+| Sentinel-1 | Contains modified Copernicus Sentinel data 2022 | European Commission, "Legal notice on the use of Copernicus Sentinel Data and Service Information" (sentinels.copernicus.eu) |
+| Copernicus DEM GLO-30 (modified) | Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved | Copernicus Data Space Ecosystem, COP-DEM collection page |
+| ESA WorldCover | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; cite Zanaga et al. (2022), doi:10.5281/zenodo.7254221 | esa-worldcover.org, data access page |
+| JRC Global Surface Water | Source: EC JRC/Google; cite Pekel et al. (2016), doi:10.1038/nature20584 | global-surface-water.appspot.com, download page |
+| GEOGloWS | Contains information from the GEOGloWS ECMWF Streamflow Service which is made available under the CC BY 4.0 licence (indicate changes: here, discharge scaled in calibration) | geoglows.ecmwf.int/license; AWS registry geoglows-v2 |
+| FABDEM v1-2 | CC BY-NC-SA 4.0; cite Hawker et al. (2022), doi:10.1088/1748-9326/ac4d4f | **Not re-checked:** the University of Bristol page timed out and the journal page refuses automated readers. The licence is as recorded at download on 15 Nov. Check it in a browser before release |
+
+## Known data issues
+
+- **JRC Global Surface Water v1.4 is deprecated.** JRC now publishes v1.5 and says the v1.4
+  occurrence layer was processed inconsistently and is corrected in v1.5. This model uses v1.4 for
+  the river channel (occurrence >= 75 %) and normal water (>= 50 %). The effect is unknown;
+  switching needs one new tile (the v1.4 tile was 38 MB) and a rerun of everything.
 
 ## Context sources (for the README and report)
 
