@@ -90,6 +90,7 @@ def main(argv=None) -> int:
         "bed from 19 Sep waterline=lokoja_360m_fabdem_nc0.030_fp1.00_bedcal",
         f"calibrated (q {q:g}, floodplain n {fp:g})={best['best']['run']}",
     )
+    step("scripts/lokoja_ensemble.py")
     if a.with_benchmark:
         step("scripts/benchmark.py")
     step("scripts/collect_results.py")

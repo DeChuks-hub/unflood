@@ -1,0 +1,70 @@
+{
+ "runs": 15,
+ "best": "grid_360m_q0.60_fp0.50",
+ "dates": {
+  "2022-09-19": {
+   "always_km2": 456.06239999999997,
+   "sometimes_km2": 227.05919999999998,
+   "observed_km2": 146.44799999999998,
+   "observed_in_always_pct": 92.03539823008849,
+   "observed_in_sometimes_pct": 7.964601769911504,
+   "observed_in_never_pct": 0.0,
+   "best_false_alarms_in_always_pct": 81.97751322751323,
+   "best_misses_in_never_pct": 0.0,
+   "observed_frequency_by_settings": {
+    "none": 0.0,
+    "under half": 2.1439509954058193,
+    "half or more": 6.915377616014559,
+    "all": 29.553850525717532
+   }
+  },
+  "2022-10-13": {
+   "always_km2": 421.5888,
+   "sometimes_km2": 254.664,
+   "observed_km2": 317.9088,
+   "observed_in_always_pct": 78.59763554830819,
+   "observed_in_sometimes_pct": 20.953933958418265,
+   "observed_in_never_pct": 0.4484304932735426,
+   "best_false_alarms_in_always_pct": 79.15173237753883,
+   "best_misses_in_never_pct": 3.5947712418300655,
+   "observed_frequency_by_settings": {
+    "none": 1.5918958031837915,
+    "under half": 16.78224687933426,
+    "half or more": 31.591639871382636,
+    "all": 59.26836766062097
+   }
+  },
+  "2022-10-25": {
+   "always_km2": 375.58079999999995,
+   "sometimes_km2": 281.4912,
+   "observed_km2": 254.4048,
+   "observed_in_always_pct": 79.11360163015792,
+   "observed_in_sometimes_pct": 20.376974019358126,
+   "observed_in_never_pct": 0.5094243504839532,
+   "best_false_alarms_in_always_pct": 75.68936409679235,
+   "best_misses_in_never_pct": 4.62962962962963,
+   "observed_frequency_by_settings": {
+    "none": 1.1918951132300357,
+    "under half": 10.985915492957746,
+    "half or more": 22.024623803009575,
+    "all": 53.58868184955141
+   }
+  },
+  "2022-11-06": {
+   "always_km2": 343.1808,
+   "sometimes_km2": 286.9344,
+   "observed_km2": 43.416,
+   "observed_in_always_pct": 94.92537313432835,
+   "observed_in_sometimes_pct": 5.074626865671642,
+   "observed_in_never_pct": 0.0,
+   "best_false_alarms_in_always_pct": 83.75269590222861,
+   "best_misses_in_never_pct": 0.0,
+   "observed_frequency_by_settings": {
+    "none": 0.0,
+    "under half": 0.2819548872180451,
+    "half or more": 1.2173913043478262,
+    "all": 12.009063444108762
+   }
+  }
+ }
+}

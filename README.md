@@ -71,8 +71,15 @@ What this shows, honestly:
   fixed before the 90<!--r:grid.dx_90--> m run ([docs/decisions.md](docs/decisions.md)).
 - **Equifinality, made visible:** across 15<!--r:calibration.runs--> discharge and roughness settings the peak CSI only ranges from
   0.47<!--r:calibration.peak_csi_min--> to 0.52<!--r:calibration.peak_csi_max--> ([figure](figures/calibration_grid.png)). Flood extent barely constrains these parameters; water levels do.
+- **The over-prediction is structural, not a matter of tuning:** 79<!--r:ensemble.2022-10-13.best_false_alarms_in_always_pct--> % of the calibrated model's false alarms at
+  the peak, and 84<!--r:ensemble.2022-11-06.best_false_alarms_in_always_pct--> % on 6 Nov, are flooded by every one of the 15<!--r:ensemble.runs--> settings, while under 1<!--r:ensemble.2022-10-13.observed_in_never_pct:lt--> % of the
+  observed flood is missed by all of them (figure below). No discharge or roughness in the range searched removes
+  them: the cause lies in what the model leaves out (drainage finer than the grid, infiltration, evaporation) or in
+  what the radar cannot see.
 - **The prime suspect is the inflow:** with a plausible river bed, the observed levels need 46<!--r:diag.matching_q_pct_burn6-->-70<!--r:diag.matching_q_pct_burn10--> % of the
   GEOGloWS discharge. GloFAS, an independent reanalysis, will test that next.
+
+![How many of the calibration settings flood each cell](figures/lokoja_ensemble.png)
 
 ![Water levels along the rivers](figures/lokoja_levels.png)
 

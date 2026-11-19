@@ -181,6 +181,18 @@ def main() -> int:
                     put(f"diag.level_error.{run}.{branch}.{stat}", e[stat], src)
         for day, km2 in diag["observed_flood_km2"].items():
             put(f"diag.observed_flood_km2.{day}", km2, src)
+    ens = load("lokoja_ensemble.json")
+    if ens:
+        src = "figures/lokoja_ensemble.json"
+        put("ensemble.runs", ens["runs"], src)
+        for day, stats in ens["dates"].items():
+            for k, v in stats.items():
+                if isinstance(v, dict):
+                    for b, f in v.items():
+                        if f is not None:
+                            put(f"ensemble.{day}.observed_given_{b.replace(' ', '_')}_pct", f, src)
+                elif v is not None:
+                    put(f"ensemble.{day}.{k}", v, src)
     bed = lokoja.cache_dir() / "bed_360m_2022-09-19.json"
     if bed.exists():
         meta = json.loads(bed.read_text(encoding="utf-8"))

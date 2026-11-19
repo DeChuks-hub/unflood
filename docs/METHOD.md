@@ -124,6 +124,12 @@ numbers come from `figures/results.json`; `scripts/benchmark.py` now records the
     steadily with resolution; the peak does not. By the rule fixed before the run (docs/decisions.md, 16 Nov), 360 m
     stays the headline: neither finer grid scored at least as well on 13 Oct (180 m short by 0.0003, 90 m by 0.007).
 
+15. **Parameter uncertainty** (`scripts/lokoja_ensemble.py`): counting, per cell, how many of the 15 grid settings
+    flood it. At the peak, 79 % of the selected setting's false alarms are flooded by all 15 (84 % on 6 Nov), and
+    only 0.45 % of the observed flood by none: the over-prediction and the recession failure are structural, not a
+    matter of tuning discharge or roughness. The count is informative but not a calibrated probability: of the cells
+    all 15 settings flood at the peak, 59 % were observed flooded (12 % on 6 Nov).
+
 ## 8. Known limitations
 
 - The recession fails: by 6 Nov the model keeps the floodplains wet (calibrated CSI 0.10, bias 9.3; 180 m: 0.15,

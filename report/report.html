@@ -206,7 +206,13 @@ strongly. The selected setting (discharge &times;<span data-r="calibration.q_mul
 roughness range searched, and differences of a few hundredths are comparable to the observation's own uncertainty, so
 it should not be over-interpreted. Two independent calibrations, the bed from 19 Sep levels and the multipliers from
 13 Oct extent, give the same peak score and similar held-out scores. At every setting the model floods the broad
-backswamp between the rivers too readily and fails on the recession (section 7).</p>
+backswamp between the rivers too readily and fails on the recession (section 7). Counting, cell by cell, how many of
+the <span data-r="ensemble.runs">15</span> settings flood it shows that this is structural, not a matter of tuning:
+<span data-r="ensemble.2022-10-13.best_false_alarms_in_always_pct">79</span> % of the selected setting's false
+alarms at the peak (<span data-r="ensemble.2022-11-06.best_false_alarms_in_always_pct">84</span> % on 6 Nov) are
+flooded by every setting, while under
+<span data-r="ensemble.2022-10-13.observed_in_never_pct" data-op="lt">1</span> % of the observed flood is missed by
+all of them.</p>
 <figure style="width:78%;margin-left:auto;margin-right:auto"><img src="../figures/lokoja_validation.png" alt="Validation map">
 <figcaption>Figure 4. Hits, misses and false alarms of the calibrated model; normal water is not scored.</figcaption></figure>
 <table>

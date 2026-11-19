@@ -259,6 +259,202 @@
   "source": "src/ambaliya/lokoja.py",
   "value": 56.16
  },
+ "ensemble.2022-09-19.always_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 456.06239999999997
+ },
+ "ensemble.2022-09-19.best_false_alarms_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 81.97751322751323
+ },
+ "ensemble.2022-09-19.best_misses_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-09-19.observed_given_all_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 29.553850525717532
+ },
+ "ensemble.2022-09-19.observed_given_half_or_more_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 6.915377616014559
+ },
+ "ensemble.2022-09-19.observed_given_none_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-09-19.observed_given_under_half_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 2.1439509954058193
+ },
+ "ensemble.2022-09-19.observed_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 92.03539823008849
+ },
+ "ensemble.2022-09-19.observed_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-09-19.observed_in_sometimes_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 7.964601769911504
+ },
+ "ensemble.2022-09-19.observed_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 146.44799999999998
+ },
+ "ensemble.2022-09-19.sometimes_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 227.05919999999998
+ },
+ "ensemble.2022-10-13.always_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 421.5888
+ },
+ "ensemble.2022-10-13.best_false_alarms_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 79.15173237753883
+ },
+ "ensemble.2022-10-13.best_misses_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 3.5947712418300655
+ },
+ "ensemble.2022-10-13.observed_given_all_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 59.26836766062097
+ },
+ "ensemble.2022-10-13.observed_given_half_or_more_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 31.591639871382636
+ },
+ "ensemble.2022-10-13.observed_given_none_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 1.5918958031837915
+ },
+ "ensemble.2022-10-13.observed_given_under_half_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 16.78224687933426
+ },
+ "ensemble.2022-10-13.observed_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 78.59763554830819
+ },
+ "ensemble.2022-10-13.observed_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.4484304932735426
+ },
+ "ensemble.2022-10-13.observed_in_sometimes_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 20.953933958418265
+ },
+ "ensemble.2022-10-13.observed_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 317.9088
+ },
+ "ensemble.2022-10-13.sometimes_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 254.664
+ },
+ "ensemble.2022-10-25.always_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 375.58079999999995
+ },
+ "ensemble.2022-10-25.best_false_alarms_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 75.68936409679235
+ },
+ "ensemble.2022-10-25.best_misses_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 4.62962962962963
+ },
+ "ensemble.2022-10-25.observed_given_all_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 53.58868184955141
+ },
+ "ensemble.2022-10-25.observed_given_half_or_more_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 22.024623803009575
+ },
+ "ensemble.2022-10-25.observed_given_none_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 1.1918951132300357
+ },
+ "ensemble.2022-10-25.observed_given_under_half_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 10.985915492957746
+ },
+ "ensemble.2022-10-25.observed_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 79.11360163015792
+ },
+ "ensemble.2022-10-25.observed_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.5094243504839532
+ },
+ "ensemble.2022-10-25.observed_in_sometimes_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 20.376974019358126
+ },
+ "ensemble.2022-10-25.observed_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 254.4048
+ },
+ "ensemble.2022-10-25.sometimes_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 281.4912
+ },
+ "ensemble.2022-11-06.always_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 343.1808
+ },
+ "ensemble.2022-11-06.best_false_alarms_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 83.75269590222861
+ },
+ "ensemble.2022-11-06.best_misses_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-11-06.observed_given_all_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 12.009063444108762
+ },
+ "ensemble.2022-11-06.observed_given_half_or_more_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 1.2173913043478262
+ },
+ "ensemble.2022-11-06.observed_given_none_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-11-06.observed_given_under_half_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.2819548872180451
+ },
+ "ensemble.2022-11-06.observed_in_always_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 94.92537313432835
+ },
+ "ensemble.2022-11-06.observed_in_never_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 0.0
+ },
+ "ensemble.2022-11-06.observed_in_sometimes_pct": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 5.074626865671642
+ },
+ "ensemble.2022-11-06.observed_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 43.416
+ },
+ "ensemble.2022-11-06.sometimes_km2": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 286.9344
+ },
+ "ensemble.runs": {
+  "source": "figures/lokoja_ensemble.json",
+  "value": 15
+ },
  "grid.cells_180": {
   "source": "src/ambaliya/lokoja.py",
   "value": 135408
