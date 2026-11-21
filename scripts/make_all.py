@@ -91,6 +91,10 @@ def main(argv=None) -> int:
         f"calibrated (q {q:g}, floodplain n {fp:g})={best['best']['run']}",
     )
     step("scripts/lokoja_ensemble.py")
+    step("scripts/lokoja_exposure.py")
+    step("scripts/export_maps.py")  # GIS files of the calibrated run, under <data>/exports
+    if a.with_90m:
+        step("scripts/export_maps.py", "--run", f"calibrated_90m_q{q:.2f}_fp{fp:.2f}")
     if a.with_benchmark:
         step("scripts/benchmark.py")
     step("scripts/collect_results.py")

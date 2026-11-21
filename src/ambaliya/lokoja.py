@@ -41,6 +41,9 @@ S1_TIME_UTC = "17:46"
 # Modelling choices (see docs/METHOD.md and docs/decisions.md).
 RIVER_OCCURRENCE = 75  # JRC occurrence (%) above which a cell is the low-water river channel
 PERMANENT_OCCURRENCE = 50  # ... above which water is "normal", excluded from flood scores
+# JRC Global Surface Water v1.5 (1984-2024). v1.4, used until 21 Nov 2026, is deprecated: JRC
+# says its occurrence layer was not processed consistently (docs/DATA.md).
+GSW_OCCURRENCE = "gsw/occurrence_0E_10N_v1_5_2024.tif"
 FLOODABLE_HEIGHT = 15.0  # cells higher than this above the nearest river are not scored (m)
 VALLEY_HEIGHT = 12.0  # boundary cells this close to the river level form the in/outflows (m)
 DOWNSTREAM_SLOPE = 1.5e-4  # water-surface slope of the Niger below Lokoja, from the DEM
@@ -74,6 +77,18 @@ def grid(dx: float) -> Grid:
     if ALIGN % dx:
         raise ValueError(f"dx must divide {ALIGN} m (e.g. 30, 45, 60, 90, 120, 180 or 360 m)")
     return base_grid().with_resolution(dx)
+
+
+def calibrated_runs(calibration_grid: Path) -> dict[str, str]:
+    """Run names of the calibrated setting at 360, 180 and 90 m, from the grid search's JSON
+    (the names scripts/make_all.py gives them)."""
+    best = json.loads(Path(calibration_grid).read_text(encoding="utf-8"))["best"]
+    q, fp = best["q_mult"], best["fp_mult"]
+    return {
+        "calibrated_360": best["run"],
+        "calibrated_180": f"calibrated_180m_q{q:.2f}_fp{fp:.2f}",
+        "calibrated_90": f"calibrated_90m_q{q:.2f}_fp{fp:.2f}",
+    }
 
 
 def cache_dir() -> Path:
@@ -117,9 +132,7 @@ def static_30m() -> dict[str, np.ndarray]:
     out = {
         "glo30": geo.warp_to_grid(_glo30_tiles(), g, resampling="average"),
         "fabdem": geo.warp_to_grid(_fabdem_tiles(), g, resampling="average"),
-        "occurrence": geo.warp_to_grid(
-            raw_dir() / "gsw" / "occurrence_0E_10Nv1_4_2021.tif", g, resampling="average"
-        ),
+        "occurrence": geo.warp_to_grid(raw_dir() / GSW_OCCURRENCE, g, resampling="average"),
         "landcover": geo.warp_to_grid(
             raw_dir() / "worldcover" / "ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
             g,

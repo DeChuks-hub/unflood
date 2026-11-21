@@ -26,6 +26,10 @@ CREDITS = (
     ),
     "Surface water: Source: EC JRC/Google (Pekel et al. 2016).",
     (
+        "Population: WorldPop (www.worldpop.org), 2020 estimates constrained to building "
+        "footprints (Bondarenko et al. 2020, doi:10.5258/SOTON/WP00682), CC BY 4.0."
+    ),
+    (
         "Contains information from the GEOGloWS ECMWF Streamflow Service which is made available "
         "under the CC BY 4.0 licence (https://creativecommons.org/licenses/by/4.0/); discharge "
         "scaled in calibration."

@@ -34,7 +34,9 @@ FOUR = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])
 MAIN_RUNS = {
     "as_set_up": "grid_360m_q1.00_fp1.00",
     "bed_inverted": "lokoja_360m_fabdem_nc0.030_fp1.00_bedcal",
-    "calibrated": "grid_360m_q0.60_fp0.50",
+    "calibrated": lokoja.calibrated_runs(ROOT / "figures" / "calibration_grid.json")[
+        "calibrated_360"
+    ],
 }
 
 

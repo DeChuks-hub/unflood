@@ -50,6 +50,31 @@ STATIC_SOURCES: list[Source] = [
         note="JRC Global Surface Water v1.4 (1984-2021) occurrence, 10x10 degree tile",
     ),
     Source(
+        key="gsw_v1_5_occurrence_0E_10N",
+        url=(
+            "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/"
+            "Aggregated/VER1-5/occurrence/occurrence_0E_10N_v1_5_2024.tif"
+        ),
+        dest="gsw/occurrence_0E_10N_v1_5_2024.tif",
+        size=46_388_601,
+        licence="Copernicus programme terms (JRC Global Surface Water; free of charge, credit "
+        "'Source: EC JRC/Google' and cite Pekel et al. 2016)",
+        note="JRC Global Surface Water v1.5 (1984-2024) occurrence, 10x10 degree tile; replaces "
+        "the deprecated v1.4, whose occurrence layer JRC says introduced errors",
+    ),
+    Source(
+        key="worldpop_nga_2020_constrained",
+        url=(
+            "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/"
+            "maxar_v1/NGA/nga_ppp_2020_constrained.tif"
+        ),
+        dest="worldpop/nga_ppp_2020_constrained.tif",
+        size=52_433_902,
+        licence="CC BY 4.0 (WorldPop; Bondarenko et al. 2020, doi:10.5258/SOTON/WP00682)",
+        note="WorldPop 2020 population counts for Nigeria, constrained to building footprints, "
+        "about 100 m",
+    ),
+    Source(
         key="fabdem_N00E000-N10E010",
         url=(
             "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/"

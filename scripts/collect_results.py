@@ -21,8 +21,6 @@ RUNS = {  # configuration -> run folder (runs/), as quoted in the README and the
     "as_set_up": "grid_360m_q1.00_fp1.00",
     "bed_inverted": "lokoja_360m_fabdem_nc0.030_fp1.00_bedcal",
     "glo30": "dem_glo30_360m_q1.00_fp1.00",
-    "calibrated_180": "calibrated_180m_q0.60_fp0.50",
-    "calibrated_90": "calibrated_90m_q0.60_fp0.50",
 }
 
 FACTS = {  # quoted facts from outside this project, with their sources
@@ -138,7 +136,7 @@ def main() -> int:
     put("lokoja.normal_water_occurrence_pct", lokoja.PERMANENT_OCCURRENCE, "src/ambaliya/lokoja.py")
     grid_cal = load("calibration_grid.json")
     best = grid_cal["best"]
-    RUNS["calibrated_360"] = best["run"]
+    RUNS.update(lokoja.calibrated_runs(FIG / "calibration_grid.json"))
     src = "figures/calibration_grid.json"
     put("calibration.q_mult", best["q_mult"], src)
     put("calibration.fp_mult", best["fp_mult"], src)
@@ -193,6 +191,20 @@ def main() -> int:
                             put(f"ensemble.{day}.observed_given_{b.replace(' ', '_')}_pct", f, src)
                 elif v is not None:
                     put(f"ensemble.{day}.{k}", v, src)
+    expo = load("lokoja_exposure.json")
+    if expo:
+        src = "figures/lokoja_exposure.json"
+        put("exposure.population_domain", expo["population_domain"], src)
+        put("exposure.population_floodable_zone", expo["population_floodable_zone"], src)
+        for day, row in expo["dates"].items():
+            for k, v in row.items():
+                put(f"exposure.{day}.{k}", v, src)
+            if row.get("calibrated_360") and row["observed"] > 0:
+                put(
+                    f"exposure.{day}.model_over_observed",
+                    row["calibrated_360"] / row["observed"],
+                    src,
+                )
     bed = lokoja.cache_dir() / "bed_360m_2022-09-19.json"
     if bed.exists():
         meta = json.loads(bed.read_text(encoding="utf-8"))
