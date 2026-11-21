@@ -146,6 +146,7 @@ def prose(path: Path) -> str:
         text = re.sub(r"^\s*\d+\.\s", " ", text, flags=re.MULTILINE)
         text = re.sub(r"&\w+;", " ", text)
     text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"\b(?:doi:)?10\.\d{4,9}/[^\s),;]+", " ", text)  # DOIs are identifiers
     for name in sorted(ALLOWED_NAMES, key=len, reverse=True):
         text = text.replace(name, " ")
     text = re.sub(rf"\b\d{{1,2}}\s+{MONTHS}(?:\s+\d{{4}})?", " ", text)  # 13 Oct, 6 Nov 2022

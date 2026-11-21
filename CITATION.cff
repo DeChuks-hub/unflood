@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Ambaliya, please cite it as below."
+title: "Ambaliya: an open 2D flood model for Nigerian rivers"
+abstract: >-
+  A first-order finite-volume model of the two-dimensional shallow-water equations, with a Python
+  reference implementation and a C++17/OpenMP core, verified against exact solutions and validated
+  on the 2022 flood at Lokoja, where the Niger and the Benue meet, against Sentinel-1 radar flood
+  maps.
+type: software
+authors:
+  - family-names: Chukwu
+    given-names: Nzubechi Micheal
+license: MIT
+repository-code: "https://github.com/DeChuks-hub/ambaliya"
+version: 0.0.1
+keywords:
+  - flood modelling
+  - shallow-water equations
+  - finite volume method
+  - Sentinel-1
+  - Nigeria
+  - Lokoja
