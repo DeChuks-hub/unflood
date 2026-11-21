@@ -48,6 +48,7 @@ ALLOWED_NAMES = [  # names with digits in them, and definitions
     "GEOGloWS v2",
     "v2",
     "v1.4",
+    "v1.5",
     "1D",
     "2D",
     "L1",

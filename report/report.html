@@ -35,7 +35,7 @@
 <body>
 
 <h1>Ambaliya: an open, verified 2D flood model for the Niger-Benue confluence, tested on the 2022 Lokoja flood</h1>
-<div class="sub">Chukwu Nzubechi Micheal &middot; technical report, draft of 16 November 2026 &middot;
+<div class="sub">Chukwu Nzubechi Micheal &middot; technical report, draft of 22 November 2026 &middot;
 code: <i>github link to be added when the repository is public</i></div>
 
 <div class="abstract"><p><b>Summary.</b> I built a two-dimensional shallow-water flood model (first-order finite
@@ -47,14 +47,16 @@ number of threads. The solver passes a suite of exact-solution tests (lake at re
 converging at the expected orders). I then simulated the 2022 flood at Lokoja with public data only: FABDEM terrain,
 ESA WorldCover roughness, GEOGloWS discharge, and four Sentinel-1 radar flood maps that I processed from raw scenes,
 including a terrain correction of the radar geometry. At the flood peak (13 Oct 2022) the calibrated model finds
-<span data-r="lokoja.calibrated_360.2022-10-13.hit_rate_pct">88</span> % of the observed flood (Critical Success
+<span data-r="lokoja.calibrated_360.2022-10-13.hit_rate_pct">86</span> % of the observed flood (Critical Success
 Index <span data-r="lokoja.calibrated_360.2022-10-13.csi">0.52</span>) but floods too much, and it does not reproduce
 the recession. A step-by-step diagnosis found and fixed two model-geometry defects, then traced the remaining
-over-prediction to river levels <span data-r="diag.level_error.as_set_up.benue.median_m">4.2</span>&ndash;<span data-r="diag.level_error.as_set_up.niger.median_m">4.5</span> m
+over-prediction to river levels <span data-r="diag.level_error.as_set_up.benue.median_m">4.3</span>&ndash;<span data-r="diag.level_error.as_set_up.niger.median_m">4.5</span> m
 above those observed upstream of the confluence. Estimating the unknown river bed from satellite water levels as an
 inverse problem improved the held-out scores and pointed to the global discharge reanalysis as the main remaining
 error. Calibration also exposed equifinality: flood extent barely constrains roughness and inflow, while water levels
-do.</p></div>
+do. On population estimates, the model's flood holds
+<span data-r="exposure.2022-10-13.model_over_observed">2.4</span> times as many people as the observed one at the
+peak.</p></div>
 
 <h2>1. Problem</h2>
 <p>In 2022 Nigeria's floods killed <span data-r="nema.deaths">662</span> people and displaced
@@ -132,9 +134,9 @@ lowers its clock when all cores are busy; dynamic scheduling beats static schedu
 <span data-r="perf.dynamic_over_static_max_pct">31</span> %. Skipping dry land, which is exact (tested bitwise), makes
 the real case <span data-r="perf.skip_dry_speedup">3.1</span>&times; faster at
 <span data-r="perf.skip_dry_grid_m">180</span> m, where a <span data-r="lokoja.calibrated_180.days">72</span>-day
-season took <span data-r="lokoja.calibrated_180.wall_minutes">14</span> minutes; on the
+season took <span data-r="lokoja.calibrated_180.wall_minutes">15</span> minutes on mains power; on the
 <span data-r="grid.dx_90">90</span> m grid (<span data-r="grid.cells_90">541,632</span> cells) it took
-<span data-r="lokoja.calibrated_90.wall_minutes">219</span>.</p>
+<span data-r="lokoja.calibrated_90.wall_minutes">201</span>.</p>
 <figure style="width:82%;margin-left:auto;margin-right:auto"><img src="../figures/scaling.png" alt="Scaling plot">
 <figcaption>Figure 2. Throughput and strong scaling of the C++ core on a laptop with two kinds of core (performance
 and efficient); dynamic scheduling balances the uneven cores.</figcaption></figure>
@@ -166,30 +168,30 @@ open and wooded edges. A sequence of controlled tests ruled out resolution as th
 (<span data-r="grid.dx_360">360</span>, <span data-r="grid.dx_180">180</span> and
 <span data-r="grid.dx_90">90</span> m grids gave the same early-season levels; a straight channel carries Manning's
 discharge at any orientation) and found two model-geometry defects, both fixed: the channel taken from the satellite
-water map was broken into <span data-r="diag.channel_pieces_360m">51</span>&ndash;<span data-r="diag.channel_pieces_90m">95</span>
+water map was broken into <span data-r="diag.channel_pieces_360m">54</span>&ndash;<span data-r="diag.channel_pieces_90m">105</span>
 pieces (coarse to fine grid), each acting as a weir, and where it thinned to a single cell a diagonal river became a
 staircase whose 90&deg; turns cost energy (a one-cell 45&deg; channel needed
 <span data-r="channel.one_cell_staircase_extra_pct">32</span> % more depth than an aligned one). With the geometry
-fixed, the model as set up still floods too much (CSI <span data-r="lokoja.as_set_up.2022-10-13.csi">0.48</span> on
+fixed, the model as set up still floods too much (CSI <span data-r="lokoja.as_set_up.2022-10-13.csi">0.49</span> on
 13 Oct, bias <span data-r="lokoja.as_set_up.2022-10-13.bias">2.0</span> to
-<span data-r="lokoja.as_set_up.2022-11-06.bias">13.7</span> across dates), because its river levels at the peak are
-still <span data-r="diag.level_error.as_set_up.benue.median_m">4.2</span>&ndash;<span data-r="diag.level_error.as_set_up.niger.median_m">4.5</span> m
+<span data-r="lokoja.as_set_up.2022-11-06.bias">14.2</span> across dates), because its river levels at the peak are
+still <span data-r="diag.level_error.as_set_up.benue.median_m">4.3</span>&ndash;<span data-r="diag.level_error.as_set_up.niger.median_m">4.5</span> m
 above the observed ones upstream of the confluence (median over each river).</p>
 <p><b>The river bed as an inverse problem.</b> The bed below the water surface is unknown, so I estimated it from the
 19 Sep waterline: for each <span data-r="bed.reach_km">5</span> km reach,
 <span class="m">bed &larr; bed &minus; relax &times; (model level &minus; observed level)</span>, each iteration
 running the model to steady state. In <span data-r="bed.iterations">6</span> iterations the level error fell from RMSE
-<span data-r="bed.rmse_first_m">5.9</span> m to <span data-r="bed.rmse_last_m">3.2</span> m, still mostly a bias
-(levels <span data-r="bed.bias_last_m">2.9</span> m too high), and CSI improved on the held-out dates (13 Oct
-<span data-r="lokoja.as_set_up.2022-10-13.csi">0.48</span> &rarr;
-<span data-r="lokoja.bed_inverted.2022-10-13.csi">0.52</span>; 25 Oct
+<span data-r="bed.rmse_first_m">5.6</span> m to <span data-r="bed.rmse_last_m">3.1</span> m, still mostly a bias
+(levels <span data-r="bed.bias_last_m">2.8</span> m too high), and CSI improved on the held-out dates (13 Oct
+<span data-r="lokoja.as_set_up.2022-10-13.csi">0.49</span> &rarr;
+<span data-r="lokoja.bed_inverted.2022-10-13.csi">0.53</span>; 25 Oct
 <span data-r="lokoja.as_set_up.2022-10-25.csi">0.40</span> &rarr;
 <span data-r="lokoja.bed_inverted.2022-10-25.csi">0.48</span>). But the fitted beds lie a median
 <span data-r="bed.depth_below_surface_median_m">24</span> m (up to
-<span data-r="bed.depth_below_surface_max_m">31</span> m) below the low-water surface, which is implausible. Since
+<span data-r="bed.depth_below_surface_max_m">30</span> m) below the low-water surface, which is implausible. Since
 levels cannot distinguish a deeper channel from less water (equifinality), I asked the converse: with a plausible
 channel, the observed levels are matched by
-<span data-r="diag.matching_q_pct_burn6">46</span>&ndash;<span data-r="diag.matching_q_pct_burn10">70</span> % of the
+<span data-r="diag.matching_q_pct_burn6">45</span>&ndash;<span data-r="diag.matching_q_pct_burn10">68</span> % of the
 GEOGloWS discharge.</p>
 <p><b>Calibration.</b> A grid search over a discharge multiplier
 (<span data-r="calibration.q_mult_min">0.5</span>&ndash;<span data-r="calibration.q_mult_max">1.0</span>) and a
@@ -199,17 +201,20 @@ the 13 Oct image, finds almost the same CSI everywhere
 (<span data-r="calibration.peak_csi_min">0.47</span>&ndash;<span data-r="calibration.peak_csi_max">0.52</span> over
 <span data-r="calibration.runs">15</span> runs): in a wide, flat valley the edge of the water barely moves when the
 level changes, so extent constrains these parameters weakly (equifinality), whereas water levels constrain them
-strongly. The selected setting (discharge &times;<span data-r="calibration.q_mult">0.6</span>, roughness
-&times;<span data-r="calibration.fp_mult">0.5</span>) scores
+strongly. The selected setting (discharge &times;<span data-r="calibration.q_mult">0.5</span>, roughness
+&times;<span data-r="calibration.fp_mult">1.0</span>) scores
 <span data-r="lokoja.calibrated_360.2022-10-25.csi">0.47</span> on 25 Oct and
-<span data-r="lokoja.calibrated_360.2022-11-06.csi">0.10</span> on 6 Nov (validation). It lies at the edge of the
-roughness range searched, and differences of a few hundredths are comparable to the observation's own uncertainty, so
-it should not be over-interpreted. Two independent calibrations, the bed from 19 Sep levels and the multipliers from
-13 Oct extent, give the same peak score and similar held-out scores. At every setting the model floods the broad
+<span data-r="lokoja.calibrated_360.2022-11-06.csi">0.10</span> on 6 Nov (validation). It should not be
+over-interpreted: it lies at the edge of the discharge range searched, the runner-up
+(&times;<span data-r="calibration.runner_up_q_mult">0.6</span>,
+&times;<span data-r="calibration.runner_up_fp_mult">0.5</span>) is less than
+<span data-r="calibration.top_two_csi_gap" data-op="lt">0.001</span> behind, and updating the surface-water layer that
+shapes the channel and the normal-water mask (JRC v1.4 to v1.5) swapped the two. Two independent calibrations, the
+bed from 19 Sep levels and the multipliers from 13 Oct extent, give similar peak and held-out scores. At every setting the model floods the broad
 backswamp between the rivers too readily and fails on the recession (section 7). Counting, cell by cell, how many of
 the <span data-r="ensemble.runs">15</span> settings flood it shows that this is structural, not a matter of tuning:
-<span data-r="ensemble.2022-10-13.best_false_alarms_in_always_pct">79</span> % of the selected setting's false
-alarms at the peak (<span data-r="ensemble.2022-11-06.best_false_alarms_in_always_pct">84</span> % on 6 Nov) are
+<span data-r="ensemble.2022-10-13.best_false_alarms_in_always_pct">83</span> % of the selected setting's false
+alarms at the peak (<span data-r="ensemble.2022-11-06.best_false_alarms_in_always_pct">88</span> % on 6 Nov) are
 flooded by every setting, while under
 <span data-r="ensemble.2022-10-13.observed_in_never_pct" data-op="lt">1</span> % of the observed flood is missed by
 all of them.</p>
@@ -217,27 +222,35 @@ all of them.</p>
 <figcaption>Figure 4. Hits, misses and false alarms of the calibrated model; normal water is not scored.</figcaption></figure>
 <table>
 <tr><th>Configuration (<span data-r="grid.dx_360">360</span> m unless stated)</th><th class="num">19 Sep</th><th class="num">13 Oct (cal.)</th><th class="num">25 Oct (val.)</th><th class="num">6 Nov (val.)</th></tr>
-<tr><td>As set up (GEOGloWS, land-cover roughness)</td><td class="num"><span data-r="lokoja.as_set_up.2022-09-19.csi">0.22</span> / <span data-r="lokoja.as_set_up.2022-09-19.bias">4.5</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-10-13.csi">0.48</span> / <span data-r="lokoja.as_set_up.2022-10-13.bias">2.0</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-10-25.csi">0.40</span> / <span data-r="lokoja.as_set_up.2022-10-25.bias">2.5</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-11-06.csi">0.07</span> / <span data-r="lokoja.as_set_up.2022-11-06.bias">13.7</span></td></tr>
-<tr><td>Bed inverted from 19 Sep water levels</td><td class="num"><span data-r="lokoja.bed_inverted.2022-09-19.csi">0.26</span> / <span data-r="lokoja.bed_inverted.2022-09-19.bias">3.8</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-10-13.csi">0.52</span> / <span data-r="lokoja.bed_inverted.2022-10-13.bias">1.6</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-10-25.csi">0.48</span> / <span data-r="lokoja.bed_inverted.2022-10-25.bias">1.5</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-11-06.csi">0.12</span> / <span data-r="lokoja.bed_inverted.2022-11-06.bias">6.5</span></td></tr>
-<tr><td>Calibrated on 13 Oct (discharge &times;<span data-r="calibration.q_mult">0.6</span>, roughness &times;<span data-r="calibration.fp_mult">0.5</span>)</td><td class="num"><span data-r="lokoja.calibrated_360.2022-09-19.csi">0.26</span> / <span data-r="lokoja.calibrated_360.2022-09-19.bias">3.6</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-10-13.csi">0.52</span> / <span data-r="lokoja.calibrated_360.2022-10-13.bias">1.6</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-10-25.csi">0.47</span> / <span data-r="lokoja.calibrated_360.2022-10-25.bias">1.8</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-11-06.csi">0.10</span> / <span data-r="lokoja.calibrated_360.2022-11-06.bias">9.3</span></td></tr>
-<tr><td>As set up, GLO-30 DEM</td><td class="num"><span data-r="lokoja.glo30.2022-09-19.csi">0.22</span> / <span data-r="lokoja.glo30.2022-09-19.bias">4.5</span></td><td class="num"><span data-r="lokoja.glo30.2022-10-13.csi">0.49</span> / <span data-r="lokoja.glo30.2022-10-13.bias">2.0</span></td><td class="num"><span data-r="lokoja.glo30.2022-10-25.csi">0.40</span> / <span data-r="lokoja.glo30.2022-10-25.bias">2.4</span></td><td class="num"><span data-r="lokoja.glo30.2022-11-06.csi">0.07</span> / <span data-r="lokoja.glo30.2022-11-06.bias">13.6</span></td></tr>
-<tr><td>Calibrated settings, <span data-r="grid.dx_180">180</span> m grid</td><td class="num"><span data-r="lokoja.calibrated_180.2022-09-19.csi">0.32</span> / <span data-r="lokoja.calibrated_180.2022-09-19.bias">3.0</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-10-13.csi">0.52</span> / <span data-r="lokoja.calibrated_180.2022-10-13.bias">1.4</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-10-25.csi">0.48</span> / <span data-r="lokoja.calibrated_180.2022-10-25.bias">1.6</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-11-06.csi">0.15</span> / <span data-r="lokoja.calibrated_180.2022-11-06.bias">6.3</span></td></tr>
-<tr><td>Calibrated settings, <span data-r="grid.dx_90">90</span> m grid</td><td class="num"><span data-r="lokoja.calibrated_90.2022-09-19.csi">0.35</span> / <span data-r="lokoja.calibrated_90.2022-09-19.bias">2.5</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-10-13.csi">0.51</span> / <span data-r="lokoja.calibrated_90.2022-10-13.bias">1.3</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-10-25.csi">0.49</span> / <span data-r="lokoja.calibrated_90.2022-10-25.bias">1.4</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-11-06.csi">0.19</span> / <span data-r="lokoja.calibrated_90.2022-11-06.bias">4.7</span></td></tr>
+<tr><td>As set up (GEOGloWS, land-cover roughness)</td><td class="num"><span data-r="lokoja.as_set_up.2022-09-19.csi">0.22</span> / <span data-r="lokoja.as_set_up.2022-09-19.bias">4.6</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-10-13.csi">0.49</span> / <span data-r="lokoja.as_set_up.2022-10-13.bias">2.0</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-10-25.csi">0.40</span> / <span data-r="lokoja.as_set_up.2022-10-25.bias">2.5</span></td><td class="num"><span data-r="lokoja.as_set_up.2022-11-06.csi">0.07</span> / <span data-r="lokoja.as_set_up.2022-11-06.bias">14.2</span></td></tr>
+<tr><td>Bed inverted from 19 Sep water levels</td><td class="num"><span data-r="lokoja.bed_inverted.2022-09-19.csi">0.25</span> / <span data-r="lokoja.bed_inverted.2022-09-19.bias">3.9</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-10-13.csi">0.53</span> / <span data-r="lokoja.bed_inverted.2022-10-13.bias">1.7</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-10-25.csi">0.48</span> / <span data-r="lokoja.bed_inverted.2022-10-25.bias">1.7</span></td><td class="num"><span data-r="lokoja.bed_inverted.2022-11-06.csi">0.12</span> / <span data-r="lokoja.bed_inverted.2022-11-06.bias">7.1</span></td></tr>
+<tr><td>Calibrated on 13 Oct (discharge &times;<span data-r="calibration.q_mult">0.5</span>, roughness &times;<span data-r="calibration.fp_mult">1.0</span>)</td><td class="num"><span data-r="lokoja.calibrated_360.2022-09-19.csi">0.26</span> / <span data-r="lokoja.calibrated_360.2022-09-19.bias">3.5</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-10-13.csi">0.52</span> / <span data-r="lokoja.calibrated_360.2022-10-13.bias">1.5</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-10-25.csi">0.47</span> / <span data-r="lokoja.calibrated_360.2022-10-25.bias">1.7</span></td><td class="num"><span data-r="lokoja.calibrated_360.2022-11-06.csi">0.10</span> / <span data-r="lokoja.calibrated_360.2022-11-06.bias">9.2</span></td></tr>
+<tr><td>As set up, GLO-30 DEM</td><td class="num"><span data-r="lokoja.glo30.2022-09-19.csi">0.22</span> / <span data-r="lokoja.glo30.2022-09-19.bias">4.5</span></td><td class="num"><span data-r="lokoja.glo30.2022-10-13.csi">0.49</span> / <span data-r="lokoja.glo30.2022-10-13.bias">2.0</span></td><td class="num"><span data-r="lokoja.glo30.2022-10-25.csi">0.40</span> / <span data-r="lokoja.glo30.2022-10-25.bias">2.4</span></td><td class="num"><span data-r="lokoja.glo30.2022-11-06.csi">0.07</span> / <span data-r="lokoja.glo30.2022-11-06.bias">14.0</span></td></tr>
+<tr><td>Calibrated settings, <span data-r="grid.dx_180">180</span> m grid</td><td class="num"><span data-r="lokoja.calibrated_180.2022-09-19.csi">0.32</span> / <span data-r="lokoja.calibrated_180.2022-09-19.bias">2.9</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-10-13.csi">0.51</span> / <span data-r="lokoja.calibrated_180.2022-10-13.bias">1.4</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-10-25.csi">0.48</span> / <span data-r="lokoja.calibrated_180.2022-10-25.bias">1.6</span></td><td class="num"><span data-r="lokoja.calibrated_180.2022-11-06.csi">0.15</span> / <span data-r="lokoja.calibrated_180.2022-11-06.bias">6.2</span></td></tr>
+<tr><td>Calibrated settings, <span data-r="grid.dx_90">90</span> m grid</td><td class="num"><span data-r="lokoja.calibrated_90.2022-09-19.csi">0.35</span> / <span data-r="lokoja.calibrated_90.2022-09-19.bias">2.2</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-10-13.csi">0.49</span> / <span data-r="lokoja.calibrated_90.2022-10-13.bias">1.1</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-10-25.csi">0.46</span> / <span data-r="lokoja.calibrated_90.2022-10-25.bias">1.2</span></td><td class="num"><span data-r="lokoja.calibrated_90.2022-11-06.csi">0.17</span> / <span data-r="lokoja.calibrated_90.2022-11-06.bias">4.3</span></td></tr>
 </table>
-<p class="small">Cells: CSI / bias (bias above 1: too much flooding). Normal river water is not scored. The bed inversion used only the 19 Sep water levels; the grid calibration only the 13 Oct extent. The settings were calibrated at <span data-r="grid.dx_360">360</span> m and reused unchanged on the finer grids; by a rule fixed before the <span data-r="grid.dx_90">90</span> m run, <span data-r="grid.dx_360">360</span> m stays the headline because no finer grid scored at least as well on the calibration date.</p>
+<p class="small">Cells: CSI / bias (bias above 1: too much flooding). Normal river water is not scored. The bed inversion used only the 19 Sep water levels; the grid calibration only the 13 Oct extent. The settings were calibrated at <span data-r="grid.dx_360">360</span> m and reused unchanged on the finer grids, which drain better but flood less at the peak: at <span data-r="grid.dx_90">90</span> m the model finds only <span data-r="lokoja.calibrated_90.2022-10-13.hit_rate_pct">69</span> % of the observed flood on 13 Oct, so the settings do not carry over unchanged. By a rule fixed before the <span data-r="grid.dx_90">90</span> m run, <span data-r="grid.dx_360">360</span> m stays the headline because no finer grid scored at least as well on the calibration date.</p>
+<p><b>People in the flood.</b> On WorldPop's 2020 population estimates, constrained to building footprints
+(Bondarenko et al. 2020), about <span data-r="exposure.2022-10-13.observed" data-op="about">22,000</span> of the
+<span data-r="exposure.population_domain" data-op="about">680,000</span> people in the domain live where the radar saw
+flood water on 13 Oct (each population cell counted by the fraction of it that is flooded). The calibrated model's
+flood holds <span data-r="exposure.2022-10-13.model_over_observed">2.4</span> times as many at the peak and
+<span data-r="exposure.2022-11-06.model_over_observed">9.6</span> times as many on 6 Nov. The radar count is a lower
+bound, since radar misses water among buildings, and living where the water was is not the same as being displaced
+or harmed; but the gap shows what the over-prediction would cost a flood warning.</p>
 
 <h2>7. Limitations and next steps</h2>
 <p><b>The recession fails.</b> By 6 Nov the satellite shows the floodplains draining, but the calibrated model keeps
 them wet (CSI <span data-r="lokoja.calibrated_360.2022-11-06.csi">0.10</span>, bias
-<span data-r="lokoja.calibrated_360.2022-11-06.bias">9.3</span>). Water can leave the model's floodplain only over the
+<span data-r="lokoja.calibrated_360.2022-11-06.bias">9.2</span>). Water can leave the model's floodplain only over the
 land surface. Likely causes: no infiltration or evaporation; drainage creeks narrower than a grid cell; river levels
 held up where the river leaves the wide confluence basin for the narrow valley below Lokoja, for which a sub-grid
 channel (Neal et al. 2012) is the natural remedy; and water under vegetation that the radar cannot see, which would
 make some of the "false alarms" real. Finer grids drain better, supporting the creeks as one cause (6 Nov CSI
 <span data-r="lokoja.calibrated_180.2022-11-06.csi">0.15</span> at <span data-r="grid.dx_180">180</span> m and
-<span data-r="lokoja.calibrated_90.2022-11-06.csi">0.19</span> at <span data-r="grid.dx_90">90</span> m; bias
-<span data-r="lokoja.calibrated_180.2022-11-06.bias">6.3</span> and
-<span data-r="lokoja.calibrated_90.2022-11-06.bias">4.7</span>), but they do not fix it.</p>
+<span data-r="lokoja.calibrated_90.2022-11-06.csi">0.17</span> at <span data-r="grid.dx_90">90</span> m; bias
+<span data-r="lokoja.calibrated_180.2022-11-06.bias">6.2</span> and
+<span data-r="lokoja.calibrated_90.2022-11-06.bias">4.3</span>), but they do not fix it.</p>
 <p><b>Equifinality.</b> All <span data-r="calibration.runs">15</span> discharge and roughness settings score
 <span data-r="calibration.peak_csi_min">0.47</span>&ndash;<span data-r="calibration.peak_csi_max">0.52</span> at the
 peak, and a deeper bed or less water explain the same levels. The calibrated values are one plausible combination,
@@ -250,13 +263,15 @@ among buildings.</p>
 <p><b>One event.</b> The model is tested on a single flood at one confluence against four radar images. Each
 calibration used one of them, leaving 25 Oct and 6 Nov as the only held-out tests. Its skill in other years or on
 other rivers is unknown.</p>
-<p><b>Next.</b> GloFAS inflows (an independent reanalysis; it needs an account), calibration on the finer grids, and
+<p><b>Next.</b> GloFAS inflows (an independent reanalysis; it needs an account), a calibration search that extends
+below the lowest discharge tried, calibration on the finer grids, and
 a neural surrogate trained on simulated floods driven by the 1990&ndash;2023 discharge record, tested out of sample
 on 2022.</p>
 
 <h2>References</h2>
 <div class="refs">
 <p>Audusse, E., Bouchut, F., Bristeau, M.-O., Klein, R., Perthame, B. (2004). A fast and stable well-balanced scheme with hydrostatic reconstruction for shallow water flows. <i>SIAM J. Sci. Comput.</i> 25(6), 2050-2065. doi:10.1137/S1064827503431090</p>
+<p>Bondarenko, M., Kerr, D., Sorichetta, A., Tatem, A. J. (2020). Census/projection-disaggregated gridded population datasets for 51 countries across sub-Saharan Africa in 2020 using building footprints. WorldPop, University of Southampton. doi:10.5258/SOTON/WP00682</p>
 <p>Chow, V. T. (1959). <i>Open-Channel Hydraulics</i>. McGraw-Hill.</p>
 <p>Delestre, O., et al. (2013). SWASHES: a compilation of shallow water analytic solutions for hydraulic and environmental studies. <i>Int. J. Numer. Methods Fluids</i> 72(3), 269-300. doi:10.1002/fld.3741</p>
 <p>Harten, A., Lax, P. D., van Leer, B. (1983). On upstream differencing and Godunov-type schemes for hyperbolic conservation laws. <i>SIAM Review</i> 25(1), 35-61. doi:10.1137/1025002</p>
@@ -267,8 +282,8 @@ on 2022.</p>
 <p>Thacker, W. C. (1981). Some exact solutions to the nonlinear shallow-water wave equations. <i>J. Fluid Mech.</i> 107, 499-508. doi:10.1017/S0022112081001882</p>
 <p>Toro, E. F. (2001). <i>Shock-Capturing Methods for Free-Surface Shallow Flows</i>. Wiley. ISBN 978-0-471-98766-6.</p>
 <p>Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. doi:10.5281/zenodo.7254221</p>
-<p class="small">All references were checked against Crossref, DataCite or the publisher's catalogue on 16 Nov 2026 (docs/references.md).</p>
-<p class="small"><b>Data credits.</b> Contains modified Copernicus Sentinel data 2022. Terrain: FABDEM v1-2 (Hawker et al. 2022), CC BY-NC-SA 4.0. Produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. &copy; ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Surface water: Source: EC JRC/Google. Contains information from the GEOGloWS ECMWF Streamflow Service which is made available under the CC BY 4.0 licence. The figures in this report are shared under CC BY-NC-SA 4.0.</p>
+<p class="small">All references were checked against Crossref, DataCite or the publisher's catalogue between 16 and 21 Nov 2026 (docs/references.md).</p>
+<p class="small"><b>Data credits.</b> Contains modified Copernicus Sentinel data 2022. Terrain: FABDEM v1-2 (Hawker et al. 2022), CC BY-NC-SA 4.0. Produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. &copy; ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Surface water: Source: EC JRC/Google. Population: WorldPop (www.worldpop.org), CC BY 4.0. Contains information from the GEOGloWS ECMWF Streamflow Service which is made available under the CC BY 4.0 licence. The figures in this report are shared under CC BY-NC-SA 4.0.</p>
 </div>
 </body>
 </html>

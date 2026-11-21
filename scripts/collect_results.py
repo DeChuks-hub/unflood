@@ -144,6 +144,17 @@ def main() -> int:
     put("calibration.peak_csi_min", min(peak), src)
     put("calibration.peak_csi_max", max(peak), src)
     put("calibration.runs", len(grid_cal["table"]), src)
+    # The runner-up and its gap to the best: how firmly the extent picks one setting.
+    best_csi = best["scores"][grid_cal["calibration_date"]]["csi"]
+    others = [r for r in grid_cal["table"] if r["run"] != best["run"]]
+    second = max(others, key=lambda r: r["scores"][grid_cal["calibration_date"]]["csi"])
+    put("calibration.runner_up_q_mult", second["q_mult"], src)
+    put("calibration.runner_up_fp_mult", second["fp_mult"], src)
+    put(
+        "calibration.top_two_csi_gap",
+        best_csi - second["scores"][grid_cal["calibration_date"]]["csi"],
+        src,
+    )
     for name in ("q_mult", "fp_mult"):
         put(f"calibration.{name}_min", min(r[name] for r in grid_cal["table"]), src)
         put(f"calibration.{name}_max", max(r[name] for r in grid_cal["table"]), src)

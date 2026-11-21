@@ -19,10 +19,19 @@ The first release: a verified first-order 2D flood model and its honest validati
   false-alarm ratio, bias), a step-by-step diagnosis, the river bed estimated as an inverse problem, a
   grid-search calibration with held-out dates, a resolution study (360, 180 and 90 m) and a map of parameter
   uncertainty from the equally good calibration settings.
+- **People in the flood.** The population living in the observed and the simulated flood (WorldPop 2020,
+  area-weighted so nobody is counted twice), which shows what the model's over-prediction would mean for a
+  warning.
 - **Shareable outputs.** GIS exports (GeoTIFF and GeoJSON) carrying the data credits, licence and disclaimer;
   `ambaliya demo` and `examples/quickstart.py`, which need no data.
 - **Trust.** Every number in the README and the report is tested against `figures/results.json`; a clean-clone
   check rebuilds every result from a fresh clone; CI on Linux.
+
+### Changed
+
+- **JRC Global Surface Water v1.5** (1984-2024) replaces v1.4, which JRC has deprecated. Every run, figure and
+  number was regenerated. Scores barely moved, but the best calibration setting changed (see docs/decisions.md,
+  21 Nov): a direct sign that flood extent cannot pin down discharge and roughness.
 
 ### Known limitations
 

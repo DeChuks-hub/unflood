@@ -43,40 +43,50 @@ against the Sentinel-1 flood maps, 360<!--r:grid.dx_360--> m grid unless stated.
 
 | Configuration | 19 Sep | 13 Oct (calibration) | 25 Oct (validation) | 6 Nov (validation) |
 |---|---|---|---|---|
-| As set up (GEOGloWS discharge, land-cover roughness) | CSI 0.22<!--r:lokoja.as_set_up.2022-09-19.csi-->, bias 4.5<!--r:lokoja.as_set_up.2022-09-19.bias--> | CSI 0.48<!--r:lokoja.as_set_up.2022-10-13.csi-->, bias 2.0<!--r:lokoja.as_set_up.2022-10-13.bias--> | CSI 0.40<!--r:lokoja.as_set_up.2022-10-25.csi-->, bias 2.5<!--r:lokoja.as_set_up.2022-10-25.bias--> | CSI 0.07<!--r:lokoja.as_set_up.2022-11-06.csi-->, bias 13.7<!--r:lokoja.as_set_up.2022-11-06.bias--> |
-| River bed inverted from the 19 Sep water levels | CSI 0.26<!--r:lokoja.bed_inverted.2022-09-19.csi-->, bias 3.8<!--r:lokoja.bed_inverted.2022-09-19.bias--> | CSI 0.52<!--r:lokoja.bed_inverted.2022-10-13.csi-->, bias 1.6<!--r:lokoja.bed_inverted.2022-10-13.bias--> | CSI 0.48<!--r:lokoja.bed_inverted.2022-10-25.csi-->, bias 1.5<!--r:lokoja.bed_inverted.2022-10-25.bias--> | CSI 0.12<!--r:lokoja.bed_inverted.2022-11-06.csi-->, bias 6.5<!--r:lokoja.bed_inverted.2022-11-06.bias--> |
-| Calibrated on 13 Oct (discharge x0.6<!--r:calibration.q_mult-->, floodplain roughness x0.5<!--r:calibration.fp_mult-->) | CSI 0.26<!--r:lokoja.calibrated_360.2022-09-19.csi-->, bias 3.6<!--r:lokoja.calibrated_360.2022-09-19.bias--> | CSI 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi-->, bias 1.6<!--r:lokoja.calibrated_360.2022-10-13.bias--> | CSI 0.47<!--r:lokoja.calibrated_360.2022-10-25.csi-->, bias 1.8<!--r:lokoja.calibrated_360.2022-10-25.bias--> | CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, bias 9.3<!--r:lokoja.calibrated_360.2022-11-06.bias--> |
-| As set up, with the GLO-30 DEM instead of FABDEM | CSI 0.22<!--r:lokoja.glo30.2022-09-19.csi-->, bias 4.5<!--r:lokoja.glo30.2022-09-19.bias--> | CSI 0.49<!--r:lokoja.glo30.2022-10-13.csi-->, bias 2.0<!--r:lokoja.glo30.2022-10-13.bias--> | CSI 0.40<!--r:lokoja.glo30.2022-10-25.csi-->, bias 2.4<!--r:lokoja.glo30.2022-10-25.bias--> | CSI 0.07<!--r:lokoja.glo30.2022-11-06.csi-->, bias 13.6<!--r:lokoja.glo30.2022-11-06.bias--> |
-| Calibrated settings on a 180<!--r:grid.dx_180--> m grid (resolution check) | CSI 0.32<!--r:lokoja.calibrated_180.2022-09-19.csi-->, bias 3.0<!--r:lokoja.calibrated_180.2022-09-19.bias--> | CSI 0.52<!--r:lokoja.calibrated_180.2022-10-13.csi-->, bias 1.4<!--r:lokoja.calibrated_180.2022-10-13.bias--> | CSI 0.48<!--r:lokoja.calibrated_180.2022-10-25.csi-->, bias 1.6<!--r:lokoja.calibrated_180.2022-10-25.bias--> | CSI 0.15<!--r:lokoja.calibrated_180.2022-11-06.csi-->, bias 6.3<!--r:lokoja.calibrated_180.2022-11-06.bias--> |
-| Calibrated settings on a 90<!--r:grid.dx_90--> m grid (resolution check) | CSI 0.35<!--r:lokoja.calibrated_90.2022-09-19.csi-->, bias 2.5<!--r:lokoja.calibrated_90.2022-09-19.bias--> | CSI 0.51<!--r:lokoja.calibrated_90.2022-10-13.csi-->, bias 1.3<!--r:lokoja.calibrated_90.2022-10-13.bias--> | CSI 0.49<!--r:lokoja.calibrated_90.2022-10-25.csi-->, bias 1.4<!--r:lokoja.calibrated_90.2022-10-25.bias--> | CSI 0.19<!--r:lokoja.calibrated_90.2022-11-06.csi-->, bias 4.7<!--r:lokoja.calibrated_90.2022-11-06.bias--> |
+| As set up (GEOGloWS discharge, land-cover roughness) | CSI 0.22<!--r:lokoja.as_set_up.2022-09-19.csi-->, bias 4.6<!--r:lokoja.as_set_up.2022-09-19.bias--> | CSI 0.49<!--r:lokoja.as_set_up.2022-10-13.csi-->, bias 2.0<!--r:lokoja.as_set_up.2022-10-13.bias--> | CSI 0.40<!--r:lokoja.as_set_up.2022-10-25.csi-->, bias 2.5<!--r:lokoja.as_set_up.2022-10-25.bias--> | CSI 0.07<!--r:lokoja.as_set_up.2022-11-06.csi-->, bias 14.2<!--r:lokoja.as_set_up.2022-11-06.bias--> |
+| River bed inverted from the 19 Sep water levels | CSI 0.25<!--r:lokoja.bed_inverted.2022-09-19.csi-->, bias 3.9<!--r:lokoja.bed_inverted.2022-09-19.bias--> | CSI 0.53<!--r:lokoja.bed_inverted.2022-10-13.csi-->, bias 1.7<!--r:lokoja.bed_inverted.2022-10-13.bias--> | CSI 0.48<!--r:lokoja.bed_inverted.2022-10-25.csi-->, bias 1.7<!--r:lokoja.bed_inverted.2022-10-25.bias--> | CSI 0.12<!--r:lokoja.bed_inverted.2022-11-06.csi-->, bias 7.1<!--r:lokoja.bed_inverted.2022-11-06.bias--> |
+| Calibrated on 13 Oct (discharge x0.5<!--r:calibration.q_mult-->, floodplain roughness x1.0<!--r:calibration.fp_mult-->) | CSI 0.26<!--r:lokoja.calibrated_360.2022-09-19.csi-->, bias 3.5<!--r:lokoja.calibrated_360.2022-09-19.bias--> | CSI 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi-->, bias 1.5<!--r:lokoja.calibrated_360.2022-10-13.bias--> | CSI 0.47<!--r:lokoja.calibrated_360.2022-10-25.csi-->, bias 1.7<!--r:lokoja.calibrated_360.2022-10-25.bias--> | CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, bias 9.2<!--r:lokoja.calibrated_360.2022-11-06.bias--> |
+| As set up, with the GLO-30 DEM instead of FABDEM | CSI 0.22<!--r:lokoja.glo30.2022-09-19.csi-->, bias 4.5<!--r:lokoja.glo30.2022-09-19.bias--> | CSI 0.49<!--r:lokoja.glo30.2022-10-13.csi-->, bias 2.0<!--r:lokoja.glo30.2022-10-13.bias--> | CSI 0.40<!--r:lokoja.glo30.2022-10-25.csi-->, bias 2.4<!--r:lokoja.glo30.2022-10-25.bias--> | CSI 0.07<!--r:lokoja.glo30.2022-11-06.csi-->, bias 14.0<!--r:lokoja.glo30.2022-11-06.bias--> |
+| Calibrated settings on a 180<!--r:grid.dx_180--> m grid (resolution check) | CSI 0.32<!--r:lokoja.calibrated_180.2022-09-19.csi-->, bias 2.9<!--r:lokoja.calibrated_180.2022-09-19.bias--> | CSI 0.51<!--r:lokoja.calibrated_180.2022-10-13.csi-->, bias 1.4<!--r:lokoja.calibrated_180.2022-10-13.bias--> | CSI 0.48<!--r:lokoja.calibrated_180.2022-10-25.csi-->, bias 1.6<!--r:lokoja.calibrated_180.2022-10-25.bias--> | CSI 0.15<!--r:lokoja.calibrated_180.2022-11-06.csi-->, bias 6.2<!--r:lokoja.calibrated_180.2022-11-06.bias--> |
+| Calibrated settings on a 90<!--r:grid.dx_90--> m grid (resolution check) | CSI 0.35<!--r:lokoja.calibrated_90.2022-09-19.csi-->, bias 2.2<!--r:lokoja.calibrated_90.2022-09-19.bias--> | CSI 0.49<!--r:lokoja.calibrated_90.2022-10-13.csi-->, bias 1.1<!--r:lokoja.calibrated_90.2022-10-13.bias--> | CSI 0.46<!--r:lokoja.calibrated_90.2022-10-25.csi-->, bias 1.2<!--r:lokoja.calibrated_90.2022-10-25.bias--> | CSI 0.17<!--r:lokoja.calibrated_90.2022-11-06.csi-->, bias 4.3<!--r:lokoja.calibrated_90.2022-11-06.bias--> |
 
 ![Hits, misses and false alarms](figures/lokoja_validation.png)
 
 What this shows, honestly:
-- **At the flood peak the calibrated model finds 88<!--r:lokoja.calibrated_360.2022-10-13.hit_rate_pct--> % of the observed flood (CSI 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi-->) but floods too
+- **At the flood peak the calibrated model finds 86<!--r:lokoja.calibrated_360.2022-10-13.hit_rate_pct--> % of the observed flood (CSI 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi-->) but floods too
   much.** The false alarms sit in the broad backswamp between the two rivers. **It fails on the recession:** by
   6 November the satellite shows the floodplains emptying while the model keeps them wet.
 - **The diagnosis** ([docs/METHOD.md](docs/METHOD.md#7-lokoja-what-we-found-diagnosis-in-order)) found and fixed two
-  model-geometry defects: the channel taken from the satellite water map was broken into 51<!--r:diag.channel_pieces_360m--> pieces on the
+  model-geometry defects: the channel taken from the satellite water map was broken into 54<!--r:diag.channel_pieces_360m--> pieces on the
   360<!--r:grid.dx_360--> m grid, each acting as a weir, and one-cell "staircase" channels needed 32<!--r:channel.one_cell_staircase_extra_pct--> % more depth than straight
-  ones. With those fixed, the simulated river levels at the peak were still 4.5<!--r:diag.level_error.as_set_up.niger.median_m--> m (Niger) and 4.2<!--r:diag.level_error.as_set_up.benue.median_m--> m (Benue)
+  ones. With those fixed, the simulated river levels at the peak were still 4.5<!--r:diag.level_error.as_set_up.niger.median_m--> m (Niger) and 4.3<!--r:diag.level_error.as_set_up.benue.median_m--> m (Benue)
   above the levels the satellite observed, so the unknown river bed was estimated from the 19 Sep water levels as an
   inverse problem.
 - **Two independent calibrations agree:** the bed fitted to 19 Sep water levels and the discharge and roughness fitted
-  to 13 Oct flood extent score CSI 0.52<!--r:lokoja.bed_inverted.2022-10-13.csi--> and 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi--> at the peak, and 0.48<!--r:lokoja.bed_inverted.2022-10-25.csi--> and 0.47<!--r:lokoja.calibrated_360.2022-10-25.csi--> on the held-out
+  to 13 Oct flood extent score CSI 0.53<!--r:lokoja.bed_inverted.2022-10-13.csi--> and 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi--> at the peak, and 0.48<!--r:lokoja.bed_inverted.2022-10-25.csi--> and 0.47<!--r:lokoja.calibrated_360.2022-10-25.csi--> on the held-out
   25 Oct.
-- **Resolution helps the recession, not the peak:** with the same settings, finer grids drain the floodplains
-  better (6 Nov CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, 0.15<!--r:lokoja.calibrated_180.2022-11-06.csi--> and 0.19<!--r:lokoja.calibrated_90.2022-11-06.csi-->; bias 9.3<!--r:lokoja.calibrated_360.2022-11-06.bias-->, 6.3<!--r:lokoja.calibrated_180.2022-11-06.bias--> and 4.7<!--r:lokoja.calibrated_90.2022-11-06.bias--> at 360<!--r:grid.dx_360-->, 180<!--r:grid.dx_180--> and 90<!--r:grid.dx_90--> m), while the
-  peak CSI stays at 0.51<!--r:lokoja.calibrated_90.2022-10-13.csi--> to 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi-->. The headline stays at 360<!--r:grid.dx_360--> m, where the settings were calibrated, by a rule
-  fixed before the 90<!--r:grid.dx_90--> m run ([docs/decisions.md](docs/decisions.md)).
+- **Resolution helps the recession but not the peak:** with the settings calibrated at 360<!--r:grid.dx_360--> m, finer grids
+  drain the floodplains better (6 Nov CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, 0.15<!--r:lokoja.calibrated_180.2022-11-06.csi--> and 0.17<!--r:lokoja.calibrated_90.2022-11-06.csi-->; bias 9.2<!--r:lokoja.calibrated_360.2022-11-06.bias-->, 6.2<!--r:lokoja.calibrated_180.2022-11-06.bias--> and 4.3<!--r:lokoja.calibrated_90.2022-11-06.bias--> at 360<!--r:grid.dx_360-->, 180<!--r:grid.dx_180--> and 90<!--r:grid.dx_90--> m),
+  but they also flood less at the peak (bias 1.5<!--r:lokoja.calibrated_360.2022-10-13.bias-->, 1.4<!--r:lokoja.calibrated_180.2022-10-13.bias--> and 1.1<!--r:lokoja.calibrated_90.2022-10-13.bias--> on 13 Oct). At 90<!--r:grid.dx_90--> m the misses outweigh the
+  gain: the model finds only 69<!--r:lokoja.calibrated_90.2022-10-13.hit_rate_pct--> % of the observed flood and the peak CSI falls from 0.52<!--r:lokoja.calibrated_360.2022-10-13.csi--> to 0.49<!--r:lokoja.calibrated_90.2022-10-13.csi-->.
+  Settings calibrated on one grid do not carry over unchanged to another. The headline stays at 360<!--r:grid.dx_360--> m, where
+  the settings were calibrated, by a rule fixed before the 90<!--r:grid.dx_90--> m run ([docs/decisions.md](docs/decisions.md)).
 - **Equifinality, made visible:** across 15<!--r:calibration.runs--> discharge and roughness settings the peak CSI only ranges from
-  0.47<!--r:calibration.peak_csi_min--> to 0.52<!--r:calibration.peak_csi_max--> ([figure](figures/calibration_grid.png)). Flood extent barely constrains these parameters; water levels do.
-- **The over-prediction is structural, not a matter of tuning:** 79<!--r:ensemble.2022-10-13.best_false_alarms_in_always_pct--> % of the calibrated model's false alarms at
-  the peak, and 84<!--r:ensemble.2022-11-06.best_false_alarms_in_always_pct--> % on 6 Nov, are flooded by every one of the 15<!--r:ensemble.runs--> settings, while under 1<!--r:ensemble.2022-10-13.observed_in_never_pct:lt--> % of the
+  0.47<!--r:calibration.peak_csi_min--> to 0.52<!--r:calibration.peak_csi_max--> ([figure](figures/calibration_grid.png)). The two best settings (discharge x0.5<!--r:calibration.q_mult--> with floodplain
+  roughness x1.0<!--r:calibration.fp_mult-->, and x0.6<!--r:calibration.runner_up_q_mult--> with x0.5<!--r:calibration.runner_up_fp_mult-->) differ by less than 0.001<!--r:calibration.top_two_csi_gap:lt--> in CSI, and an update of the
+  global surface-water layer (JRC v1.4 to v1.5), which shapes the river channel and marks the normal water left out
+  of the scores, was enough to swap them. Flood extent barely constrains these parameters; water levels do.
+- **The over-prediction is structural, not a matter of tuning:** 83<!--r:ensemble.2022-10-13.best_false_alarms_in_always_pct--> % of the calibrated model's false alarms at
+  the peak, and 88<!--r:ensemble.2022-11-06.best_false_alarms_in_always_pct--> % on 6 Nov, are flooded by every one of the 15<!--r:ensemble.runs--> settings, while under 1<!--r:ensemble.2022-10-13.observed_in_never_pct:lt--> % of the
   observed flood is missed by all of them (figure below). No discharge or roughness in the range searched removes
   them: the cause lies in what the model leaves out (drainage finer than the grid, infiltration, evaporation) or in
   what the radar cannot see.
-- **The prime suspect is the inflow:** with a plausible river bed, the observed levels need 46<!--r:diag.matching_q_pct_burn6-->-70<!--r:diag.matching_q_pct_burn10--> % of the
+- **What the errors mean for people:** about 22,000<!--r:exposure.2022-10-13.observed:about--> people (WorldPop 2020 estimates) live where the radar saw
+  flood water on 13 Oct, out of about 680,000<!--r:exposure.population_domain:about--> in the model domain. The calibrated model's flood holds
+  2.4<!--r:exposure.2022-10-13.model_over_observed--> times as many at the peak and 9.6<!--r:exposure.2022-11-06.model_over_observed--> times as many on 6 Nov. Radar misses water among buildings, so the
+  observed figure is a lower bound, and living where the water was is not the same as being displaced or harmed.
+  Still, used for warnings, this model would overstate who is affected, most of all as the water falls.
+- **The prime suspect is the inflow:** with a plausible river bed, the observed levels need 45<!--r:diag.matching_q_pct_burn6-->-68<!--r:diag.matching_q_pct_burn10--> % of the
   GEOGloWS discharge. GloFAS, an independent reanalysis, will test that next.
 
 ![How many of the calibration settings flood each cell](figures/lokoja_ensemble.png)
@@ -85,9 +95,9 @@ What this shows, honestly:
 
 **Performance** (benchmark measured on battery power, which slows this laptop's chip). On a 512<!--r:perf.compare_grid--> x 512<!--r:perf.compare_grid--> test grid,
 Python manages 1.1<!--r:perf.python_mcells--> million cell-updates per second and the C++ core 11.0<!--r:perf.cpp_1_mcells--> on one thread and 50<!--r:perf.cpp_n_mcells--> on 12<!--r:perf.threads--> threads (46<!--r:perf.speedup_n_threads-->x).
-Skipping dry land, which is exact, makes the real Lokoja case another 3.1<!--r:perf.skip_dry_speedup-->x faster. A 72<!--r:lokoja.calibrated_180.days-->-day flood season took
-14<!--r:lokoja.calibrated_180.wall_minutes--> minutes on the 180<!--r:grid.dx_180--> m grid (135,408<!--r:grid.cells_180--> cells, 922,080<!--r:lokoja.calibrated_180.steps--> time steps) and 219<!--r:lokoja.calibrated_90.wall_minutes--> minutes on the 90<!--r:grid.dx_90--> m grid
-(541,632<!--r:grid.cells_90--> cells, 1,757,573<!--r:lokoja.calibrated_90.steps--> time steps). On 1536<!--r:perf.scaling_grid--> x 1536<!--r:perf.scaling_grid--> cells the parallel speed-up levels off near 4<!--r:perf.scaling_max_speedup-->x. This
+Skipping dry land, which is exact, makes the real Lokoja case another 3.1<!--r:perf.skip_dry_speedup-->x faster. On mains power, a 72<!--r:lokoja.calibrated_180.days-->-day flood
+season took 15<!--r:lokoja.calibrated_180.wall_minutes--> minutes on the 180<!--r:grid.dx_180--> m grid (135,408<!--r:grid.cells_180--> cells, 883,133<!--r:lokoja.calibrated_180.steps--> time steps) and 201<!--r:lokoja.calibrated_90.wall_minutes--> minutes on the 90<!--r:grid.dx_90--> m grid
+(541,632<!--r:grid.cells_90--> cells, 1,677,684<!--r:lokoja.calibrated_90.steps--> time steps). On 1536<!--r:perf.scaling_grid--> x 1536<!--r:perf.scaling_grid--> cells the parallel speed-up levels off near 4<!--r:perf.scaling_max_speedup-->x. This
 laptop's 12<!--r:perf.logical_cpus--> threads run on two kinds of core, fast and slow, so dynamic scheduling beats static scheduling (by up to
 31<!--r:perf.dynamic_over_static_max_pct--> %), and the chip lowers its clock when every core is busy.
 
@@ -107,7 +117,7 @@ Windows 11 with Python 3.11+ and Visual Studio 2022 Build Tools (or Linux with G
 To flood your own terrain, start from [examples/quickstart.py](examples/quickstart.py): a few lines from a grid of
 bed elevations to a map of the deepest water, with a check that no water is lost.
 
-The real case downloads about 1.8<!--r:data.raw_gb--> GB of public data (no accounts) to `D:\ambaliya-data` (set `AMBALIYA_DATA` to
+The real case downloads about 1.9<!--r:data.raw_gb--> GB of public data (no accounts) to `D:\ambaliya-data` (set `AMBALIYA_DATA` to
 change it):
 
     .venv\Scripts\python scripts\fetch_static_data.py
@@ -124,8 +134,8 @@ depth (GeoTIFF), the simulated and the satellite-observed flood outlines on each
 latitude) and a map of hits, misses and false alarms. Each file carries the data credits and the licence, and a
 README lists the run's scores.
 
-    .venv\Scripts\python scripts\export_maps.py                                    # calibrated, 360 m grid
-    .venv\Scripts\python scripts\export_maps.py --run calibrated_90m_q0.60_fp0.50  # the 90 m run
+    .venv\Scripts\python scripts\export_maps.py                      # calibrated, 360 m grid
+    .venv\Scripts\python scripts\export_maps.py --run calibrated_90  # the same settings, 90 m grid
 
 These are research outputs from a model with known errors (see Limitations), not flood warnings or official maps.
 
@@ -145,9 +155,9 @@ These are research outputs from a model with known errors (see Limitations), not
 ## Limitations
 
 - **The recession fails.** By 6 Nov the satellite shows the floodplains draining, but the model keeps them wet
-  (calibrated CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, bias 9.3<!--r:lokoja.calibrated_360.2022-11-06.bias-->). Water can leave the model's floodplain only over the land surface; the real
+  (calibrated CSI 0.10<!--r:lokoja.calibrated_360.2022-11-06.csi-->, bias 9.2<!--r:lokoja.calibrated_360.2022-11-06.bias-->). Water can leave the model's floodplain only over the land surface; the real
   floodplain also soaks into the ground, evaporates and drains through creeks narrower than a grid cell. A finer grid
-  helps (CSI 0.19<!--r:lokoja.calibrated_90.2022-11-06.csi--> at 90<!--r:grid.dx_90--> m) but does not fix it.
+  helps (CSI 0.17<!--r:lokoja.calibrated_90.2022-11-06.csi--> at 90<!--r:grid.dx_90--> m) but does not fix it.
 - **Equifinality.** Different parameters fit equally well: 15<!--r:calibration.runs--> discharge and roughness settings all score
   0.47<!--r:calibration.peak_csi_min--> to 0.52<!--r:calibration.peak_csi_max--> at the peak, and a deeper river bed or less water explain the same water levels. The calibrated
   values are one plausible combination, not measurements; only gauged discharge or a surveyed river bed can separate

@@ -1,15 +1,15 @@
 {
  "bed.bias_last_m": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json",
-  "value": 2.891535203139578
+  "value": 2.8316943152394285
  },
  "bed.depth_below_surface_max_m": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json and the bed-inverted run's manifest",
-  "value": 30.571496596741397
+  "value": 29.587925056238245
  },
  "bed.depth_below_surface_median_m": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json and the bed-inverted run's manifest",
-  "value": 23.621496596741395
+  "value": 23.637925056238245
  },
  "bed.iterations": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json",
@@ -21,15 +21,15 @@
  },
  "bed.rmse_first_m": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json",
-  "value": 5.896107467184593
+  "value": 5.616895275247133
  },
  "bed.rmse_last_m": {
   "source": "processed/lokoja/bed_360m_2022-09-19.json",
-  "value": 3.165693098126015
+  "value": 3.1029454743459772
  },
  "calibration.fp_mult": {
   "source": "figures/calibration_grid.json",
-  "value": 0.5
+  "value": 1.0
  },
  "calibration.fp_mult_max": {
   "source": "figures/calibration_grid.json",
@@ -41,15 +41,15 @@
  },
  "calibration.peak_csi_max": {
   "source": "figures/calibration_grid.json",
-  "value": 0.5202326144899443
+  "value": 0.5203252032520326
  },
  "calibration.peak_csi_min": {
   "source": "figures/calibration_grid.json",
-  "value": 0.4670109007458405
+  "value": 0.4669223394055609
  },
  "calibration.q_mult": {
   "source": "figures/calibration_grid.json",
-  "value": 0.6
+  "value": 0.5
  },
  "calibration.q_mult_max": {
   "source": "figures/calibration_grid.json",
@@ -59,9 +59,21 @@
   "source": "figures/calibration_grid.json",
   "value": 0.5
  },
+ "calibration.runner_up_fp_mult": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.5
+ },
+ "calibration.runner_up_q_mult": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.6
+ },
  "calibration.runs": {
   "source": "figures/calibration_grid.json",
   "value": 15
+ },
+ "calibration.top_two_csi_gap": {
+  "source": "figures/calibration_grid.json",
+  "value": 0.0005388473404035476
  },
  "cfl.cfl_1d": {
   "source": "src/ambaliya/constants.py",
@@ -97,151 +109,151 @@
  },
  "data.raw_gb": {
   "source": "raw/ (every downloaded file, measured on disk)",
-  "value": 1.823629258
+  "value": 1.922453109
  },
  "diag.channel_pieces_180m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 70
+  "value": 73
  },
  "diag.channel_pieces_360m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 51
+  "value": 54
  },
  "diag.channel_pieces_90m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 95
+  "value": 105
  },
  "diag.level_error.as_set_up.benue.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 5.843321272519816
+  "value": 5.089341485614526
  },
  "diag.level_error.as_set_up.benue.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 4.169804398860588
+  "value": 4.334908735899759
  },
  "diag.level_error.as_set_up.benue.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 2.881235181796974
+  "value": 2.8679576933993474
  },
  "diag.level_error.as_set_up.main.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 4.5361794740390025
+  "value": 4.625793082397401
  },
  "diag.level_error.as_set_up.main.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 2.366035622434797
+  "value": 2.2051959742404
  },
  "diag.level_error.as_set_up.main.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -2.0720929419673055
+  "value": -2.2093465065825697
  },
  "diag.level_error.as_set_up.niger.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 5.6622103922175455
+  "value": 5.463860183541932
  },
  "diag.level_error.as_set_up.niger.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 4.503420219390108
+  "value": 4.473618008318773
  },
  "diag.level_error.as_set_up.niger.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 3.855777315634505
+  "value": 3.7955466020026876
  },
  "diag.level_error.bed_inverted.benue.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 2.207145865627055
+  "value": 1.825424417326964
  },
  "diag.level_error.bed_inverted.benue.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.8686319509154004
+  "value": 1.025857419799479
  },
  "diag.level_error.bed_inverted.benue.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -0.11296373992308872
+  "value": -0.30356042124379456
  },
  "diag.level_error.bed_inverted.main.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.8280766449430814
+  "value": 1.0776837538858643
  },
  "diag.level_error.bed_inverted.main.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -0.9846699284886178
+  "value": -0.7488725088140171
  },
  "diag.level_error.bed_inverted.main.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -5.456725298969388
+  "value": -5.412493489621582
  },
  "diag.level_error.bed_inverted.niger.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 2.5009801086455212
+  "value": 2.5334169419407644
  },
  "diag.level_error.bed_inverted.niger.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 1.5011873604940078
+  "value": 1.6642343390685816
  },
  "diag.level_error.bed_inverted.niger.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 1.1602711719259702
+  "value": 1.3237287715548334
  },
  "diag.level_error.calibrated.benue.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 1.818416544584025
+  "value": 1.2801031256364297
  },
  "diag.level_error.calibrated.benue.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.6477474568393298
+  "value": 0.5901559158596612
  },
  "diag.level_error.calibrated.benue.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.23603683661264796
+  "value": 0.1600628913058415
  },
  "diag.level_error.calibrated.main.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.45295899216644386
+  "value": 0.04284153668206869
  },
  "diag.level_error.calibrated.main.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -1.9350395958629
+  "value": -2.7450648499229224
  },
  "diag.level_error.calibrated.main.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": -4.890845707622823
+  "value": -5.6964511608947035
  },
  "diag.level_error.calibrated.niger.max_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 2.2086754474300676
+  "value": 2.056535723697543
  },
  "diag.level_error.calibrated.niger.median_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 1.3764826614709023
+  "value": 1.3184981747299958
  },
  "diag.level_error.calibrated.niger.min_m": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 0.831607325363187
+  "value": 0.7143017866282264
  },
  "diag.matching_q_pct_burn10": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 69.94030652634376
+  "value": 67.77386962756134
  },
  "diag.matching_q_pct_burn6": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 46.4858454231036
+  "value": 44.96083218673122
  },
  "diag.observed_flood_km2.2022-09-19": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 187.4592
+  "value": 185.5665
  },
  "diag.observed_flood_km2.2022-10-13": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 330.4818
+  "value": 328.7781
  },
  "diag.observed_flood_km2.2022-10-25": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 276.3099
+  "value": 274.5927
  },
  "diag.observed_flood_km2.2022-11-06": {
   "source": "figures/lokoja_diagnosis.json",
-  "value": 81.9216
+  "value": 79.9407
  },
  "diag.overlap_corrected": {
   "source": "figures/lokoja_diagnosis.json",
@@ -261,11 +273,11 @@
  },
  "ensemble.2022-09-19.always_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 456.06239999999997
+  "value": 455.544
  },
  "ensemble.2022-09-19.best_false_alarms_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 81.97751322751323
+  "value": 86.0248447204969
  },
  "ensemble.2022-09-19.best_misses_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -273,11 +285,11 @@
  },
  "ensemble.2022-09-19.observed_given_all_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 29.553850525717532
+  "value": 29.07539118065434
  },
  "ensemble.2022-09-19.observed_given_half_or_more_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 6.915377616014559
+  "value": 6.953339432753888
  },
  "ensemble.2022-09-19.observed_given_none_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -285,11 +297,11 @@
  },
  "ensemble.2022-09-19.observed_given_under_half_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 2.1439509954058193
+  "value": 2.3255813953488373
  },
  "ensemble.2022-09-19.observed_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 92.03539823008849
+  "value": 91.82389937106919
  },
  "ensemble.2022-09-19.observed_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -297,15 +309,15 @@
  },
  "ensemble.2022-09-19.observed_in_sometimes_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 7.964601769911504
+  "value": 8.176100628930818
  },
  "ensemble.2022-09-19.observed_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 146.44799999999998
+  "value": 144.2448
  },
  "ensemble.2022-09-19.sometimes_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 227.05919999999998
+  "value": 225.2448
  },
  "ensemble.2022-10-13.always_km2": {
   "source": "figures/lokoja_ensemble.json",
@@ -313,103 +325,103 @@
  },
  "ensemble.2022-10-13.best_false_alarms_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 79.15173237753883
+  "value": 82.60061919504643
  },
  "ensemble.2022-10-13.best_misses_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 3.5947712418300655
+  "value": 2.710843373493976
  },
  "ensemble.2022-10-13.observed_given_all_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 59.26836766062097
+  "value": 58.991699969259145
  },
  "ensemble.2022-10-13.observed_given_half_or_more_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 31.591639871382636
+  "value": 32.2554567502021
  },
  "ensemble.2022-10-13.observed_given_none_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 1.5918958031837915
+  "value": 1.3254786450662739
  },
  "ensemble.2022-10-13.observed_given_under_half_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 16.78224687933426
+  "value": 16.34078212290503
  },
  "ensemble.2022-10-13.observed_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 78.59763554830819
+  "value": 78.51882160392799
  },
  "ensemble.2022-10-13.observed_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 0.4484304932735426
+  "value": 0.36824877250409166
  },
  "ensemble.2022-10-13.observed_in_sometimes_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 20.953933958418265
+  "value": 21.112929623567922
  },
  "ensemble.2022-10-13.observed_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 317.9088
+  "value": 316.7424
  },
  "ensemble.2022-10-13.sometimes_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 254.664
+  "value": 253.10879999999997
  },
  "ensemble.2022-10-25.always_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 375.58079999999995
+  "value": 375.7104
  },
  "ensemble.2022-10-25.best_false_alarms_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 75.68936409679235
+  "value": 80.82437275985663
  },
  "ensemble.2022-10-25.best_misses_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 4.62962962962963
+  "value": 2.6515151515151514
  },
  "ensemble.2022-10-25.observed_given_all_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 53.58868184955141
+  "value": 53.328734046222834
  },
  "ensemble.2022-10-25.observed_given_half_or_more_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 22.024623803009575
+  "value": 22.406639004149376
  },
  "ensemble.2022-10-25.observed_given_none_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 1.1918951132300357
+  "value": 0.8464328899637243
  },
  "ensemble.2022-10-25.observed_given_under_half_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 10.985915492957746
+  "value": 10.93969144460028
  },
  "ensemble.2022-10-25.observed_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 79.11360163015792
+  "value": 79.07928388746804
  },
  "ensemble.2022-10-25.observed_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 0.5094243504839532
+  "value": 0.35805626598465473
  },
  "ensemble.2022-10-25.observed_in_sometimes_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 20.376974019358126
+  "value": 20.562659846547316
  },
  "ensemble.2022-10-25.observed_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 254.4048
+  "value": 253.368
  },
  "ensemble.2022-10-25.sometimes_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 281.4912
+  "value": 279.8064
  },
  "ensemble.2022-11-06.always_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 343.1808
+  "value": 345.6432
  },
  "ensemble.2022-11-06.best_false_alarms_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 83.75269590222861
+  "value": 88.32335329341318
  },
  "ensemble.2022-11-06.best_misses_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -417,11 +429,11 @@
  },
  "ensemble.2022-11-06.observed_given_all_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 12.009063444108762
+  "value": 11.51106111736033
  },
  "ensemble.2022-11-06.observed_given_half_or_more_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 1.2173913043478262
+  "value": 1.1764705882352942
  },
  "ensemble.2022-11-06.observed_given_none_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -429,11 +441,11 @@
  },
  "ensemble.2022-11-06.observed_given_under_half_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 0.2819548872180451
+  "value": 0.2803738317757009
  },
  "ensemble.2022-11-06.observed_in_always_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 94.92537313432835
+  "value": 95.04643962848297
  },
  "ensemble.2022-11-06.observed_in_never_pct": {
   "source": "figures/lokoja_ensemble.json",
@@ -441,19 +453,91 @@
  },
  "ensemble.2022-11-06.observed_in_sometimes_pct": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 5.074626865671642
+  "value": 4.953560371517028
  },
  "ensemble.2022-11-06.observed_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 43.416
+  "value": 41.8608
  },
  "ensemble.2022-11-06.sometimes_km2": {
   "source": "figures/lokoja_ensemble.json",
-  "value": 286.9344
+  "value": 281.88
  },
  "ensemble.runs": {
   "source": "figures/lokoja_ensemble.json",
   "value": 15
+ },
+ "exposure.2022-09-19.calibrated_360": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 55176.011248833645
+ },
+ "exposure.2022-09-19.calibrated_90": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 53804.782119236654
+ },
+ "exposure.2022-09-19.model_over_observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 5.442968129481045
+ },
+ "exposure.2022-09-19.observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 10137.118192917722
+ },
+ "exposure.2022-10-13.calibrated_360": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 52511.09009639999
+ },
+ "exposure.2022-10-13.calibrated_90": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 49252.633402484826
+ },
+ "exposure.2022-10-13.model_over_observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 2.409976416238965
+ },
+ "exposure.2022-10-13.observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 21789.047288001828
+ },
+ "exposure.2022-10-25.calibrated_360": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 46705.987022625486
+ },
+ "exposure.2022-10-25.calibrated_90": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 44782.380827472225
+ },
+ "exposure.2022-10-25.model_over_observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 2.696317313040293
+ },
+ "exposure.2022-10-25.observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 17322.140386348336
+ },
+ "exposure.2022-11-06.calibrated_360": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 42190.62255800821
+ },
+ "exposure.2022-11-06.calibrated_90": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 43444.387853384294
+ },
+ "exposure.2022-11-06.model_over_observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 9.577163125182
+ },
+ "exposure.2022-11-06.observed": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 4405.336111178167
+ },
+ "exposure.population_domain": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 679529.5792176723
+ },
+ "exposure.population_floodable_zone": {
+  "source": "figures/lokoja_exposure.json",
+  "value": 184002.63502519688
  },
  "grid.cells_180": {
   "source": "src/ambaliya/lokoja.py",
@@ -481,15 +565,15 @@
  },
  "lokoja.as_set_up.2022-09-19.bias": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 4.5
+  "value": 4.560646900269542
  },
  "lokoja.as_set_up.2022-09-19.csi": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.2222222222222222
+  "value": 0.21926713947990545
  },
  "lokoja.as_set_up.2022-09-19.false_alarm_ratio": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.7777777777777778
+  "value": 0.7807328605200946
  },
  "lokoja.as_set_up.2022-09-19.hit_rate": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
@@ -501,63 +585,63 @@
  },
  "lokoja.as_set_up.2022-10-13.bias": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 2.030982470444354
+  "value": 2.033960720130933
  },
  "lokoja.as_set_up.2022-10-13.csi": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.48492111044537645
+  "value": 0.485674213584452
  },
  "lokoja.as_set_up.2022-10-13.false_alarm_ratio": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.5126455238859896
+  "value": 0.512371756185878
  },
  "lokoja.as_set_up.2022-10-13.hit_rate": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9898083978801467
+  "value": 0.9918166939443536
  },
  "lokoja.as_set_up.2022-10-13.hit_rate_pct": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 98.98083978801468
+  "value": 99.18166939443536
  },
  "lokoja.as_set_up.2022-10-25.bias": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 2.45746306673459
+  "value": 2.4634271099744245
  },
  "lokoja.as_set_up.2022-10-25.csi": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.40111478117258464
+  "value": 0.40041365046535676
  },
  "lokoja.as_set_up.2022-10-25.false_alarm_ratio": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.5972222222222222
+  "value": 0.5980066445182725
  },
  "lokoja.as_set_up.2022-10-25.hit_rate": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9898115129903209
+  "value": 0.9902813299232737
  },
  "lokoja.as_set_up.2022-10-25.hit_rate_pct": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 98.98115129903209
+  "value": 99.02813299232737
  },
  "lokoja.as_set_up.2022-11-06.bias": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 13.701492537313433
+  "value": 14.1671826625387
  },
  "lokoja.as_set_up.2022-11-06.csi": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.07275103463297757
+  "value": 0.07035175879396985
  },
  "lokoja.as_set_up.2022-11-06.false_alarm_ratio": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9272331154684096
+  "value": 0.9296328671328671
  },
  "lokoja.as_set_up.2022-11-06.hit_rate": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9970149253731343
+  "value": 0.9969040247678018
  },
  "lokoja.as_set_up.2022-11-06.hit_rate_pct": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 99.70149253731343
+  "value": 99.69040247678018
  },
  "lokoja.as_set_up.days": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
@@ -565,91 +649,91 @@
  },
  "lokoja.as_set_up.steps": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 532478
+  "value": 532608
  },
  "lokoja.as_set_up.wall_minutes": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 6.914070936666879
+  "value": 15.706403861666331
  },
  "lokoja.bed_inverted.2022-09-19.bias": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 3.7893805309734514
+  "value": 3.8966756513926324
  },
  "lokoja.bed_inverted.2022-09-19.csi": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.25597586446971454
+  "value": 0.25
  },
  "lokoja.bed_inverted.2022-09-19.false_alarm_ratio": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.7424100887435777
+  "value": 0.7486741987548997
  },
  "lokoja.bed_inverted.2022-09-19.hit_rate": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.9761061946902655
+  "value": 0.9793351302785265
  },
  "lokoja.bed_inverted.2022-09-19.hit_rate_pct": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 97.61061946902655
+  "value": 97.93351302785265
  },
  "lokoja.bed_inverted.2022-10-13.bias": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 1.6143497757847534
+  "value": 1.6530278232405893
  },
  "lokoja.bed_inverted.2022-10-13.csi": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.5243641549797956
+  "value": 0.5263653483992468
  },
  "lokoja.bed_inverted.2022-10-13.false_alarm_ratio": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.44292929292929295
+  "value": 0.44653465346534654
  },
  "lokoja.bed_inverted.2022-10-13.hit_rate": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.89930697105585
+  "value": 0.9148936170212766
  },
  "lokoja.bed_inverted.2022-10-13.hit_rate_pct": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 89.930697105585
+  "value": 91.48936170212765
  },
  "lokoja.bed_inverted.2022-10-25.bias": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 1.5430463576158941
+  "value": 1.6639386189258312
  },
  "lokoja.bed_inverted.2022-10-25.csi": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.47954949614700654
+  "value": 0.4774468085106383
  },
  "lokoja.bed_inverted.2022-10-25.false_alarm_ratio": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.46583030703202377
+  "value": 0.48263141715339686
  },
  "lokoja.bed_inverted.2022-10-25.hit_rate": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.8242485990830362
+  "value": 0.8608695652173913
  },
  "lokoja.bed_inverted.2022-10-25.hit_rate_pct": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 82.42485990830362
+  "value": 86.08695652173914
  },
  "lokoja.bed_inverted.2022-11-06.bias": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 6.486567164179104
+  "value": 7.089783281733746
  },
  "lokoja.bed_inverted.2022-11-06.csi": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.12264995523724262
+  "value": 0.11857876712328767
  },
  "lokoja.bed_inverted.2022-11-06.false_alarm_ratio": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.8739070409572021
+  "value": 0.8790393013100437
  },
  "lokoja.bed_inverted.2022-11-06.hit_rate": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 0.817910447761194
+  "value": 0.8575851393188855
  },
  "lokoja.bed_inverted.2022-11-06.hit_rate_pct": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 81.7910447761194
+  "value": 85.75851393188854
  },
  "lokoja.bed_inverted.days": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
@@ -657,291 +741,291 @@
  },
  "lokoja.bed_inverted.steps": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 732078
+  "value": 730744
  },
  "lokoja.bed_inverted.wall_minutes": {
   "source": "runs/lokoja_360m_fabdem_nc0.030_fp1.00_bedcal/manifest.json",
-  "value": 6.184115399999428
+  "value": 12.17511259333308
  },
  "lokoja.burn_depth_m": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",
-  "value": 4.221496596741397
+  "value": 4.207925056238246
  },
  "lokoja.calibrated_180.2022-09-19.bias": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 2.969461305007587
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 2.8813233314098867
  },
  "lokoja.calibrated_180.2022-09-19.csi": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.3180701643887384
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.31656553793958375
  },
  "lokoja.calibrated_180.2022-09-19.false_alarm_ratio": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.6774193548387096
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.6761014686248331
  },
  "lokoja.calibrated_180.2022-09-19.hit_rate": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.9578907435508346
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.9332563954606655
  },
  "lokoja.calibrated_180.2022-09-19.hit_rate_pct": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 95.78907435508346
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 93.32563954606655
  },
  "lokoja.calibrated_180.2022-10-13.bias": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 1.4459071562902108
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 1.4148406374501992
  },
  "lokoja.calibrated_180.2022-10-13.csi": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.519928650510518
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.5137987012987013
  },
  "lokoja.calibrated_180.2022-10-13.false_alarm_ratio": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.4213444687842278
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.42069693769799366
  },
  "lokoja.calibrated_180.2022-10-13.hit_rate": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.8366821736117985
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.8196215139442231
  },
  "lokoja.calibrated_180.2022-10-13.hit_rate_pct": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 83.66821736117986
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 81.9621513944223
  },
  "lokoja.calibrated_180.2022-10-25.bias": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 1.6223835450695705
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 1.5603217158176943
  },
  "lokoja.calibrated_180.2022-10-25.csi": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.48228696484749006
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.4789525552583416
  },
  "lokoja.calibrated_180.2022-10-25.false_alarm_ratio": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.4740845700648818
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.46860356138706655
  },
  "lokoja.calibrated_180.2022-10-25.hit_rate": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.8532365396249244
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.8291494028759444
  },
  "lokoja.calibrated_180.2022-10-25.hit_rate_pct": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 85.32365396249244
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 82.91494028759445
  },
  "lokoja.calibrated_180.2022-11-06.bias": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 6.321006676938881
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 6.228480340063762
  },
  "lokoja.calibrated_180.2022-11-06.csi": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.1492380875594614
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.14821066846725187
  },
  "lokoja.calibrated_180.2022-11-06.false_alarm_ratio": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.8495977898756805
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.8501962122504692
  },
  "lokoja.calibrated_180.2022-11-06.hit_rate": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 0.9506933744221879
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 0.9330499468650372
  },
  "lokoja.calibrated_180.2022-11-06.hit_rate_pct": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 95.0693374422188
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 93.30499468650372
  },
  "lokoja.calibrated_180.days": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
   "value": 72.0
  },
  "lokoja.calibrated_180.steps": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 922080
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 883133
  },
  "lokoja.calibrated_180.wall_minutes": {
-  "source": "runs/calibrated_180m_q0.60_fp0.50/manifest.json",
-  "value": 13.578887584999514
+  "source": "runs/calibrated_180m_q0.50_fp1.00/manifest.json",
+  "value": 15.102721791665923
  },
  "lokoja.calibrated_360.2022-09-19.bias": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 3.6424778761061947
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 3.5489667565139262
  },
  "lokoja.calibrated_360.2022-09-19.csi": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.2628791526239769
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.26227873348292197
  },
  "lokoja.calibrated_360.2022-09-19.false_alarm_ratio": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.7346938775510204
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.7336708860759493
  },
  "lokoja.calibrated_360.2022-09-19.hit_rate": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.9663716814159292
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.945193171608266
  },
  "lokoja.calibrated_360.2022-09-19.hit_rate_pct": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 96.63716814159292
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 94.5193171608266
  },
  "lokoja.calibrated_360.2022-10-13.bias": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 1.5576844679983692
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 1.5249590834697218
  },
  "lokoja.calibrated_360.2022-10-13.csi": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.5202326144899443
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.5203252032520326
  },
  "lokoja.calibrated_360.2022-10-13.false_alarm_ratio": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.43810520806071707
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.43332438958948216
  },
  "lokoja.calibrated_360.2022-10-13.hit_rate": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.8752547900529963
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.8641571194762684
  },
  "lokoja.calibrated_360.2022-10-13.hit_rate_pct": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 87.52547900529963
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 86.41571194762683
  },
  "lokoja.calibrated_360.2022-10-25.bias": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 1.795211411105451
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 1.721227621483376
  },
  "lokoja.calibrated_360.2022-10-25.csi": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.46711229946524063
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.46596858638743455
  },
  "lokoja.calibrated_360.2022-10-25.false_alarm_ratio": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.5042565266742338
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.4974739970282318
  },
  "lokoja.calibrated_360.2022-10-25.hit_rate": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.8899643402954661
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.8649616368286445
  },
  "lokoja.calibrated_360.2022-10-25.hit_rate_pct": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 88.9964340295466
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 86.49616368286445
  },
  "lokoja.calibrated_360.2022-11-06.bias": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 9.277611940298508
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 9.238390092879257
  },
  "lokoja.calibrated_360.2022-11-06.csi": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.10458774462624318
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.10417362270450752
  },
  "lokoja.calibrated_360.2022-11-06.false_alarm_ratio": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.8951093951093951
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.8954423592493298
  },
  "lokoja.calibrated_360.2022-11-06.hit_rate": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 0.9731343283582089
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 0.9659442724458205
  },
  "lokoja.calibrated_360.2022-11-06.hit_rate_pct": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 97.31343283582089
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 96.59442724458205
  },
  "lokoja.calibrated_360.days": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
   "value": 72.0
  },
  "lokoja.calibrated_360.steps": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 456322
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 436466
  },
  "lokoja.calibrated_360.wall_minutes": {
-  "source": "runs/grid_360m_q0.60_fp0.50/manifest.json",
-  "value": 17.89055975166654
+  "source": "runs/grid_360m_q0.50_fp1.00/manifest.json",
+  "value": 20.279378773332187
  },
  "lokoja.calibrated_90.2022-09-19.bias": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 2.47080551846907
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 2.181924565667477
  },
  "lokoja.calibrated_90.2022-09-19.csi": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.3470533370181014
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.3547966731823234
  },
  "lokoja.calibrated_90.2022-09-19.false_alarm_ratio": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.638087861813073
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.6180948058913321
  },
  "lokoja.calibrated_90.2022-09-19.hit_rate": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.8942145082331998
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.8332883247817086
  },
  "lokoja.calibrated_90.2022-09-19.hit_rate_pct": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 89.42145082331999
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 83.32883247817085
  },
  "lokoja.calibrated_90.2022-10-13.bias": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 1.2744139185137857
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 1.116710744210188
  },
  "lokoja.calibrated_90.2022-10-13.csi": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.5130288367226836
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.48714119506138537
  },
  "lokoja.calibrated_90.2022-10-13.false_alarm_ratio": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.3948631919939839
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.37909740820256305
  },
  "lokoja.calibrated_90.2022-10-13.hit_rate": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.7711947707278715
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.6933685953681504
  },
  "lokoja.calibrated_90.2022-10-13.hit_rate_pct": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 77.11947707278715
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 69.33685953681504
  },
  "lokoja.calibrated_90.2022-10-25.bias": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 1.3822953155613609
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 1.2323815219016296
  },
  "lokoja.calibrated_90.2022-10-25.csi": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.48746084409927526
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.4589545676599902
  },
  "lokoja.calibrated_90.2022-10-25.false_alarm_ratio": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.435207456404089
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.43016231166751584
  },
  "lokoja.calibrated_90.2022-10-25.hit_rate": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.7807100872766134
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.7022574375840933
  },
  "lokoja.calibrated_90.2022-10-25.hit_rate_pct": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 78.07100872766134
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 70.22574375840934
  },
  "lokoja.calibrated_90.2022-11-06.bias": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 4.695333548873801
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 4.278891966759002
  },
  "lokoja.calibrated_90.2022-11-06.csi": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.1860804381003681
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.16818282127356987
  },
  "lokoja.calibrated_90.2022-11-06.false_alarm_ratio": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.8096997796547926
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.8223839241784706
  },
  "lokoja.calibrated_90.2022-11-06.hit_rate": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 0.8935230089449294
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 0.76
  },
  "lokoja.calibrated_90.2022-11-06.hit_rate_pct": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 89.35230089449294
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 76.0
  },
  "lokoja.calibrated_90.days": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
   "value": 72.0
  },
  "lokoja.calibrated_90.steps": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 1757573
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 1677684
  },
  "lokoja.calibrated_90.wall_minutes": {
-  "source": "runs/calibrated_90m_q0.60_fp0.50/manifest.json",
-  "value": 218.56724891499908
+  "source": "runs/calibrated_90m_q0.50_fp1.00/manifest.json",
+  "value": 201.33114891500057
  },
  "lokoja.channel_min_width_km": {
   "source": "src/ambaliya/lokoja.py",
@@ -949,15 +1033,15 @@
  },
  "lokoja.glo30.2022-09-19.bias": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 4.4663716814159296
+  "value": 4.521114106019766
  },
  "lokoja.glo30.2022-09-19.csi": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.22389538339607687
+  "value": 0.2211844197138315
  },
  "lokoja.glo30.2022-09-19.false_alarm_ratio": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.7761046166039232
+  "value": 0.7788155802861685
  },
  "lokoja.glo30.2022-09-19.hit_rate": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
@@ -969,63 +1053,63 @@
  },
  "lokoja.glo30.2022-10-13.bias": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 2.0183448838157356
+  "value": 2.023731587561375
  },
  "lokoja.glo30.2022-10-13.csi": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.4873443149859381
+  "value": 0.48752012882447665
  },
  "lokoja.glo30.2022-10-13.false_alarm_ratio": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.5099979802060189
+  "value": 0.5103113627173473
  },
  "lokoja.glo30.2022-10-13.hit_rate": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9889930697105584
+  "value": 0.9909983633387889
  },
  "lokoja.glo30.2022-10-13.hit_rate_pct": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 98.89930697105585
+  "value": 99.09983633387888
  },
  "lokoja.glo30.2022-10-25.bias": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 2.4365766683647476
+  "value": 2.4445012787723783
  },
  "lokoja.glo30.2022-10-25.csi": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.4036620890553475
+  "value": 0.4037940379403794
  },
  "lokoja.glo30.2022-10-25.false_alarm_ratio": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.5943968220781936
+  "value": 0.5946850805607867
  },
  "lokoja.glo30.2022-10-25.hit_rate": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9882832399388691
+  "value": 0.9907928388746803
  },
  "lokoja.glo30.2022-10-25.hit_rate_pct": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 98.82832399388691
+  "value": 99.07928388746802
  },
  "lokoja.glo30.2022-11-06.bias": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 13.552238805970148
+  "value": 14.006191950464396
  },
  "lokoja.glo30.2022-11-06.csi": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.07355208103941863
+  "value": 0.07092355280600972
  },
  "lokoja.glo30.2022-11-06.false_alarm_ratio": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.926431718061674
+  "value": 0.9290450928381963
  },
  "lokoja.glo30.2022-11-06.hit_rate": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 0.9970149253731343
+  "value": 0.9938080495356038
  },
  "lokoja.glo30.2022-11-06.hit_rate_pct": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 99.70149253731343
+  "value": 99.38080495356037
  },
  "lokoja.glo30.days": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
@@ -1033,11 +1117,11 @@
  },
  "lokoja.glo30.steps": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 532822
+  "value": 532987
  },
  "lokoja.glo30.wall_minutes": {
   "source": "runs/dem_glo30_360m_q1.00_fp1.00/manifest.json",
-  "value": 15.930184258333368
+  "value": 9.257308926668095
  },
  "lokoja.n_channel": {
   "source": "runs/grid_360m_q1.00_fp1.00/manifest.json",

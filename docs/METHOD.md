@@ -93,50 +93,61 @@ numbers come from `figures/results.json`; `scripts/benchmark.py` now records the
    where it thinned to the one-cell path a diagonal river became a staircase with turning losses. Fixed by the
    connected, minimum-width channel network.
 8. **The river bed as an inverse problem** (`src/ambaliya/calibrate.py`): adjusting each 5 km reach's bed to the
-   19 Sep waterline reduced level errors from RMSE 5.9 m to 3.2 m in 6 iterations (still a 2.9 m bias) and improved CSI on the
-   held-out dates against the run as set up (13 Oct 0.48 -> 0.52, 25 Oct 0.40 -> 0.48), but needed beds a median
-   24 m (up to 31 m) below the low-water surface: implausible.
-9. **Discharge is the prime suspect:** with a plausible channel, the observed levels are matched by 46-70 % of the
+   19 Sep waterline reduced level errors from RMSE 5.6 m to 3.1 m in 6 iterations (still a 2.8 m bias) and improved CSI on the
+   held-out dates against the run as set up (13 Oct 0.49 -> 0.53, 25 Oct 0.40 -> 0.48), but needed beds a median
+   24 m (up to 30 m) below the low-water surface: implausible.
+9. **Discharge is the prime suspect:** with a plausible channel, the observed levels are matched by 45-68 % of the
    GEOGloWS discharge (channel burned 6 m and 10 m deep). GloFAS, an independent reanalysis, will test this. The remaining model weakness is excess
    head loss where the river leaves the 20 km-wide confluence basin for the 4 km valley below Lokoja.
 
 10. **Grid-search calibration** (`scripts/lokoja_calibrate_grid.py`): discharge multiplier {0.5, 0.6, 0.7, 0.85, 1}
     x floodplain roughness multiplier {0.5, 1, 2}, 15 full seasons at 360 m, chosen on the 13 Oct CSI. Best:
-    discharge x0.6, floodplain n x0.5: CSI 0.52 on 13 Oct; validation 0.47 on 25 Oct and 0.10 on 6 Nov
-    (uncalibrated: 0.48, 0.40, 0.07). The peak CSI only ranges from 0.47 to 0.52 across all 15 settings
-    (equifinality: extent barely constrains these parameters; levels do). The optimum lies at the edge of the
-    roughness range searched, and differences of a few hundredths are comparable to the observation's own
-    uncertainty, so the "best" setting should not be over-interpreted.
+    discharge x0.5, floodplain n x1: CSI 0.52 on 13 Oct; validation 0.47 on 25 Oct and 0.10 on 6 Nov
+    (uncalibrated: 0.49, 0.40, 0.07). The peak CSI only ranges from 0.47 to 0.52 across all 15 settings
+    (equifinality: extent barely constrains these parameters; levels do). The good settings lie on a ridge where
+    less water and rougher floodplains trade off: the best discharge for floodplain n x0.5, x1 and x2 is x0.6, x0.5
+    and x0.5. The "best" setting should not be over-interpreted: it lies at the edge of the discharge range searched,
+    the runner-up (x0.6, x0.5) is 0.0005 behind, and with the JRC v1.4 water layer (used until 21 Nov) the order of
+    the two was reversed (0.5202 against 0.5195). Differences of a few hundredths are comparable to the
+    observation's own uncertainty.
 11. **Two independent calibrations agree:** the bed fitted to the 19 Sep levels and the multipliers fitted to the
-    13 Oct extent give the same peak CSI (0.52) and similar held-out scores (0.47-0.48 on 25 Oct). Both bring the 13 Oct
-    water levels within 1-2 m of the observed ones above the confluence, and both overshoot (2-4 m too low) in the
-    20 km above the outlet: the remaining structural error is the head loss through the contraction below Lokoja.
-12. **What the model gets wrong:** it floods too much at every setting (bias 1.5-2 at the peak), the false alarms
+    13 Oct extent give similar peak CSI (0.53 and 0.52) and held-out scores (0.48 and 0.47 on 25 Oct). Both bring
+    the median 13 Oct level error above the confluence under 2 m (Niger +1.7 and +1.3 m, Benue +1.0 and +0.6 m;
+    worst reach +2.5 m), and both sit too low on the river below the confluence (median -0.7 and -2.7 m, worst -5.4
+    and -5.7 m): the remaining structural error is the head loss through the contraction below Lokoja.
+12. **What the model gets wrong:** it floods too much at every setting (bias 1.3-2.1 at the peak), the false alarms
     sitting in the broad backswamp between the rivers, and it fails on the recession (CSI ~0.1 on 6 Nov): the
     floodplains drain far more slowly than observed. Likely causes: no infiltration or evaporation, drainage creeks
     too small for the grid, the river levels held up at the contraction, and possibly flooding under vegetation that
     the radar cannot see (which would make part of the "false alarms" real).
 13. **DEM:** GLO-30 instead of FABDEM changes the scores by at most 0.01; the two DEMs differ by less than 0.5 m on
     this savanna floodplain.
-14. **Resolution:** the calibrated settings on a 180 m grid keep the peak CSI (0.52) and improve the other dates
-    (19 Sep 0.32, 25 Oct 0.48, 6 Nov 0.15, bias 6.3 instead of 9.3): finer grids drain the floodplain better.
-    At 90 m (219 min): 19 Sep 0.35, 13 Oct 0.51, 25 Oct 0.49, 6 Nov 0.19 (bias 4.7). The recession improves
-    steadily with resolution; the peak does not. By the rule fixed before the run (docs/decisions.md, 16 Nov), 360 m
-    stays the headline: neither finer grid scored at least as well on 13 Oct (180 m short by 0.0003, 90 m by 0.007).
+14. **Resolution:** the calibrated settings on a 180 m grid score 0.51 at the peak (360 m: 0.52) and improve the
+    other dates (19 Sep 0.32, 25 Oct 0.48, 6 Nov 0.15, bias 6.2 instead of 9.2): finer grids drain the floodplain
+    better. At 90 m (201 min): 19 Sep 0.35, 13 Oct 0.49, 25 Oct 0.46, 6 Nov 0.17 (bias 4.3). The recession improves
+    steadily with resolution, but the finer grids also flood less at the peak (bias 1.5, 1.4 and 1.1 on 13 Oct), and
+    at 90 m the misses dominate (hit rate 69 % against 86 % at 360 m): the multipliers, calibrated at 360 m, do not
+    carry over unchanged. Under JRC v1.4 the runner-up setting (x0.6, x0.5) held the 90 m peak at 0.51 (hit rate
+    77 %); the masks of the two layers differ far less than that (the uncalibrated 360 m scores moved by at most
+    0.003), so the two settings that tie at 360 m probably part at 90 m. Confirming this needs the runner-up rerun at
+    90 m (3.5 hours). By the rule fixed before the run (docs/decisions.md, 16 Nov), 360 m stays the headline:
+    neither finer grid scored at least as well on 13 Oct (180 m short by 0.007, 90 m by 0.033).
 
 15. **Parameter uncertainty** (`scripts/lokoja_ensemble.py`): counting, per cell, how many of the 15 grid settings
-    flood it. At the peak, 79 % of the selected setting's false alarms are flooded by all 15 (84 % on 6 Nov), and
-    only 0.45 % of the observed flood by none: the over-prediction and the recession failure are structural, not a
+    flood it. At the peak, 83 % of the selected setting's false alarms are flooded by all 15 (88 % on 6 Nov), and
+    only 0.37 % of the observed flood by none: the over-prediction and the recession failure are structural, not a
     matter of tuning discharge or roughness. The count is informative but not a calibrated probability: of the cells
     all 15 settings flood at the peak, 59 % were observed flooded (12 % on 6 Nov).
 
 ## 8. Known limitations
 
-- The recession fails: by 6 Nov the model keeps the floodplains wet (calibrated CSI 0.10, bias 9.3; 180 m: 0.15,
-  6.3). Likely causes in section 7, item 12.
-- Equifinality: the 15 calibration settings span only 0.47-0.52 CSI at the peak, and a deeper bed or less water
-  explain the same levels. The calibrated values are one plausible combination, not measurements; gauged discharge
-  or a surveyed bed would separate them.
+- The recession fails: by 6 Nov the model keeps the floodplains wet (calibrated CSI 0.10, bias 9.2; 180 m: 0.15,
+  6.2). Likely causes in section 7, item 12.
+- Equifinality: the 15 calibration settings span only 0.47-0.52 CSI at the peak, the best two swap places when the
+  water layer is updated, and a deeper bed or less water explain the same levels. The calibrated values are one
+  plausible combination, not measurements; gauged discharge or a surveyed bed would separate them.
+- Settings calibrated at 360 m do not carry over unchanged to 90 m (section 7, item 14); each grid needs its own
+  calibration.
 - One event: a single flood at one confluence, four images; each calibration used one of them, so 25 Oct and 6 Nov
   are the only held-out tests. Skill in other years or on other rivers is unknown.
 - No rain falls on the domain; the floods enter only through the two inflow boundaries.

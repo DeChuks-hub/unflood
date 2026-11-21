@@ -1,7 +1,10 @@
 """Export a Lokoja run as GIS files anyone can open in QGIS or any other GIS.
 
     .venv/Scripts/python scripts/export_maps.py                     # the calibrated 360 m run
-    .venv/Scripts/python scripts/export_maps.py --run calibrated_90m_q0.60_fp0.50
+    .venv/Scripts/python scripts/export_maps.py --run calibrated_90   # the same settings at 90 m
+
+--run takes a run folder under runs/ or one of calibrated_360, calibrated_180 and calibrated_90,
+which name the grid search's best setting (figures/calibration_grid.json) on that grid.
 
 Writes <data>/exports/<run>/ (outputs never go in git):
 
@@ -32,9 +35,10 @@ ROOT = Path(__file__).resolve().parents[1]
 NOT_SCORED, PERMANENT = 255, 4
 
 
-def default_run() -> str:
-    grid = json.loads((ROOT / "figures" / "calibration_grid.json").read_text(encoding="utf-8"))
-    return grid["best"]["run"]
+def resolve_run(name: str | None) -> str:
+    """A run folder name; the calibrated_* labels and None (calibrated_360) are looked up."""
+    runs = lokoja.calibrated_runs(ROOT / "figures" / "calibration_grid.json")
+    return runs.get(name or "calibrated_360", name)
 
 
 def feature_collection(geometries: list[dict], **properties) -> dict:
@@ -48,9 +52,13 @@ def feature_collection(geometries: list[dict], **properties) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--run", default=None, help="run folder under runs/ (default: calibrated 360 m)")
+    p.add_argument(
+        "--run",
+        default=None,
+        help="run folder under runs/, or calibrated_360 (default), calibrated_180 or calibrated_90",
+    )
     a = p.parse_args(argv)
-    run = a.run or default_run()
+    run = resolve_run(a.run)
     man = json.loads((runs_dir() / run / "manifest.json").read_text(encoding="utf-8"))
     dx = float(man["parameters"]["dx"])
     grid = lokoja.grid(dx)

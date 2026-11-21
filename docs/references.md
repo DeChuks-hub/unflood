@@ -1,7 +1,8 @@
 # References: verification record
 
 Each reference in report/report.html was checked against the publisher's or an authoritative record on
-16 Nov 2026. Crossref and DataCite hold the publishers' own metadata; for books, the publisher's catalogue.
+16 Nov 2026, except Bondarenko et al. (2020), checked with the data citations below (19-21 Nov). Crossref and DataCite
+hold the publishers' own metadata; for books, the publisher's catalogue.
 
 | Reference (as cited) | Checked against | Status |
 |---|---|---|
