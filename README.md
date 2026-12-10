@@ -172,6 +172,15 @@ These are research outputs from a model with known errors (see Limitations), not
 
 More detail: [docs/METHOD.md](docs/METHOD.md#8-known-limitations).
 
+## How this was built
+
+I built Ambaliya with AI coding assistants (Claude, by Anthropic). They let one person do in weeks what would
+normally take months, and they made my main job proving every result: each part of the solver is tested against
+exact solutions, every number in this README is checked against `figures/results.json` by `tests/test_claims.py`,
+and the validation reports where the model fails as well as where it works. Commits written with an assistant say
+so in a `Co-Authored-By` line. [docs/LEARN.md](docs/LEARN.md) sets out my plan to rewrite the three core kernels
+myself, so that I can explain every line.
+
 ## Data and licences
 
 Code: MIT. The data keep their own licences and are never stored in this repository. **Figures and maps made from
